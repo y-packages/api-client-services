@@ -1,0 +1,107 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "unitconverter:v1",
+    "name": "unitconverter",
+    "canonicalName": "UnitConverter",
+    "version": "v1",
+    "title": "YakNet Universal Unit Converter API",
+    "description": "Fiziksel, mühendislik, sıcaklık ve dijital veri boyutu birimleri dönüştürme servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/units/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "UnitConvertRequest": {
+            "id": "UnitConvertRequest",
+            "type": "object",
+            "properties": {
+                "value": {
+                    "type": "number"
+                },
+                "from": {
+                    "type": "string"
+                },
+                "to": {
+                    "type": "string"
+                }
+            }
+        },
+        "UnitConvertResponse": {
+            "id": "UnitConvertResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "number"
+                },
+                "from": {
+                    "type": "string"
+                },
+                "to": {
+                    "type": "string"
+                },
+                "result": {
+                    "type": "number"
+                }
+            }
+        },
+        "UnitCategoriesResponse": {
+            "id": "UnitCategoriesResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "categories": {
+                    "type": "object"
+                }
+            }
+        }
+    },
+    "resources": {
+        "units": {
+            "methods": {
+                "convert": {
+                    "id": "unitconverter.units.convert",
+                    "path": "convert",
+                    "httpMethod": "POST",
+                    "description": "Değeri kaynak birimden hedef birime dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "UnitConvertRequest"
+                    },
+                    "response": {
+                        "$ref": "UnitConvertResponse"
+                    }
+                },
+                "categories": {
+                    "id": "unitconverter.units.categories",
+                    "path": "categories",
+                    "httpMethod": "GET",
+                    "description": "Desteklenen tüm ölçü kategorilerini ve birim sembollerini listeler.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "UnitCategoriesResponse"
+                    }
+                }
+            }
+        }
+    }
+}

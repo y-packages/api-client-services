@@ -1,0 +1,226 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "datatransform:v1",
+    "name": "datatransform",
+    "canonicalName": "DataTransform",
+    "version": "v1",
+    "title": "YakNet Data Transform API",
+    "description": "JSON, CSV ve XML veri biçimleri arasında dönüşüm ve nesne düzleştirme (flatten/unflatten) servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/transform/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "JsonToCsvRequest": {
+            "id": "JsonToCsvRequest",
+            "type": "object",
+            "properties": {
+                "rows": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "delimiter": {
+                    "type": "string"
+                },
+                "include_bom": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "JsonToCsvResponse": {
+            "id": "JsonToCsvResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "row_count": {
+                    "type": "integer"
+                },
+                "csv": {
+                    "type": "string"
+                }
+            }
+        },
+        "CsvToJsonRequest": {
+            "id": "CsvToJsonRequest",
+            "type": "object",
+            "properties": {
+                "csv": {
+                    "type": "string"
+                },
+                "delimiter": {
+                    "type": "string"
+                },
+                "has_header": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "CsvToJsonResponse": {
+            "id": "CsvToJsonResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "row_count": {
+                    "type": "integer"
+                },
+                "rows": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "JsonToXmlRequest": {
+            "id": "JsonToXmlRequest",
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object"
+                },
+                "root_element": {
+                    "type": "string"
+                }
+            }
+        },
+        "JsonToXmlResponse": {
+            "id": "JsonToXmlResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "root_element": {
+                    "type": "string"
+                },
+                "xml": {
+                    "type": "string"
+                }
+            }
+        },
+        "FlattenRequest": {
+            "id": "FlattenRequest",
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object"
+                },
+                "separator": {
+                    "type": "string"
+                },
+                "mode": {
+                    "type": "string"
+                }
+            }
+        },
+        "FlattenResponse": {
+            "id": "FlattenResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "separator": {
+                    "type": "string"
+                },
+                "key_count": {
+                    "type": "integer"
+                },
+                "result": {
+                    "type": "object"
+                }
+            }
+        }
+    },
+    "resources": {
+        "formats": {
+            "methods": {
+                "jsonToCsv": {
+                    "id": "datatransform.formats.jsonToCsv",
+                    "path": "json-to-csv",
+                    "httpMethod": "POST",
+                    "description": "JSON nesne dizisini CSV metnine dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JsonToCsvRequest"
+                    },
+                    "response": {
+                        "$ref": "JsonToCsvResponse"
+                    }
+                },
+                "csvToJson": {
+                    "id": "datatransform.formats.csvToJson",
+                    "path": "csv-to-json",
+                    "httpMethod": "POST",
+                    "description": "CSV tablosunu JSON dizisine ayrıştırır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CsvToJsonRequest"
+                    },
+                    "response": {
+                        "$ref": "CsvToJsonResponse"
+                    }
+                },
+                "jsonToXml": {
+                    "id": "datatransform.formats.jsonToXml",
+                    "path": "json-to-xml",
+                    "httpMethod": "POST",
+                    "description": "JSON yapısını biçimlendirilmiş XML belgesine dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JsonToXmlRequest"
+                    },
+                    "response": {
+                        "$ref": "JsonToXmlResponse"
+                    }
+                },
+                "flatten": {
+                    "id": "datatransform.formats.flatten",
+                    "path": "flatten",
+                    "httpMethod": "POST",
+                    "description": "İç içe dizileri nokta notasyonuyla düzleştirir veya geri açar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "FlattenRequest"
+                    },
+                    "response": {
+                        "$ref": "FlattenResponse"
+                    }
+                }
+            }
+        }
+    }
+}

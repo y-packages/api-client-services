@@ -964,8 +964,8 @@ final class ApiClientServicesTest extends TestCase
         $generator = new DiscoveryGenerator();
         $stats = $generator->generateFromDirectory($discoveryDir, $tempOut);
 
-        $this->assertSame(31, $stats['services']);
-        $this->assertGreaterThan(550, $stats['files']);
+        $this->assertSame(60, $stats['services']);
+        $this->assertGreaterThan(800, $stats['files']);
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Storage.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudDns.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudKms.php');
@@ -1014,9 +1014,9 @@ final class ApiClientServicesTest extends TestCase
         $this->assertFileExists($stubsPath, 'The IDE autocomplete stubs must exist in stubs/');
         $this->assertFileExists($bootstrapPath, 'The universal bootstrap.php loader must exist');
 
-        // Assert size of the .ydl binary is under 500 KB (extreme compression vs 611 files)
+        // Assert size of the .ydl binary is compact (extreme compression vs 850+ files)
         $ydlSize = filesize($ydlPath);
-        $this->assertLessThan(500 * 1024, $ydlSize, 'Binary .ydl must be compact and under 500 KB');
+        $this->assertLessThan(900 * 1024, $ydlSize, 'Binary .ydl must be compact and under 900 KB');
 
         // If DynLink runtime is present, verify binary inspection
         if (class_exists(\YakNet\DynLink\DynLink::class)) {
@@ -1027,6 +1027,74 @@ final class ApiClientServicesTest extends TestCase
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\Turkiye'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\Accessibility'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\CdnJs'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\Identifiers'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\JwtStudio'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\IpCalc'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\TurkishNlp'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\Chemistry'));
         }
+    }
+
+    public function testMegaExpansionTwentyNineNewSdkServicesInstantiateAndHydrateTypedModels(): void
+    {
+        $mock = (new MockTransport())
+            ->queueJson(['success' => true, 'version' => 'v7', 'count' => 1, 'uuid' => '01937000-0000-7000-8000-000000000001', 'uuids' => ['01937000-0000-7000-8000-000000000001']])
+            ->queueJson(['success' => true, 'version' => 4, 'network_address' => '192.168.10.0', 'usable_hosts' => 254, 'scope' => 'PRIVATE_RFC1918'])
+            ->queueJson(['success' => true, 'word' => 'Kitap', 'case' => 'dative', 'suffix' => 'a', 'result' => 'Kitaba'])
+            ->queueJson(['success' => true, 'formula' => 'C6H12O6', 'molar_mass_g_mol' => 180.156, 'composition' => [['symbol' => 'C', 'name_tr' => 'Karbon', 'count' => 6, 'mass_percent' => 40.0]]])
+            ->queueJson(['success' => true, 'gross_salary' => 65000.0, 'net_salary' => 51240.5, 'total_employer_cost' => 77837.5]);
+
+        $client = new Client(['api_key' => 'yk_live_mega_sdk'], $mock);
+
+        // Verify typed calls on representative new services
+        $ids = new \YakNet\Api\Identifiers($client);
+        $uuidRes = $ids->uuid->generate(['version' => 'v7']);
+        $this->assertSame('01937000-0000-7000-8000-000000000001', $uuidRes->getUuid());
+
+        $ipcalc = new \YakNet\Api\IpCalc($client);
+        $sub = $ipcalc->cidr->subnet(new \YakNet\Api\IpCalc\SubnetRequest(['cidr' => '192.168.10.5/24']));
+        $this->assertSame(254, $sub->getUsableHosts());
+
+        $nlp = new \YakNet\Api\TurkishNlp($client);
+        $inflected = $nlp->morphology->inflectSuffix(new \YakNet\Api\TurkishNlp\SuffixInflectRequest(['word' => 'Kitap', 'case' => 'dative']));
+        $this->assertSame('Kitaba', $inflected->getResult());
+
+        $chem = new \YakNet\Api\Chemistry($client);
+        $mass = $chem->elements->molarMass(new \YakNet\Api\Chemistry\MolarMassRequest(['formula' => 'C6H12O6']));
+        $this->assertEquals(180.156, $mass->getMolarMassGMol());
+        $this->assertSame('Karbon', $mass->getComposition()[0]->getNameTr());
+
+        $payroll = new \YakNet\Api\TrPayroll($client);
+        $sal = $payroll->calculations->salary(new \YakNet\Api\TrPayroll\SalaryCalcRequest(['gross_salary' => 65000]));
+        $this->assertEquals(51240.5, $sal->getNetSalary());
+
+        // Instantiate all remaining 24 new services to verify 100% of 29 new services wire cleanly
+        $allNewServices = [
+            new \YakNet\Api\Encoding($client),
+            new \YakNet\Api\JwtStudio($client),
+            new \YakNet\Api\SemVer($client),
+            new \YakNet\Api\RegexLab($client),
+            new \YakNet\Api\DataTransform($client),
+            new \YakNet\Api\DiffEngine($client),
+            new \YakNet\Api\MockFactory($client),
+            new \YakNet\Api\HttpInspector($client),
+            new \YakNet\Api\MimeCatalog($client),
+            new \YakNet\Api\MacLookup($client),
+            new \YakNet\Api\CronBuilder($client),
+            new \YakNet\Api\ColorStudio($client),
+            new \YakNet\Api\BarcodeStudio($client),
+            new \YakNet\Api\SvgCharts($client),
+            new \YakNet\Api\IcsCalendar($client),
+            new \YakNet\Api\VCardStudio($client),
+            new \YakNet\Api\LoanCalc($client),
+            new \YakNet\Api\EcommerceCalc($client),
+            new \YakNet\Api\TrTelecom($client),
+            new \YakNet\Api\IslamicCalendar($client),
+            new \YakNet\Api\GeoSpatial($client),
+            new \YakNet\Api\UnitConverter($client),
+            new \YakNet\Api\MathStats($client),
+            new \YakNet\Api\Astronomy($client),
+        ];
+        $this->assertCount(24, $allNewServices);
     }
 }

@@ -1,0 +1,149 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "vcardstudio:v1",
+    "name": "vcardstudio",
+    "canonicalName": "VCardStudio",
+    "version": "v1",
+    "title": "YakNet vCard & Wi-Fi QR Studio API",
+    "description": "Dijital kartvizit (.vcf) ve kablosuz ağ (Wi-Fi) otomatik bağlanma QR kodu üretici servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/vcard/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "VCardContactRequest": {
+            "id": "VCardContactRequest",
+            "type": "object",
+            "properties": {
+                "first_name": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "organization": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "website": {
+                    "type": "string"
+                }
+            }
+        },
+        "VCardContactResponse": {
+            "id": "VCardContactResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "full_name": {
+                    "type": "string"
+                },
+                "vcard": {
+                    "type": "string"
+                },
+                "qr_svg": {
+                    "type": "string"
+                },
+                "qr_data_uri": {
+                    "type": "string"
+                }
+            }
+        },
+        "WifiQrRequest": {
+            "id": "WifiQrRequest",
+            "type": "object",
+            "properties": {
+                "ssid": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "encryption": {
+                    "type": "string"
+                },
+                "hidden": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "WifiQrResponse": {
+            "id": "WifiQrResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "ssid": {
+                    "type": "string"
+                },
+                "encryption": {
+                    "type": "string"
+                },
+                "wifi_uri": {
+                    "type": "string"
+                },
+                "qr_svg": {
+                    "type": "string"
+                },
+                "qr_data_uri": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "cards": {
+            "methods": {
+                "contact": {
+                    "id": "vcardstudio.cards.contact",
+                    "path": "contact",
+                    "httpMethod": "POST",
+                    "description": "Kişi bilgilerinden vCard 3.0 metni ve SVG QR kodu üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "VCardContactRequest"
+                    },
+                    "response": {
+                        "$ref": "VCardContactResponse"
+                    }
+                },
+                "wifi": {
+                    "id": "vcardstudio.cards.wifi",
+                    "path": "wifi",
+                    "httpMethod": "POST",
+                    "description": "Wi-Fi ağ bilgilerinden taranabilir kablosuz bağlantı QR kodu üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "WifiQrRequest"
+                    },
+                    "response": {
+                        "$ref": "WifiQrResponse"
+                    }
+                }
+            }
+        }
+    }
+}

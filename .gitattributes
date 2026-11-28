@@ -10,7 +10,7 @@
 /phpstan.neon export-ignore
 /phpunit.xml export-ignore
 
-# By default, exclude the 611 raw PHP files from Composer dist zip to prevent disk thrashing.
-# The pre-compiled single binary `dist/api-client-services.ydl` (301 KB) and `stubs/` are delivered instead.
+# By default, exclude the 858 raw PHP files from Composer dist zip to prevent disk thrashing.
+# The pre-compiled single binary `dist/api-client-services.ydl` (~411 KB) and `stubs/` are delivered instead.
 # To download full source code, use `composer require --prefer-source` or `git clone`.
 /src export-ignore

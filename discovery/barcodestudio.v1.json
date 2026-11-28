@@ -1,0 +1,149 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "barcodestudio:v1",
+    "name": "barcodestudio",
+    "canonicalName": "BarcodeStudio",
+    "version": "v1",
+    "title": "YakNet Barcode Studio & GS1 Validator API",
+    "description": "EAN-13, EAN-8, UPC-A ve GTIN-14 kontrol basamağı doğrulama ve vektörel EAN-13 / Code-128 SVG barkod üretici.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/barcodes/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "BarcodeValidateRequest": {
+            "id": "BarcodeValidateRequest",
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                }
+            }
+        },
+        "BarcodeValidateResponse": {
+            "id": "BarcodeValidateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "format": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "check_digit": {
+                    "type": "integer"
+                },
+                "expected_check_digit": {
+                    "type": "integer"
+                },
+                "gs1_origin": {
+                    "type": "string"
+                }
+            }
+        },
+        "BarcodeSvgRequest": {
+            "id": "BarcodeSvgRequest",
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "bar_width": {
+                    "type": "integer"
+                },
+                "foreground_hex": {
+                    "type": "string"
+                },
+                "background_hex": {
+                    "type": "string"
+                },
+                "show_text": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "BarcodeSvgResponse": {
+            "id": "BarcodeSvgResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "width": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "svg": {
+                    "type": "string"
+                },
+                "data_uri": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "barcodes": {
+            "methods": {
+                "validate": {
+                    "id": "barcodestudio.barcodes.validate",
+                    "path": "validate",
+                    "httpMethod": "POST",
+                    "description": "GS1 barkodunun kontrol basamağını ve ülke önekini doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "BarcodeValidateRequest"
+                    },
+                    "response": {
+                        "$ref": "BarcodeValidateResponse"
+                    }
+                },
+                "renderSvg": {
+                    "id": "barcodestudio.barcodes.renderSvg",
+                    "path": "svg",
+                    "httpMethod": "POST",
+                    "description": "Taranabilir vektörel Code-128 veya EAN-13 SVG barkod üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "BarcodeSvgRequest"
+                    },
+                    "response": {
+                        "$ref": "BarcodeSvgResponse"
+                    }
+                }
+            }
+        }
+    }
+}

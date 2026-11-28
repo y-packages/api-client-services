@@ -1,0 +1,225 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "trpayroll:v1",
+    "name": "trpayroll",
+    "canonicalName": "TrPayroll",
+    "version": "v1",
+    "title": "YakNet Turkiye Payroll, Severance & SMM API",
+    "description": "Türkiye mevzuatına uygun maaş bordrosu, işveren maliyeti, kıdem/ihbar tazminatı ve Serbest Meslek Makbuzu servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/payroll/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SalaryCalcRequest": {
+            "id": "SalaryCalcRequest",
+            "type": "object",
+            "properties": {
+                "gross_salary": {
+                    "type": "number"
+                },
+                "cumulative_tax_base": {
+                    "type": "number"
+                },
+                "is_retired_sgdp": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SalaryCalcResponse": {
+            "id": "SalaryCalcResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "gross_salary": {
+                    "type": "number"
+                },
+                "sgk_worker": {
+                    "type": "number"
+                },
+                "unemployment_worker": {
+                    "type": "number"
+                },
+                "income_tax_base": {
+                    "type": "number"
+                },
+                "tax_bracket_percent": {
+                    "type": "number"
+                },
+                "payable_income_tax": {
+                    "type": "number"
+                },
+                "payable_stamp_tax": {
+                    "type": "number"
+                },
+                "net_salary": {
+                    "type": "number"
+                },
+                "total_employer_cost": {
+                    "type": "number"
+                }
+            }
+        },
+        "SeveranceCalcRequest": {
+            "id": "SeveranceCalcRequest",
+            "type": "object",
+            "properties": {
+                "start_date": {
+                    "type": "string"
+                },
+                "end_date": {
+                    "type": "string"
+                },
+                "gross_monthly_salary": {
+                    "type": "number"
+                },
+                "ceiling_amount": {
+                    "type": "number"
+                }
+            }
+        },
+        "SeveranceCalcResponse": {
+            "id": "SeveranceCalcResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "eligible_for_severance": {
+                    "type": "boolean"
+                },
+                "tenure_years": {
+                    "type": "integer"
+                },
+                "tenure_months": {
+                    "type": "integer"
+                },
+                "tenure_days": {
+                    "type": "integer"
+                },
+                "total_days": {
+                    "type": "integer"
+                },
+                "applied_base_salary": {
+                    "type": "number"
+                },
+                "gross_severance": {
+                    "type": "number"
+                },
+                "stamp_tax": {
+                    "type": "number"
+                },
+                "net_severance": {
+                    "type": "number"
+                },
+                "notice_period_weeks": {
+                    "type": "integer"
+                }
+            }
+        },
+        "FreelanceSmmRequest": {
+            "id": "FreelanceSmmRequest",
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "stopaj_rate": {
+                    "type": "number"
+                },
+                "vat_rate": {
+                    "type": "number"
+                }
+            }
+        },
+        "FreelanceSmmResponse": {
+            "id": "FreelanceSmmResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "gross_amount": {
+                    "type": "number"
+                },
+                "stopaj_amount": {
+                    "type": "number"
+                },
+                "net_fee": {
+                    "type": "number"
+                },
+                "vat_amount": {
+                    "type": "number"
+                },
+                "total_collected": {
+                    "type": "number"
+                }
+            }
+        }
+    },
+    "resources": {
+        "calculations": {
+            "methods": {
+                "salary": {
+                    "id": "trpayroll.calculations.salary",
+                    "path": "salary",
+                    "httpMethod": "POST",
+                    "description": "Brüt maaştan SGK, vergi dilimi ve istisnaları düşerek net maaş ve işveren maliyetini hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SalaryCalcRequest"
+                    },
+                    "response": {
+                        "$ref": "SalaryCalcResponse"
+                    }
+                },
+                "severance": {
+                    "id": "trpayroll.calculations.severance",
+                    "path": "severance",
+                    "httpMethod": "POST",
+                    "description": "Çalışma tarihlerine göre kıdem tazminatı ve ihbar süresini hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SeveranceCalcRequest"
+                    },
+                    "response": {
+                        "$ref": "SeveranceCalcResponse"
+                    }
+                },
+                "freelance": {
+                    "id": "trpayroll.calculations.freelance",
+                    "path": "freelance",
+                    "httpMethod": "POST",
+                    "description": "Serbest Meslek Makbuzu (SMM) stopaj ve KDV tutarlarını hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "FreelanceSmmRequest"
+                    },
+                    "response": {
+                        "$ref": "FreelanceSmmResponse"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,188 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "loancalc:v1",
+    "name": "loancalc",
+    "canonicalName": "LoanCalc",
+    "version": "v1",
+    "title": "YakNet Loan Amortization & Deposit Yield API",
+    "description": "KKDF/BSMV dahil kredi ödeme planı (amortisman tablosu) ve vadeli mevduat net getiri hesaplama servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/loans/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "LoanAmortizationRequest": {
+            "id": "LoanAmortizationRequest",
+            "type": "object",
+            "properties": {
+                "principal": {
+                    "type": "number"
+                },
+                "monthly_rate_percent": {
+                    "type": "number"
+                },
+                "months": {
+                    "type": "integer"
+                },
+                "loan_type": {
+                    "type": "string"
+                }
+            }
+        },
+        "AmortizationRow": {
+            "id": "AmortizationRow",
+            "type": "object",
+            "properties": {
+                "month": {
+                    "type": "integer"
+                },
+                "installment": {
+                    "type": "number"
+                },
+                "principal_paid": {
+                    "type": "number"
+                },
+                "interest_paid": {
+                    "type": "number"
+                },
+                "tax_paid": {
+                    "type": "number"
+                },
+                "remaining_balance": {
+                    "type": "number"
+                }
+            }
+        },
+        "LoanAmortizationResponse": {
+            "id": "LoanAmortizationResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "loan_type": {
+                    "type": "string"
+                },
+                "principal": {
+                    "type": "number"
+                },
+                "months": {
+                    "type": "integer"
+                },
+                "monthly_rate_percent": {
+                    "type": "number"
+                },
+                "effective_monthly_rate_percent": {
+                    "type": "number"
+                },
+                "monthly_installment": {
+                    "type": "number"
+                },
+                "total_payment": {
+                    "type": "number"
+                },
+                "total_interest": {
+                    "type": "number"
+                },
+                "total_kkdf_bsmv_tax": {
+                    "type": "number"
+                },
+                "schedule": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "AmortizationRow"
+                    }
+                }
+            }
+        },
+        "DepositYieldRequest": {
+            "id": "DepositYieldRequest",
+            "type": "object",
+            "properties": {
+                "principal": {
+                    "type": "number"
+                },
+                "annual_rate_percent": {
+                    "type": "number"
+                },
+                "days": {
+                    "type": "integer"
+                },
+                "withholding_tax_percent": {
+                    "type": "number"
+                }
+            }
+        },
+        "DepositYieldResponse": {
+            "id": "DepositYieldResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "principal": {
+                    "type": "number"
+                },
+                "days": {
+                    "type": "integer"
+                },
+                "gross_interest": {
+                    "type": "number"
+                },
+                "withholding_tax": {
+                    "type": "number"
+                },
+                "net_interest": {
+                    "type": "number"
+                },
+                "maturity_balance": {
+                    "type": "number"
+                }
+            }
+        }
+    },
+    "resources": {
+        "credit": {
+            "methods": {
+                "amortization": {
+                    "id": "loancalc.credit.amortization",
+                    "path": "amortization",
+                    "httpMethod": "POST",
+                    "description": "Tüketici, konut veya ticari kredi için KKDF/BSMV dahil aylık ödeme planı hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "LoanAmortizationRequest"
+                    },
+                    "response": {
+                        "$ref": "LoanAmortizationResponse"
+                    }
+                },
+                "deposit": {
+                    "id": "loancalc.credit.deposit",
+                    "path": "deposit",
+                    "httpMethod": "POST",
+                    "description": "Vadeli mevduat brüt/net faiz getirisini hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DepositYieldRequest"
+                    },
+                    "response": {
+                        "$ref": "DepositYieldResponse"
+                    }
+                }
+            }
+        }
+    }
+}

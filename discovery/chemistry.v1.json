@@ -1,0 +1,183 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "chemistry:v1",
+    "name": "chemistry",
+    "canonicalName": "Chemistry",
+    "version": "v1",
+    "title": "YakNet Chemistry & Periodic Table API",
+    "description": "Periyodik tablo elementleri sorgulama ve kimyasal formülden molekül kütlesi (g/mol) hesaplama servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/chemistry/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "ElementInfo": {
+            "id": "ElementInfo",
+            "type": "object",
+            "properties": {
+                "number": {
+                    "type": "integer"
+                },
+                "symbol": {
+                    "type": "string"
+                },
+                "name_tr": {
+                    "type": "string"
+                },
+                "name_en": {
+                    "type": "string"
+                },
+                "atomic_mass": {
+                    "type": "number"
+                },
+                "category": {
+                    "type": "string"
+                }
+            }
+        },
+        "ElementsListResponse": {
+            "id": "ElementsListResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "elements": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "ElementInfo"
+                    }
+                }
+            }
+        },
+        "ElementGetResponse": {
+            "id": "ElementGetResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "element": {
+                    "$ref": "ElementInfo"
+                }
+            }
+        },
+        "MolarMassRequest": {
+            "id": "MolarMassRequest",
+            "type": "object",
+            "properties": {
+                "formula": {
+                    "type": "string"
+                }
+            }
+        },
+        "ElementComposition": {
+            "id": "ElementComposition",
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string"
+                },
+                "name_tr": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "mass_contribution": {
+                    "type": "number"
+                },
+                "mass_percent": {
+                    "type": "number"
+                }
+            }
+        },
+        "MolarMassResponse": {
+            "id": "MolarMassResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "formula": {
+                    "type": "string"
+                },
+                "molar_mass_g_mol": {
+                    "type": "number"
+                },
+                "composition": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "ElementComposition"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "elements": {
+            "methods": {
+                "listResource": {
+                    "id": "chemistry.elements.list",
+                    "path": "elements",
+                    "httpMethod": "GET",
+                    "description": "Periyodik tablo elementlerini listeler veya arar.",
+                    "parameters": {
+                        "q": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "ElementsListResponse"
+                    }
+                },
+                "get": {
+                    "id": "chemistry.elements.get",
+                    "path": "elements/{symbolOrNumber}",
+                    "httpMethod": "GET",
+                    "description": "Sembol veya atom numarasına göre element detayını döndürür.",
+                    "parameters": {
+                        "symbolOrNumber": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true
+                        }
+                    },
+                    "response": {
+                        "$ref": "ElementGetResponse"
+                    }
+                },
+                "molarMass": {
+                    "id": "chemistry.elements.molarMass",
+                    "path": "molar-mass",
+                    "httpMethod": "POST",
+                    "description": "Kimyasal formülün molar kütlesini (g/mol) ve kütlece yüzdesini hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MolarMassRequest"
+                    },
+                    "response": {
+                        "$ref": "MolarMassResponse"
+                    }
+                }
+            }
+        }
+    }
+}

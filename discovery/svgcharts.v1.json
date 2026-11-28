@@ -1,0 +1,216 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "svgcharts:v1",
+    "name": "svgcharts",
+    "canonicalName": "SvgCharts",
+    "version": "v1",
+    "title": "YakNet Server-Side Vector SVG Charts API",
+    "description": "JavaScript gerektirmeyen erişilebilir vektörel Sparkline, Sütun ve Halka (Donut) SVG grafik üretici.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/charts/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SparklineRequest": {
+            "id": "SparklineRequest",
+            "type": "object",
+            "properties": {
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "width": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "color": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "SparklineResponse": {
+            "id": "SparklineResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "min": {
+                    "type": "number"
+                },
+                "max": {
+                    "type": "number"
+                },
+                "points_count": {
+                    "type": "integer"
+                },
+                "svg": {
+                    "type": "string"
+                },
+                "data_uri": {
+                    "type": "string"
+                }
+            }
+        },
+        "BarChartRequest": {
+            "id": "BarChartRequest",
+            "type": "object",
+            "properties": {
+                "labels": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "title": {
+                    "type": "string"
+                },
+                "color": {
+                    "type": "string"
+                }
+            }
+        },
+        "BarChartResponse": {
+            "id": "BarChartResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "bars_count": {
+                    "type": "integer"
+                },
+                "max_value": {
+                    "type": "number"
+                },
+                "svg": {
+                    "type": "string"
+                },
+                "data_uri": {
+                    "type": "string"
+                }
+            }
+        },
+        "DonutSegment": {
+            "id": "DonutSegment",
+            "type": "object",
+            "properties": {
+                "label": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "number"
+                },
+                "color": {
+                    "type": "string"
+                }
+            }
+        },
+        "DonutChartRequest": {
+            "id": "DonutChartRequest",
+            "type": "object",
+            "properties": {
+                "segments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "DonutSegment"
+                    }
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "DonutChartResponse": {
+            "id": "DonutChartResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "total": {
+                    "type": "number"
+                },
+                "segments_count": {
+                    "type": "integer"
+                },
+                "svg": {
+                    "type": "string"
+                },
+                "data_uri": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "render": {
+            "methods": {
+                "sparkline": {
+                    "id": "svgcharts.render.sparkline",
+                    "path": "sparkline",
+                    "httpMethod": "POST",
+                    "description": "Vektörel Sparkline çizgi grafiği üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SparklineRequest"
+                    },
+                    "response": {
+                        "$ref": "SparklineResponse"
+                    }
+                },
+                "bar": {
+                    "id": "svgcharts.render.bar",
+                    "path": "bar",
+                    "httpMethod": "POST",
+                    "description": "Vektörel sütun (bar) grafiği üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "BarChartRequest"
+                    },
+                    "response": {
+                        "$ref": "BarChartResponse"
+                    }
+                },
+                "donut": {
+                    "id": "svgcharts.render.donut",
+                    "path": "donut",
+                    "httpMethod": "POST",
+                    "description": "Vektörel halka (donut) grafiği üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DonutChartRequest"
+                    },
+                    "response": {
+                        "$ref": "DonutChartResponse"
+                    }
+                }
+            }
+        }
+    }
+}

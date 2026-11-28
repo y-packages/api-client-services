@@ -1,0 +1,161 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "diffengine:v1",
+    "name": "diffengine",
+    "canonicalName": "DiffEngine",
+    "version": "v1",
+    "title": "YakNet Cloud Diff Engine API",
+    "description": "LCS satır bazlı Unified Diff ve yapısal JSON fark karşılaştırma servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/diff/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "DiffLinesRequest": {
+            "id": "DiffLinesRequest",
+            "type": "object",
+            "properties": {
+                "old_text": {
+                    "type": "string"
+                },
+                "new_text": {
+                    "type": "string"
+                },
+                "ignore_whitespace": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "DiffLineOp": {
+            "id": "DiffLineOp",
+            "type": "object",
+            "properties": {
+                "op": {
+                    "type": "string"
+                },
+                "line": {
+                    "type": "string"
+                }
+            }
+        },
+        "DiffLinesResponse": {
+            "id": "DiffLinesResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "identical": {
+                    "type": "boolean"
+                },
+                "added_lines": {
+                    "type": "integer"
+                },
+                "removed_lines": {
+                    "type": "integer"
+                },
+                "unchanged_lines": {
+                    "type": "integer"
+                },
+                "similarity_percent": {
+                    "type": "number"
+                },
+                "unified_diff": {
+                    "type": "string"
+                },
+                "changes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "DiffLineOp"
+                    }
+                }
+            }
+        },
+        "DiffJsonRequest": {
+            "id": "DiffJsonRequest",
+            "type": "object",
+            "properties": {
+                "left": {
+                    "type": "object"
+                },
+                "right": {
+                    "type": "object"
+                }
+            }
+        },
+        "DiffJsonResponse": {
+            "id": "DiffJsonResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "identical": {
+                    "type": "boolean"
+                },
+                "added_count": {
+                    "type": "integer"
+                },
+                "removed_count": {
+                    "type": "integer"
+                },
+                "modified_count": {
+                    "type": "integer"
+                },
+                "added": {
+                    "type": "object"
+                },
+                "removed": {
+                    "type": "object"
+                },
+                "modified": {
+                    "type": "object"
+                }
+            }
+        }
+    },
+    "resources": {
+        "compare": {
+            "methods": {
+                "lines": {
+                    "id": "diffengine.compare.lines",
+                    "path": "lines",
+                    "httpMethod": "POST",
+                    "description": "İki metin arasındaki satır farklarını ve Unified Diff çıktısını üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DiffLinesRequest"
+                    },
+                    "response": {
+                        "$ref": "DiffLinesResponse"
+                    }
+                },
+                "json": {
+                    "id": "diffengine.compare.json",
+                    "path": "json",
+                    "httpMethod": "POST",
+                    "description": "İki JSON nesnesi arasındaki eklenen, silinen ve değişen alanları bulur.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DiffJsonRequest"
+                    },
+                    "response": {
+                        "$ref": "DiffJsonResponse"
+                    }
+                }
+            }
+        }
+    }
+}

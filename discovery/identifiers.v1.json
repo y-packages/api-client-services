@@ -1,0 +1,399 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "identifiers:v1",
+    "name": "identifiers",
+    "canonicalName": "Identifiers",
+    "version": "v1",
+    "title": "YakNet Cloud Identifiers API",
+    "description": "RFC 9562 UUID v1/v4/v5/v7, Crockford Base32 ULID, 64-bit Snowflake ID ve NanoID üretme/çözümleme servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/identifiers/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "UuidGenerateResponse": {
+            "id": "UuidGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "version": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "uuid": {
+                    "type": "string"
+                },
+                "uuids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "UuidInspectRequest": {
+            "id": "UuidInspectRequest",
+            "type": "object",
+            "properties": {
+                "uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "UuidInspectResponse": {
+            "id": "UuidInspectResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "uuid": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "is_nil": {
+                    "type": "boolean"
+                },
+                "version": {
+                    "type": "integer"
+                },
+                "variant": {
+                    "type": "string"
+                },
+                "urn": {
+                    "type": "string"
+                },
+                "timestamp_ms": {
+                    "type": "integer"
+                },
+                "iso_datetime": {
+                    "type": "string"
+                }
+            }
+        },
+        "UlidGenerateResponse": {
+            "id": "UlidGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "ulid": {
+                    "type": "string"
+                },
+                "ulids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "timestamp_ms": {
+                    "type": "integer"
+                }
+            }
+        },
+        "UlidDecodeRequest": {
+            "id": "UlidDecodeRequest",
+            "type": "object",
+            "properties": {
+                "ulid": {
+                    "type": "string"
+                }
+            }
+        },
+        "UlidDecodeResponse": {
+            "id": "UlidDecodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "ulid": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "timestamp_ms": {
+                    "type": "integer"
+                },
+                "iso_datetime": {
+                    "type": "string"
+                },
+                "randomness_part": {
+                    "type": "string"
+                }
+            }
+        },
+        "SnowflakeGenerateResponse": {
+            "id": "SnowflakeGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "epoch_ms": {
+                    "type": "integer"
+                },
+                "datacenter_id": {
+                    "type": "integer"
+                },
+                "worker_id": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "SnowflakeDecodeRequest": {
+            "id": "SnowflakeDecodeRequest",
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                }
+            }
+        },
+        "SnowflakeDecodeResponse": {
+            "id": "SnowflakeDecodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "timestamp_ms": {
+                    "type": "integer"
+                },
+                "iso_datetime": {
+                    "type": "string"
+                },
+                "datacenter_id": {
+                    "type": "integer"
+                },
+                "worker_id": {
+                    "type": "integer"
+                },
+                "sequence": {
+                    "type": "integer"
+                }
+            }
+        },
+        "NanoidGenerateResponse": {
+            "id": "NanoidGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "alphabet_length": {
+                    "type": "integer"
+                },
+                "entropy_bits": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "uuid": {
+            "methods": {
+                "generate": {
+                    "id": "identifiers.uuid.generate",
+                    "path": "uuid",
+                    "httpMethod": "GET",
+                    "description": "UUID v1, v4, v5 veya v7 üretir.",
+                    "parameters": {
+                        "version": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "namespace": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "name": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "UuidGenerateResponse"
+                    }
+                },
+                "inspect": {
+                    "id": "identifiers.uuid.inspect",
+                    "path": "uuid/inspect",
+                    "httpMethod": "POST",
+                    "description": "Bir UUID değerinin sürüm, varyant ve gömülü zaman damgasını çözümler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "UuidInspectRequest"
+                    },
+                    "response": {
+                        "$ref": "UuidInspectResponse"
+                    }
+                }
+            }
+        },
+        "ulid": {
+            "methods": {
+                "generate": {
+                    "id": "identifiers.ulid.generate",
+                    "path": "ulid",
+                    "httpMethod": "GET",
+                    "description": "Sıralanabilir 26 karakterlik ULID üretir.",
+                    "parameters": {
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "UlidGenerateResponse"
+                    }
+                },
+                "decode": {
+                    "id": "identifiers.ulid.decode",
+                    "path": "ulid/decode",
+                    "httpMethod": "POST",
+                    "description": "ULID içindeki milisaniye zaman damgasını çözümler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "UlidDecodeRequest"
+                    },
+                    "response": {
+                        "$ref": "UlidDecodeResponse"
+                    }
+                }
+            }
+        },
+        "snowflake": {
+            "methods": {
+                "generate": {
+                    "id": "identifiers.snowflake.generate",
+                    "path": "snowflake",
+                    "httpMethod": "GET",
+                    "description": "64-bit dağıtık Snowflake kimliği üretir.",
+                    "parameters": {
+                        "datacenter_id": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "worker_id": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "SnowflakeGenerateResponse"
+                    }
+                },
+                "decode": {
+                    "id": "identifiers.snowflake.decode",
+                    "path": "snowflake/decode",
+                    "httpMethod": "POST",
+                    "description": "Snowflake ID değerini zaman damgası, veri merkezi ve sıra bileşenlerine ayırır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SnowflakeDecodeRequest"
+                    },
+                    "response": {
+                        "$ref": "SnowflakeDecodeResponse"
+                    }
+                }
+            }
+        },
+        "nanoid": {
+            "methods": {
+                "generate": {
+                    "id": "identifiers.nanoid.generate",
+                    "path": "nanoid",
+                    "httpMethod": "GET",
+                    "description": "Kriptografik güvenli URL dostu NanoID üretir.",
+                    "parameters": {
+                        "size": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "alphabet": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "NanoidGenerateResponse"
+                    }
+                }
+            }
+        }
+    }
+}

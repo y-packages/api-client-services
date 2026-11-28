@@ -1,0 +1,307 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "colorstudio:v1",
+    "name": "colorstudio",
+    "canonicalName": "ColorStudio",
+    "version": "v1",
+    "title": "YakNet Color Studio & Palette Engine API",
+    "description": "Renk uzayı dönüşümü (HEX, RGB, HSL, HSV, CMYK, CIE LAB), renk uyumu ve 50–950 tasarım skalası servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/colors/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "ColorConvertRequest": {
+            "id": "ColorConvertRequest",
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                }
+            }
+        },
+        "RgbValue": {
+            "id": "RgbValue",
+            "type": "object",
+            "properties": {
+                "r": {
+                    "type": "integer"
+                },
+                "g": {
+                    "type": "integer"
+                },
+                "b": {
+                    "type": "integer"
+                },
+                "css": {
+                    "type": "string"
+                }
+            }
+        },
+        "HslValue": {
+            "id": "HslValue",
+            "type": "object",
+            "properties": {
+                "h": {
+                    "type": "integer"
+                },
+                "s": {
+                    "type": "integer"
+                },
+                "l": {
+                    "type": "integer"
+                },
+                "css": {
+                    "type": "string"
+                }
+            }
+        },
+        "HsvValue": {
+            "id": "HsvValue",
+            "type": "object",
+            "properties": {
+                "h": {
+                    "type": "integer"
+                },
+                "s": {
+                    "type": "integer"
+                },
+                "v": {
+                    "type": "integer"
+                }
+            }
+        },
+        "CmykValue": {
+            "id": "CmykValue",
+            "type": "object",
+            "properties": {
+                "c": {
+                    "type": "integer"
+                },
+                "m": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                },
+                "k": {
+                    "type": "integer"
+                }
+            }
+        },
+        "LabValue": {
+            "id": "LabValue",
+            "type": "object",
+            "properties": {
+                "l": {
+                    "type": "number"
+                },
+                "a": {
+                    "type": "number"
+                },
+                "b": {
+                    "type": "number"
+                }
+            }
+        },
+        "ColorConvertResponse": {
+            "id": "ColorConvertResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "hex": {
+                    "type": "string"
+                },
+                "rgb": {
+                    "$ref": "RgbValue"
+                },
+                "hsl": {
+                    "$ref": "HslValue"
+                },
+                "hsv": {
+                    "$ref": "HsvValue"
+                },
+                "cmyk": {
+                    "$ref": "CmykValue"
+                },
+                "lab": {
+                    "$ref": "LabValue"
+                },
+                "relative_luminance": {
+                    "type": "number"
+                },
+                "is_dark": {
+                    "type": "boolean"
+                },
+                "recommended_text_color": {
+                    "type": "string"
+                }
+            }
+        },
+        "ColorHarmonyRequest": {
+            "id": "ColorHarmonyRequest",
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "scheme": {
+                    "type": "string"
+                }
+            }
+        },
+        "ColorHarmonyResponse": {
+            "id": "ColorHarmonyResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "base_hex": {
+                    "type": "string"
+                },
+                "scheme": {
+                    "type": "string"
+                },
+                "colors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "ColorScaleRequest": {
+            "id": "ColorScaleRequest",
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "ShadeStops": {
+            "id": "ShadeStops",
+            "type": "object",
+            "properties": {
+                "s50": {
+                    "type": "string"
+                },
+                "s100": {
+                    "type": "string"
+                },
+                "s200": {
+                    "type": "string"
+                },
+                "s300": {
+                    "type": "string"
+                },
+                "s400": {
+                    "type": "string"
+                },
+                "s500": {
+                    "type": "string"
+                },
+                "s600": {
+                    "type": "string"
+                },
+                "s700": {
+                    "type": "string"
+                },
+                "s800": {
+                    "type": "string"
+                },
+                "s900": {
+                    "type": "string"
+                },
+                "s950": {
+                    "type": "string"
+                }
+            }
+        },
+        "ColorScaleResponse": {
+            "id": "ColorScaleResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "scale": {
+                    "$ref": "ShadeStops"
+                },
+                "css_variables": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "spaces": {
+            "methods": {
+                "convert": {
+                    "id": "colorstudio.spaces.convert",
+                    "path": "convert",
+                    "httpMethod": "POST",
+                    "description": "Rengi HEX, RGB, HSL, HSV, CMYK ve CIE LAB uzaylarına dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ColorConvertRequest"
+                    },
+                    "response": {
+                        "$ref": "ColorConvertResponse"
+                    }
+                }
+            }
+        },
+        "palettes": {
+            "methods": {
+                "harmony": {
+                    "id": "colorstudio.palettes.harmony",
+                    "path": "harmony",
+                    "httpMethod": "POST",
+                    "description": "Uyumlu renk paleti (complementary, triadic, analogous, tetradic) üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ColorHarmonyRequest"
+                    },
+                    "response": {
+                        "$ref": "ColorHarmonyResponse"
+                    }
+                },
+                "scale": {
+                    "id": "colorstudio.palettes.scale",
+                    "path": "scale",
+                    "httpMethod": "POST",
+                    "description": "Tailwind CSS uyumlu 50–950 renk tonu skalası ve CSS değişkenleri üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ColorScaleRequest"
+                    },
+                    "response": {
+                        "$ref": "ColorScaleResponse"
+                    }
+                }
+            }
+        }
+    }
+}

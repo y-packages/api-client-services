@@ -1,0 +1,207 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "jwtstudio:v1",
+    "name": "jwtstudio",
+    "canonicalName": "JwtStudio",
+    "version": "v1",
+    "title": "YakNet Cloud JWT Studio API",
+    "description": "JSON Web Token (JWT) çözümleme, güvenlik zafiyeti denetimi, HS256/384/512 imzalama ve doğrulama servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/jwt/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "JwtDecodeRequest": {
+            "id": "JwtDecodeRequest",
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "JwtDecodeResponse": {
+            "id": "JwtDecodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "malformed": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "header": {
+                    "type": "object"
+                },
+                "payload": {
+                    "type": "object"
+                },
+                "signature_hex": {
+                    "type": "string"
+                },
+                "is_expired": {
+                    "type": "boolean"
+                },
+                "not_yet_valid": {
+                    "type": "boolean"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "issued_at": {
+                    "type": "string"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "JwtSignRequest": {
+            "id": "JwtSignRequest",
+            "type": "object",
+            "properties": {
+                "payload": {
+                    "type": "object"
+                },
+                "secret": {
+                    "type": "string"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "expires_in": {
+                    "type": "integer"
+                },
+                "issuer": {
+                    "type": "string"
+                },
+                "subject": {
+                    "type": "string"
+                }
+            }
+        },
+        "JwtSignResponse": {
+            "id": "JwtSignResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "token": {
+                    "type": "string"
+                },
+                "claims": {
+                    "type": "object"
+                }
+            }
+        },
+        "JwtVerifyRequest": {
+            "id": "JwtVerifyRequest",
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                },
+                "secret": {
+                    "type": "string"
+                },
+                "leeway_seconds": {
+                    "type": "integer"
+                }
+            }
+        },
+        "JwtVerifyResponse": {
+            "id": "JwtVerifyResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "signature_valid": {
+                    "type": "boolean"
+                },
+                "reason": {
+                    "type": "string"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "payload": {
+                    "type": "object"
+                }
+            }
+        }
+    },
+    "resources": {
+        "tokens": {
+            "methods": {
+                "decode": {
+                    "id": "jwtstudio.tokens.decode",
+                    "path": "decode",
+                    "httpMethod": "POST",
+                    "description": "JWT jetonunu doğrulanmadan ayrıştırır ve güvenlik uyarılarını döndürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JwtDecodeRequest"
+                    },
+                    "response": {
+                        "$ref": "JwtDecodeResponse"
+                    }
+                },
+                "sign": {
+                    "id": "jwtstudio.tokens.sign",
+                    "path": "sign",
+                    "httpMethod": "POST",
+                    "description": "HS256, HS384 veya HS512 ile imzalı yeni JWT üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JwtSignRequest"
+                    },
+                    "response": {
+                        "$ref": "JwtSignResponse"
+                    }
+                },
+                "verify": {
+                    "id": "jwtstudio.tokens.verify",
+                    "path": "verify",
+                    "httpMethod": "POST",
+                    "description": "JWT imzasını ve exp/nbf zaman kısıtlarını doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JwtVerifyRequest"
+                    },
+                    "response": {
+                        "$ref": "JwtVerifyResponse"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,154 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "mimecatalog:v1",
+    "name": "mimecatalog",
+    "canonicalName": "MimeCatalog",
+    "version": "v1",
+    "title": "YakNet MIME Catalog & Magic Bytes Sniffer API",
+    "description": "MIME türü sorgulama ve ikili dosya başlığından gerçek format / sahtecilik tespiti servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/mime/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "MimeEntry": {
+            "id": "MimeEntry",
+            "type": "object",
+            "properties": {
+                "mime_type": {
+                    "type": "string"
+                },
+                "extensions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "category": {
+                    "type": "string"
+                },
+                "compressible": {
+                    "type": "boolean"
+                },
+                "upload_risk": {
+                    "type": "string"
+                }
+            }
+        },
+        "MimeLookupResponse": {
+            "id": "MimeLookupResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "found": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "entries": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "MimeEntry"
+                    }
+                }
+            }
+        },
+        "MimeSniffRequest": {
+            "id": "MimeSniffRequest",
+            "type": "object",
+            "properties": {
+                "sample_base64": {
+                    "type": "string"
+                },
+                "sample_hex": {
+                    "type": "string"
+                },
+                "claimed_filename": {
+                    "type": "string"
+                }
+            }
+        },
+        "MimeSniffResponse": {
+            "id": "MimeSniffResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "detected_mime": {
+                    "type": "string"
+                },
+                "detected_extension": {
+                    "type": "string"
+                },
+                "magic_hex_prefix": {
+                    "type": "string"
+                },
+                "claimed_extension": {
+                    "type": "string"
+                },
+                "extension_mismatch": {
+                    "type": "boolean"
+                },
+                "risk_level": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "types": {
+            "methods": {
+                "lookup": {
+                    "id": "mimecatalog.types.lookup",
+                    "path": "lookup",
+                    "httpMethod": "GET",
+                    "description": "Dosya uzantısına veya MIME dizgesine göre medya bilgisini getirir.",
+                    "parameters": {
+                        "ext": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "mime": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "MimeLookupResponse"
+                    }
+                },
+                "sniff": {
+                    "id": "mimecatalog.types.sniff",
+                    "path": "sniff",
+                    "httpMethod": "POST",
+                    "description": "Dosyanın ilk baytlarından (Magic Bytes) gerçek MIME türünü ve uzantı uyuşmazlığını tespit eder.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MimeSniffRequest"
+                    },
+                    "response": {
+                        "$ref": "MimeSniffResponse"
+                    }
+                }
+            }
+        }
+    }
+}

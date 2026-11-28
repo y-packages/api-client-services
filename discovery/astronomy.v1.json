@@ -1,0 +1,183 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "astronomy:v1",
+    "name": "astronomy",
+    "canonicalName": "Astronomy",
+    "version": "v1",
+    "title": "YakNet Astronomy, Sun & Lunar Phase API",
+    "description": "Güneş doğuş/batış saatleri, alacakaranlık, sinodik Ay evresi ve mevsim dönümleri servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/astronomy/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SunInfoResponse": {
+            "id": "SunInfoResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
+                },
+                "sunrise": {
+                    "type": "string"
+                },
+                "sunset": {
+                    "type": "string"
+                },
+                "solar_noon": {
+                    "type": "string"
+                },
+                "civil_twilight_begin": {
+                    "type": "string"
+                },
+                "civil_twilight_end": {
+                    "type": "string"
+                },
+                "day_length_seconds": {
+                    "type": "integer"
+                },
+                "day_length_formatted": {
+                    "type": "string"
+                }
+            }
+        },
+        "MoonPhaseResponse": {
+            "id": "MoonPhaseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "lunar_age_days": {
+                    "type": "number"
+                },
+                "illumination_percent": {
+                    "type": "number"
+                },
+                "phase": {
+                    "type": "string"
+                },
+                "phase_name_tr": {
+                    "type": "string"
+                }
+            }
+        },
+        "SeasonsResponse": {
+            "id": "SeasonsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "year": {
+                    "type": "integer"
+                },
+                "hemisphere": {
+                    "type": "string"
+                },
+                "spring_equinox": {
+                    "type": "string"
+                },
+                "summer_solstice": {
+                    "type": "string"
+                },
+                "autumn_equinox": {
+                    "type": "string"
+                },
+                "winter_solstice": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "celestial": {
+            "methods": {
+                "sun": {
+                    "id": "astronomy.celestial.sun",
+                    "path": "sun",
+                    "httpMethod": "GET",
+                    "description": "Belirtilen koordinat ve tarih için gün doğumu, gün batımı ve gün uzunluğunu hesaplar.",
+                    "parameters": {
+                        "lat": {
+                            "type": "number",
+                            "location": "query",
+                            "required": false
+                        },
+                        "lng": {
+                            "type": "number",
+                            "location": "query",
+                            "required": false
+                        },
+                        "date": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "timezone": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "SunInfoResponse"
+                    }
+                },
+                "moon": {
+                    "id": "astronomy.celestial.moon",
+                    "path": "moon",
+                    "httpMethod": "GET",
+                    "description": "Ay evresini ve aydınlanma yüzdesini hesaplar.",
+                    "parameters": {
+                        "date": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "MoonPhaseResponse"
+                    }
+                },
+                "seasons": {
+                    "id": "astronomy.celestial.seasons",
+                    "path": "seasons",
+                    "httpMethod": "GET",
+                    "description": "Yılın ekinoks ve gündönümü tarihlerini döndürür.",
+                    "parameters": {
+                        "year": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "SeasonsResponse"
+                    }
+                }
+            }
+        }
+    }
+}

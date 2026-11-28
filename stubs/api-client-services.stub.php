@@ -12,7 +12,7 @@ if (class_exists(\YakNet\Api\Client::class, false)) {
 return;
 }
 $ydlBinary = __DIR__ . '/dist/api-client-services.ydl';
-if (getenv('YAKNET_SDK_SOURCE') === '1' && is_dir(__DIR__ . '/src')) {
+if ((getenv('YAKNET_SDK_SOURCE') === '1' || defined('__PHPSTAN_RUNNING__')) && is_dir(__DIR__ . '/src')) {
 return;
 }
 if (file_exists($ydlBinary) && class_exists(\YakNet\DynLink\DynLink::class)) {
@@ -673,6 +673,235 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/Astronomy/MoonPhaseResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Astronomy;
+use YakNet\Api\Model;
+class MoonPhaseResponse extends Model
+{
+public ?bool $success = null;
+public ?string $date = null;
+public ?float $lunar_age_days = null;
+public ?float $illumination_percent = null;
+public ?string $phase = null;
+public ?string $phase_name_tr = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDate(?string $date): self
+ { /* @ydl-stub */ }
+
+public function getDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setLunarAgeDays(?float $lunarAgeDays): self
+ { /* @ydl-stub */ }
+
+public function getLunarAgeDays(): ?float
+ { /* @ydl-stub */ }
+
+public function setIlluminationPercent(?float $illuminationPercent): self
+ { /* @ydl-stub */ }
+
+public function getIlluminationPercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setPhase(?string $phase): self
+ { /* @ydl-stub */ }
+
+public function getPhase(): ?string
+ { /* @ydl-stub */ }
+
+public function setPhaseNameTr(?string $phaseNameTr): self
+ { /* @ydl-stub */ }
+
+public function getPhaseNameTr(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Astronomy/Resource/Celestial.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Astronomy\Resource;
+use YakNet\Api\Astronomy\MoonPhaseResponse;
+use YakNet\Api\Astronomy\SeasonsResponse;
+use YakNet\Api\Astronomy\SunInfoResponse;
+use YakNet\Api\Service\Resource;
+class Celestial extends Resource
+{
+public function sun(array $optParams = []): SunInfoResponse
+ { /* @ydl-stub */ }
+
+public function moon(array $optParams = []): MoonPhaseResponse
+ { /* @ydl-stub */ }
+
+public function seasons(array $optParams = []): SeasonsResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Astronomy/SeasonsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Astronomy;
+use YakNet\Api\Model;
+class SeasonsResponse extends Model
+{
+public ?bool $success = null;
+public ?int $year = null;
+public ?string $hemisphere = null;
+public ?string $spring_equinox = null;
+public ?string $summer_solstice = null;
+public ?string $autumn_equinox = null;
+public ?string $winter_solstice = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setYear(?int $year): self
+ { /* @ydl-stub */ }
+
+public function getYear(): ?int
+ { /* @ydl-stub */ }
+
+public function setHemisphere(?string $hemisphere): self
+ { /* @ydl-stub */ }
+
+public function getHemisphere(): ?string
+ { /* @ydl-stub */ }
+
+public function setSpringEquinox(?string $springEquinox): self
+ { /* @ydl-stub */ }
+
+public function getSpringEquinox(): ?string
+ { /* @ydl-stub */ }
+
+public function setSummerSolstice(?string $summerSolstice): self
+ { /* @ydl-stub */ }
+
+public function getSummerSolstice(): ?string
+ { /* @ydl-stub */ }
+
+public function setAutumnEquinox(?string $autumnEquinox): self
+ { /* @ydl-stub */ }
+
+public function getAutumnEquinox(): ?string
+ { /* @ydl-stub */ }
+
+public function setWinterSolstice(?string $winterSolstice): self
+ { /* @ydl-stub */ }
+
+public function getWinterSolstice(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Astronomy/SunInfoResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Astronomy;
+use YakNet\Api\Model;
+class SunInfoResponse extends Model
+{
+public ?bool $success = null;
+public ?string $date = null;
+public ?string $timezone = null;
+public ?string $sunrise = null;
+public ?string $sunset = null;
+public ?string $solar_noon = null;
+public ?string $civil_twilight_begin = null;
+public ?string $civil_twilight_end = null;
+public ?int $day_length_seconds = null;
+public ?string $day_length_formatted = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDate(?string $date): self
+ { /* @ydl-stub */ }
+
+public function getDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimezone(?string $timezone): self
+ { /* @ydl-stub */ }
+
+public function getTimezone(): ?string
+ { /* @ydl-stub */ }
+
+public function setSunrise(?string $sunrise): self
+ { /* @ydl-stub */ }
+
+public function getSunrise(): ?string
+ { /* @ydl-stub */ }
+
+public function setSunset(?string $sunset): self
+ { /* @ydl-stub */ }
+
+public function getSunset(): ?string
+ { /* @ydl-stub */ }
+
+public function setSolarNoon(?string $solarNoon): self
+ { /* @ydl-stub */ }
+
+public function getSolarNoon(): ?string
+ { /* @ydl-stub */ }
+
+public function setCivilTwilightBegin(?string $civilTwilightBegin): self
+ { /* @ydl-stub */ }
+
+public function getCivilTwilightBegin(): ?string
+ { /* @ydl-stub */ }
+
+public function setCivilTwilightEnd(?string $civilTwilightEnd): self
+ { /* @ydl-stub */ }
+
+public function getCivilTwilightEnd(): ?string
+ { /* @ydl-stub */ }
+
+public function setDayLengthSeconds(?int $dayLengthSeconds): self
+ { /* @ydl-stub */ }
+
+public function getDayLengthSeconds(): ?int
+ { /* @ydl-stub */ }
+
+public function setDayLengthFormatted(?string $dayLengthFormatted): self
+ { /* @ydl-stub */ }
+
+public function getDayLengthFormatted(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Astronomy.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Astronomy\Resource\Celestial;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+class Astronomy extends Service
+{
+public Celestial $celestial;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/Authenticator/CancelPromptResponse.php
 // ========================================================
 declare(strict_types=1);
@@ -888,6 +1117,236 @@ use YakNet\Api\Service;
 class Authenticator extends Service
 {
 public Prompts $prompts;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/BarcodeStudio/BarcodeSvgRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\BarcodeStudio;
+use YakNet\Api\Model;
+class BarcodeSvgRequest extends Model
+{
+public ?string $code = null;
+public ?string $type = null;
+public ?int $height = null;
+public ?int $bar_width = null;
+public ?string $foreground_hex = null;
+public ?string $background_hex = null;
+public ?bool $show_text = null;
+public function setCode(?string $code): self
+ { /* @ydl-stub */ }
+
+public function getCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setType(?string $type): self
+ { /* @ydl-stub */ }
+
+public function getType(): ?string
+ { /* @ydl-stub */ }
+
+public function setHeight(?int $height): self
+ { /* @ydl-stub */ }
+
+public function getHeight(): ?int
+ { /* @ydl-stub */ }
+
+public function setBarWidth(?int $barWidth): self
+ { /* @ydl-stub */ }
+
+public function getBarWidth(): ?int
+ { /* @ydl-stub */ }
+
+public function setForegroundHex(?string $foregroundHex): self
+ { /* @ydl-stub */ }
+
+public function getForegroundHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setBackgroundHex(?string $backgroundHex): self
+ { /* @ydl-stub */ }
+
+public function getBackgroundHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setShowText(?bool $showText): self
+ { /* @ydl-stub */ }
+
+public function getShowText(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/BarcodeStudio/BarcodeSvgResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\BarcodeStudio;
+use YakNet\Api\Model;
+class BarcodeSvgResponse extends Model
+{
+public ?bool $success = null;
+public ?string $type = null;
+public ?string $code = null;
+public ?int $width = null;
+public ?int $height = null;
+public ?string $svg = null;
+public ?string $data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setType(?string $type): self
+ { /* @ydl-stub */ }
+
+public function getType(): ?string
+ { /* @ydl-stub */ }
+
+public function setCode(?string $code): self
+ { /* @ydl-stub */ }
+
+public function getCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setWidth(?int $width): self
+ { /* @ydl-stub */ }
+
+public function getWidth(): ?int
+ { /* @ydl-stub */ }
+
+public function setHeight(?int $height): self
+ { /* @ydl-stub */ }
+
+public function getHeight(): ?int
+ { /* @ydl-stub */ }
+
+public function setSvg(?string $svg): self
+ { /* @ydl-stub */ }
+
+public function getSvg(): ?string
+ { /* @ydl-stub */ }
+
+public function setDataUri(?string $dataUri): self
+ { /* @ydl-stub */ }
+
+public function getDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/BarcodeStudio/BarcodeValidateRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\BarcodeStudio;
+use YakNet\Api\Model;
+class BarcodeValidateRequest extends Model
+{
+public ?string $code = null;
+public function setCode(?string $code): self
+ { /* @ydl-stub */ }
+
+public function getCode(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/BarcodeStudio/BarcodeValidateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\BarcodeStudio;
+use YakNet\Api\Model;
+class BarcodeValidateResponse extends Model
+{
+public ?bool $success = null;
+public ?string $code = null;
+public ?string $format = null;
+public ?bool $valid = null;
+public ?int $check_digit = null;
+public ?int $expected_check_digit = null;
+public ?string $gs1_origin = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCode(?string $code): self
+ { /* @ydl-stub */ }
+
+public function getCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setFormat(?string $format): self
+ { /* @ydl-stub */ }
+
+public function getFormat(): ?string
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCheckDigit(?int $checkDigit): self
+ { /* @ydl-stub */ }
+
+public function getCheckDigit(): ?int
+ { /* @ydl-stub */ }
+
+public function setExpectedCheckDigit(?int $expectedCheckDigit): self
+ { /* @ydl-stub */ }
+
+public function getExpectedCheckDigit(): ?int
+ { /* @ydl-stub */ }
+
+public function setGs1Origin(?string $gs1Origin): self
+ { /* @ydl-stub */ }
+
+public function getGs1Origin(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/BarcodeStudio/Resource/Barcodes.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\BarcodeStudio\Resource;
+use YakNet\Api\BarcodeStudio\BarcodeSvgRequest;
+use YakNet\Api\BarcodeStudio\BarcodeSvgResponse;
+use YakNet\Api\BarcodeStudio\BarcodeValidateRequest;
+use YakNet\Api\BarcodeStudio\BarcodeValidateResponse;
+use YakNet\Api\Service\Resource;
+class Barcodes extends Resource
+{
+public function validate(BarcodeValidateRequest|array $postBody = [], array $optParams = []): BarcodeValidateResponse
+ { /* @ydl-stub */ }
+
+public function renderSvg(BarcodeSvgRequest|array $postBody = [], array $optParams = []): BarcodeSvgResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/BarcodeStudio.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\BarcodeStudio\Resource\Barcodes;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+class BarcodeStudio extends Service
+{
+public Barcodes $barcodes;
 public function __construct(Client|array $clientOrConfig = [])
  { /* @ydl-stub */ }
 
@@ -1305,6 +1764,272 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/Chemistry/ElementComposition.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry;
+use YakNet\Api\Model;
+class ElementComposition extends Model
+{
+public ?string $symbol = null;
+public ?string $name_tr = null;
+public ?int $count = null;
+public ?float $mass_contribution = null;
+public ?float $mass_percent = null;
+public function setSymbol(?string $symbol): self
+ { /* @ydl-stub */ }
+
+public function getSymbol(): ?string
+ { /* @ydl-stub */ }
+
+public function setNameTr(?string $nameTr): self
+ { /* @ydl-stub */ }
+
+public function getNameTr(): ?string
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setMassContribution(?float $massContribution): self
+ { /* @ydl-stub */ }
+
+public function getMassContribution(): ?float
+ { /* @ydl-stub */ }
+
+public function setMassPercent(?float $massPercent): self
+ { /* @ydl-stub */ }
+
+public function getMassPercent(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry/ElementGetResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry;
+use YakNet\Api\Model;
+class ElementGetResponse extends Model
+{
+public ?bool $success = null;
+public ?ElementInfo $element = null;
+protected array $propertyModelMap = [
+'element' => ElementInfo::class,
+];
+protected array $propertyDataTypes = [
+'element' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setElement(?ElementInfo $element): self
+ { /* @ydl-stub */ }
+
+public function getElement(): ?ElementInfo
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry/ElementInfo.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry;
+use YakNet\Api\Model;
+class ElementInfo extends Model
+{
+public ?int $number = null;
+public ?string $symbol = null;
+public ?string $name_tr = null;
+public ?string $name_en = null;
+public ?float $atomic_mass = null;
+public ?string $category = null;
+public function setNumber(?int $number): self
+ { /* @ydl-stub */ }
+
+public function getNumber(): ?int
+ { /* @ydl-stub */ }
+
+public function setSymbol(?string $symbol): self
+ { /* @ydl-stub */ }
+
+public function getSymbol(): ?string
+ { /* @ydl-stub */ }
+
+public function setNameTr(?string $nameTr): self
+ { /* @ydl-stub */ }
+
+public function getNameTr(): ?string
+ { /* @ydl-stub */ }
+
+public function setNameEn(?string $nameEn): self
+ { /* @ydl-stub */ }
+
+public function getNameEn(): ?string
+ { /* @ydl-stub */ }
+
+public function setAtomicMass(?float $atomicMass): self
+ { /* @ydl-stub */ }
+
+public function getAtomicMass(): ?float
+ { /* @ydl-stub */ }
+
+public function setCategory(?string $category): self
+ { /* @ydl-stub */ }
+
+public function getCategory(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry/ElementsListResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry;
+use YakNet\Api\Collection;
+class ElementsListResponse extends Collection
+{
+protected string $collectionKey = 'elements';
+public ?bool $success = null;
+public ?int $count = null;
+public ?array $elements = null;
+protected array $propertyModelMap = [
+'elements' => ElementInfo::class,
+];
+protected array $propertyDataTypes = [
+'elements' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setElements(?array $elements): self
+ { /* @ydl-stub */ }
+
+public function getElements(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry/MolarMassRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry;
+use YakNet\Api\Model;
+class MolarMassRequest extends Model
+{
+public ?string $formula = null;
+public function setFormula(?string $formula): self
+ { /* @ydl-stub */ }
+
+public function getFormula(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry/MolarMassResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry;
+use YakNet\Api\Collection;
+class MolarMassResponse extends Collection
+{
+protected string $collectionKey = 'composition';
+public ?bool $success = null;
+public ?string $formula = null;
+public ?float $molar_mass_g_mol = null;
+public ?array $composition = null;
+protected array $propertyModelMap = [
+'composition' => ElementComposition::class,
+];
+protected array $propertyDataTypes = [
+'composition' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setFormula(?string $formula): self
+ { /* @ydl-stub */ }
+
+public function getFormula(): ?string
+ { /* @ydl-stub */ }
+
+public function setMolarMassGMol(?float $molarMassGMol): self
+ { /* @ydl-stub */ }
+
+public function getMolarMassGMol(): ?float
+ { /* @ydl-stub */ }
+
+public function setComposition(?array $composition): self
+ { /* @ydl-stub */ }
+
+public function getComposition(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry/Resource/Elements.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Chemistry\Resource;
+use YakNet\Api\Chemistry\ElementGetResponse;
+use YakNet\Api\Chemistry\ElementsListResponse;
+use YakNet\Api\Chemistry\MolarMassRequest;
+use YakNet\Api\Chemistry\MolarMassResponse;
+use YakNet\Api\Service\Resource;
+class Elements extends Resource
+{
+public function listResource(array $optParams = []): ElementsListResponse
+ { /* @ydl-stub */ }
+
+public function get(string $symbolOrNumber, array $optParams = []): ElementGetResponse
+ { /* @ydl-stub */ }
+
+public function molarMass(MolarMassRequest|array $postBody = [], array $optParams = []): MolarMassResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Chemistry.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Chemistry\Resource\Elements;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+class Chemistry extends Service
+{
+public Elements $elements;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/Client.php
 // ========================================================
 declare(strict_types=1);
@@ -1315,7 +2040,7 @@ use YakNet\Api\Http\HttpResponse;
 use YakNet\Api\Http\TransportInterface;
 class Client
 {
-public const LIBVER = '1.0.0';
+public const LIBVER = '1.8.0';
 public const DEFAULT_BASE_URL = 'https://developer-console.yakhub.com.tr';
 private string $baseUrl = self::DEFAULT_BASE_URL;
 private ?string $apiKey = null;
@@ -5203,6 +5928,758 @@ public function getCollectionItems(): array
 }
 
 // ========================================================
+// File: src/ColorStudio/CmykValue.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class CmykValue extends Model
+{
+public ?int $c = null;
+public ?int $m = null;
+public ?int $y = null;
+public ?int $k = null;
+public function setC(?int $c): self
+ { /* @ydl-stub */ }
+
+public function getC(): ?int
+ { /* @ydl-stub */ }
+
+public function setM(?int $m): self
+ { /* @ydl-stub */ }
+
+public function getM(): ?int
+ { /* @ydl-stub */ }
+
+public function setY(?int $y): self
+ { /* @ydl-stub */ }
+
+public function getY(): ?int
+ { /* @ydl-stub */ }
+
+public function setK(?int $k): self
+ { /* @ydl-stub */ }
+
+public function getK(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ColorConvertRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ColorConvertRequest extends Model
+{
+public ?string $color = null;
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ColorConvertResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ColorConvertResponse extends Model
+{
+public ?bool $success = null;
+public ?string $hex = null;
+public ?RgbValue $rgb = null;
+public ?HslValue $hsl = null;
+public ?HsvValue $hsv = null;
+public ?CmykValue $cmyk = null;
+public ?LabValue $lab = null;
+public ?float $relative_luminance = null;
+public ?bool $is_dark = null;
+public ?string $recommended_text_color = null;
+protected array $propertyModelMap = [
+'rgb' => RgbValue::class,
+'hsl' => HslValue::class,
+'hsv' => HsvValue::class,
+'cmyk' => CmykValue::class,
+'lab' => LabValue::class,
+];
+protected array $propertyDataTypes = [
+'rgb' => 'object',
+'hsl' => 'object',
+'hsv' => 'object',
+'cmyk' => 'object',
+'lab' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setHex(?string $hex): self
+ { /* @ydl-stub */ }
+
+public function getHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setRgb(?RgbValue $rgb): self
+ { /* @ydl-stub */ }
+
+public function getRgb(): ?RgbValue
+ { /* @ydl-stub */ }
+
+public function setHsl(?HslValue $hsl): self
+ { /* @ydl-stub */ }
+
+public function getHsl(): ?HslValue
+ { /* @ydl-stub */ }
+
+public function setHsv(?HsvValue $hsv): self
+ { /* @ydl-stub */ }
+
+public function getHsv(): ?HsvValue
+ { /* @ydl-stub */ }
+
+public function setCmyk(?CmykValue $cmyk): self
+ { /* @ydl-stub */ }
+
+public function getCmyk(): ?CmykValue
+ { /* @ydl-stub */ }
+
+public function setLab(?LabValue $lab): self
+ { /* @ydl-stub */ }
+
+public function getLab(): ?LabValue
+ { /* @ydl-stub */ }
+
+public function setRelativeLuminance(?float $relativeLuminance): self
+ { /* @ydl-stub */ }
+
+public function getRelativeLuminance(): ?float
+ { /* @ydl-stub */ }
+
+public function setIsDark(?bool $isDark): self
+ { /* @ydl-stub */ }
+
+public function getIsDark(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRecommendedTextColor(?string $recommendedTextColor): self
+ { /* @ydl-stub */ }
+
+public function getRecommendedTextColor(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ColorHarmonyRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ColorHarmonyRequest extends Model
+{
+public ?string $color = null;
+public ?string $scheme = null;
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+public function setScheme(?string $scheme): self
+ { /* @ydl-stub */ }
+
+public function getScheme(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ColorHarmonyResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ColorHarmonyResponse extends Model
+{
+public ?bool $success = null;
+public ?string $base_hex = null;
+public ?string $scheme = null;
+public ?array $colors = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setBaseHex(?string $baseHex): self
+ { /* @ydl-stub */ }
+
+public function getBaseHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setScheme(?string $scheme): self
+ { /* @ydl-stub */ }
+
+public function getScheme(): ?string
+ { /* @ydl-stub */ }
+
+public function setColors(?array $colors): self
+ { /* @ydl-stub */ }
+
+public function getColors(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ColorScaleRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ColorScaleRequest extends Model
+{
+public ?string $color = null;
+public ?string $name = null;
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ColorScaleResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ColorScaleResponse extends Model
+{
+public ?bool $success = null;
+public ?string $name = null;
+public ?ShadeStops $scale = null;
+public ?string $css_variables = null;
+protected array $propertyModelMap = [
+'scale' => ShadeStops::class,
+];
+protected array $propertyDataTypes = [
+'scale' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setScale(?ShadeStops $scale): self
+ { /* @ydl-stub */ }
+
+public function getScale(): ?ShadeStops
+ { /* @ydl-stub */ }
+
+public function setCssVariables(?string $cssVariables): self
+ { /* @ydl-stub */ }
+
+public function getCssVariables(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/HslValue.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class HslValue extends Model
+{
+public ?int $h = null;
+public ?int $s = null;
+public ?int $l = null;
+public ?string $css = null;
+public function setH(?int $h): self
+ { /* @ydl-stub */ }
+
+public function getH(): ?int
+ { /* @ydl-stub */ }
+
+public function setS(?int $s): self
+ { /* @ydl-stub */ }
+
+public function getS(): ?int
+ { /* @ydl-stub */ }
+
+public function setL(?int $l): self
+ { /* @ydl-stub */ }
+
+public function getL(): ?int
+ { /* @ydl-stub */ }
+
+public function setCss(?string $css): self
+ { /* @ydl-stub */ }
+
+public function getCss(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/HsvValue.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class HsvValue extends Model
+{
+public ?int $h = null;
+public ?int $s = null;
+public ?int $v = null;
+public function setH(?int $h): self
+ { /* @ydl-stub */ }
+
+public function getH(): ?int
+ { /* @ydl-stub */ }
+
+public function setS(?int $s): self
+ { /* @ydl-stub */ }
+
+public function getS(): ?int
+ { /* @ydl-stub */ }
+
+public function setV(?int $v): self
+ { /* @ydl-stub */ }
+
+public function getV(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/LabValue.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class LabValue extends Model
+{
+public ?float $l = null;
+public ?float $a = null;
+public ?float $b = null;
+public function setL(?float $l): self
+ { /* @ydl-stub */ }
+
+public function getL(): ?float
+ { /* @ydl-stub */ }
+
+public function setA(?float $a): self
+ { /* @ydl-stub */ }
+
+public function getA(): ?float
+ { /* @ydl-stub */ }
+
+public function setB(?float $b): self
+ { /* @ydl-stub */ }
+
+public function getB(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/Resource/Palettes.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio\Resource;
+use YakNet\Api\ColorStudio\ColorHarmonyRequest;
+use YakNet\Api\ColorStudio\ColorHarmonyResponse;
+use YakNet\Api\ColorStudio\ColorScaleRequest;
+use YakNet\Api\ColorStudio\ColorScaleResponse;
+use YakNet\Api\Service\Resource;
+class Palettes extends Resource
+{
+public function harmony(ColorHarmonyRequest|array $postBody = [], array $optParams = []): ColorHarmonyResponse
+ { /* @ydl-stub */ }
+
+public function scale(ColorScaleRequest|array $postBody = [], array $optParams = []): ColorScaleResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/Resource/Spaces.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio\Resource;
+use YakNet\Api\ColorStudio\ColorConvertRequest;
+use YakNet\Api\ColorStudio\ColorConvertResponse;
+use YakNet\Api\Service\Resource;
+class Spaces extends Resource
+{
+public function convert(ColorConvertRequest|array $postBody = [], array $optParams = []): ColorConvertResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/RgbValue.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class RgbValue extends Model
+{
+public ?int $r = null;
+public ?int $g = null;
+public ?int $b = null;
+public ?string $css = null;
+public function setR(?int $r): self
+ { /* @ydl-stub */ }
+
+public function getR(): ?int
+ { /* @ydl-stub */ }
+
+public function setG(?int $g): self
+ { /* @ydl-stub */ }
+
+public function getG(): ?int
+ { /* @ydl-stub */ }
+
+public function setB(?int $b): self
+ { /* @ydl-stub */ }
+
+public function getB(): ?int
+ { /* @ydl-stub */ }
+
+public function setCss(?string $css): self
+ { /* @ydl-stub */ }
+
+public function getCss(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio/ShadeStops.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\ColorStudio;
+use YakNet\Api\Model;
+class ShadeStops extends Model
+{
+public ?string $s50 = null;
+public ?string $s100 = null;
+public ?string $s200 = null;
+public ?string $s300 = null;
+public ?string $s400 = null;
+public ?string $s500 = null;
+public ?string $s600 = null;
+public ?string $s700 = null;
+public ?string $s800 = null;
+public ?string $s900 = null;
+public ?string $s950 = null;
+public function setS50(?string $s50): self
+ { /* @ydl-stub */ }
+
+public function getS50(): ?string
+ { /* @ydl-stub */ }
+
+public function setS100(?string $s100): self
+ { /* @ydl-stub */ }
+
+public function getS100(): ?string
+ { /* @ydl-stub */ }
+
+public function setS200(?string $s200): self
+ { /* @ydl-stub */ }
+
+public function getS200(): ?string
+ { /* @ydl-stub */ }
+
+public function setS300(?string $s300): self
+ { /* @ydl-stub */ }
+
+public function getS300(): ?string
+ { /* @ydl-stub */ }
+
+public function setS400(?string $s400): self
+ { /* @ydl-stub */ }
+
+public function getS400(): ?string
+ { /* @ydl-stub */ }
+
+public function setS500(?string $s500): self
+ { /* @ydl-stub */ }
+
+public function getS500(): ?string
+ { /* @ydl-stub */ }
+
+public function setS600(?string $s600): self
+ { /* @ydl-stub */ }
+
+public function getS600(): ?string
+ { /* @ydl-stub */ }
+
+public function setS700(?string $s700): self
+ { /* @ydl-stub */ }
+
+public function getS700(): ?string
+ { /* @ydl-stub */ }
+
+public function setS800(?string $s800): self
+ { /* @ydl-stub */ }
+
+public function getS800(): ?string
+ { /* @ydl-stub */ }
+
+public function setS900(?string $s900): self
+ { /* @ydl-stub */ }
+
+public function getS900(): ?string
+ { /* @ydl-stub */ }
+
+public function setS950(?string $s950): self
+ { /* @ydl-stub */ }
+
+public function getS950(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/ColorStudio.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\ColorStudio\Resource\Palettes;
+use YakNet\Api\ColorStudio\Resource\Spaces;
+use YakNet\Api\Service;
+class ColorStudio extends Service
+{
+public Spaces $spaces;
+public Palettes $palettes;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/CronBuilder/CronDescribeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\CronBuilder;
+use YakNet\Api\Model;
+class CronDescribeRequest extends Model
+{
+public ?string $expression = null;
+public ?string $timezone = null;
+public function setExpression(?string $expression): self
+ { /* @ydl-stub */ }
+
+public function getExpression(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimezone(?string $timezone): self
+ { /* @ydl-stub */ }
+
+public function getTimezone(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/CronBuilder/CronDescribeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\CronBuilder;
+use YakNet\Api\Model;
+class CronDescribeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $expression = null;
+public ?string $timezone = null;
+public ?string $description_tr = null;
+public ?array $next_runs = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setExpression(?string $expression): self
+ { /* @ydl-stub */ }
+
+public function getExpression(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimezone(?string $timezone): self
+ { /* @ydl-stub */ }
+
+public function getTimezone(): ?string
+ { /* @ydl-stub */ }
+
+public function setDescriptionTr(?string $descriptionTr): self
+ { /* @ydl-stub */ }
+
+public function getDescriptionTr(): ?string
+ { /* @ydl-stub */ }
+
+public function setNextRuns(?array $nextRuns): self
+ { /* @ydl-stub */ }
+
+public function getNextRuns(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/CronBuilder/CronGenerateRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\CronBuilder;
+use YakNet\Api\Model;
+class CronGenerateRequest extends Model
+{
+public ?string $preset = null;
+public ?int $interval = null;
+public ?int $hour = null;
+public ?int $minute = null;
+public ?int $day_of_week = null;
+public ?int $day_of_month = null;
+public function setPreset(?string $preset): self
+ { /* @ydl-stub */ }
+
+public function getPreset(): ?string
+ { /* @ydl-stub */ }
+
+public function setInterval(?int $interval): self
+ { /* @ydl-stub */ }
+
+public function getInterval(): ?int
+ { /* @ydl-stub */ }
+
+public function setHour(?int $hour): self
+ { /* @ydl-stub */ }
+
+public function getHour(): ?int
+ { /* @ydl-stub */ }
+
+public function setMinute(?int $minute): self
+ { /* @ydl-stub */ }
+
+public function getMinute(): ?int
+ { /* @ydl-stub */ }
+
+public function setDayOfWeek(?int $dayOfWeek): self
+ { /* @ydl-stub */ }
+
+public function getDayOfWeek(): ?int
+ { /* @ydl-stub */ }
+
+public function setDayOfMonth(?int $dayOfMonth): self
+ { /* @ydl-stub */ }
+
+public function getDayOfMonth(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/CronBuilder/CronGenerateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\CronBuilder;
+use YakNet\Api\Model;
+class CronGenerateResponse extends Model
+{
+public ?bool $success = null;
+public ?string $preset = null;
+public ?string $expression = null;
+public ?string $description_tr = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setPreset(?string $preset): self
+ { /* @ydl-stub */ }
+
+public function getPreset(): ?string
+ { /* @ydl-stub */ }
+
+public function setExpression(?string $expression): self
+ { /* @ydl-stub */ }
+
+public function getExpression(): ?string
+ { /* @ydl-stub */ }
+
+public function setDescriptionTr(?string $descriptionTr): self
+ { /* @ydl-stub */ }
+
+public function getDescriptionTr(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/CronBuilder/Resource/Expressions.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\CronBuilder\Resource;
+use YakNet\Api\CronBuilder\CronDescribeRequest;
+use YakNet\Api\CronBuilder\CronDescribeResponse;
+use YakNet\Api\CronBuilder\CronGenerateRequest;
+use YakNet\Api\CronBuilder\CronGenerateResponse;
+use YakNet\Api\Service\Resource;
+class Expressions extends Resource
+{
+public function describe(CronDescribeRequest|array $postBody = [], array $optParams = []): CronDescribeResponse
+ { /* @ydl-stub */ }
+
+public function generate(CronGenerateRequest|array $postBody = [], array $optParams = []): CronGenerateResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/CronBuilder.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\CronBuilder\Resource\Expressions;
+use YakNet\Api\Service;
+class CronBuilder extends Service
+{
+public Expressions $expressions;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/Datastore/CollectionInfo.php
 // ========================================================
 declare(strict_types=1);
@@ -5516,6 +6993,321 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/DataTransform/CsvToJsonRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class CsvToJsonRequest extends Model
+{
+public ?string $csv = null;
+public ?string $delimiter = null;
+public ?bool $has_header = null;
+public function setCsv(?string $csv): self
+ { /* @ydl-stub */ }
+
+public function getCsv(): ?string
+ { /* @ydl-stub */ }
+
+public function setDelimiter(?string $delimiter): self
+ { /* @ydl-stub */ }
+
+public function getDelimiter(): ?string
+ { /* @ydl-stub */ }
+
+public function setHasHeader(?bool $hasHeader): self
+ { /* @ydl-stub */ }
+
+public function getHasHeader(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/CsvToJsonResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class CsvToJsonResponse extends Model
+{
+public ?bool $success = null;
+public ?array $columns = null;
+public ?int $row_count = null;
+public ?array $rows = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setColumns(?array $columns): self
+ { /* @ydl-stub */ }
+
+public function getColumns(): ?array
+ { /* @ydl-stub */ }
+
+public function setRowCount(?int $rowCount): self
+ { /* @ydl-stub */ }
+
+public function getRowCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setRows(?array $rows): self
+ { /* @ydl-stub */ }
+
+public function getRows(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/FlattenRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class FlattenRequest extends Model
+{
+public ?array $data = null;
+public ?string $separator = null;
+public ?string $mode = null;
+public function setData(?array $data): self
+ { /* @ydl-stub */ }
+
+public function getData(): ?array
+ { /* @ydl-stub */ }
+
+public function setSeparator(?string $separator): self
+ { /* @ydl-stub */ }
+
+public function getSeparator(): ?string
+ { /* @ydl-stub */ }
+
+public function setMode(?string $mode): self
+ { /* @ydl-stub */ }
+
+public function getMode(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/FlattenResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class FlattenResponse extends Model
+{
+public ?bool $success = null;
+public ?string $mode = null;
+public ?string $separator = null;
+public ?int $key_count = null;
+public ?array $result = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMode(?string $mode): self
+ { /* @ydl-stub */ }
+
+public function getMode(): ?string
+ { /* @ydl-stub */ }
+
+public function setSeparator(?string $separator): self
+ { /* @ydl-stub */ }
+
+public function getSeparator(): ?string
+ { /* @ydl-stub */ }
+
+public function setKeyCount(?int $keyCount): self
+ { /* @ydl-stub */ }
+
+public function getKeyCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setResult(?array $result): self
+ { /* @ydl-stub */ }
+
+public function getResult(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/JsonToCsvRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class JsonToCsvRequest extends Model
+{
+public ?array $rows = null;
+public ?string $delimiter = null;
+public ?bool $include_bom = null;
+public function setRows(?array $rows): self
+ { /* @ydl-stub */ }
+
+public function getRows(): ?array
+ { /* @ydl-stub */ }
+
+public function setDelimiter(?string $delimiter): self
+ { /* @ydl-stub */ }
+
+public function getDelimiter(): ?string
+ { /* @ydl-stub */ }
+
+public function setIncludeBom(?bool $includeBom): self
+ { /* @ydl-stub */ }
+
+public function getIncludeBom(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/JsonToCsvResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class JsonToCsvResponse extends Model
+{
+public ?bool $success = null;
+public ?array $columns = null;
+public ?int $row_count = null;
+public ?string $csv = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setColumns(?array $columns): self
+ { /* @ydl-stub */ }
+
+public function getColumns(): ?array
+ { /* @ydl-stub */ }
+
+public function setRowCount(?int $rowCount): self
+ { /* @ydl-stub */ }
+
+public function getRowCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setCsv(?string $csv): self
+ { /* @ydl-stub */ }
+
+public function getCsv(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/JsonToXmlRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class JsonToXmlRequest extends Model
+{
+public ?array $data = null;
+public ?string $root_element = null;
+public function setData(?array $data): self
+ { /* @ydl-stub */ }
+
+public function getData(): ?array
+ { /* @ydl-stub */ }
+
+public function setRootElement(?string $rootElement): self
+ { /* @ydl-stub */ }
+
+public function getRootElement(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/JsonToXmlResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform;
+use YakNet\Api\Model;
+class JsonToXmlResponse extends Model
+{
+public ?bool $success = null;
+public ?string $root_element = null;
+public ?string $xml = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRootElement(?string $rootElement): self
+ { /* @ydl-stub */ }
+
+public function getRootElement(): ?string
+ { /* @ydl-stub */ }
+
+public function setXml(?string $xml): self
+ { /* @ydl-stub */ }
+
+public function getXml(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform/Resource/Formats.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DataTransform\Resource;
+use YakNet\Api\DataTransform\CsvToJsonRequest;
+use YakNet\Api\DataTransform\CsvToJsonResponse;
+use YakNet\Api\DataTransform\FlattenRequest;
+use YakNet\Api\DataTransform\FlattenResponse;
+use YakNet\Api\DataTransform\JsonToCsvRequest;
+use YakNet\Api\DataTransform\JsonToCsvResponse;
+use YakNet\Api\DataTransform\JsonToXmlRequest;
+use YakNet\Api\DataTransform\JsonToXmlResponse;
+use YakNet\Api\Service\Resource;
+class Formats extends Resource
+{
+public function jsonToCsv(JsonToCsvRequest|array $postBody = [], array $optParams = []): JsonToCsvResponse
+ { /* @ydl-stub */ }
+
+public function csvToJson(CsvToJsonRequest|array $postBody = [], array $optParams = []): CsvToJsonResponse
+ { /* @ydl-stub */ }
+
+public function jsonToXml(JsonToXmlRequest|array $postBody = [], array $optParams = []): JsonToXmlResponse
+ { /* @ydl-stub */ }
+
+public function flatten(FlattenRequest|array $postBody = [], array $optParams = []): FlattenResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DataTransform.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\DataTransform\Resource\Formats;
+use YakNet\Api\Service;
+class DataTransform extends Service
+{
+public Formats $formats;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/DeviceIntel/DeviceParseRequest.php
 // ========================================================
 declare(strict_types=1);
@@ -5673,6 +7465,260 @@ use YakNet\Api\Service;
 class DeviceIntel extends Service
 {
 public UserAgent $userAgent;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine/DiffJsonRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DiffEngine;
+use YakNet\Api\Model;
+class DiffJsonRequest extends Model
+{
+public ?array $left = null;
+public ?array $right = null;
+public function setLeft(?array $left): self
+ { /* @ydl-stub */ }
+
+public function getLeft(): ?array
+ { /* @ydl-stub */ }
+
+public function setRight(?array $right): self
+ { /* @ydl-stub */ }
+
+public function getRight(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine/DiffJsonResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DiffEngine;
+use YakNet\Api\Model;
+class DiffJsonResponse extends Model
+{
+public ?bool $success = null;
+public ?bool $identical = null;
+public ?int $added_count = null;
+public ?int $removed_count = null;
+public ?int $modified_count = null;
+public ?array $added = null;
+public ?array $removed = null;
+public ?array $modified = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setIdentical(?bool $identical): self
+ { /* @ydl-stub */ }
+
+public function getIdentical(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAddedCount(?int $addedCount): self
+ { /* @ydl-stub */ }
+
+public function getAddedCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setRemovedCount(?int $removedCount): self
+ { /* @ydl-stub */ }
+
+public function getRemovedCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setModifiedCount(?int $modifiedCount): self
+ { /* @ydl-stub */ }
+
+public function getModifiedCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setAdded(?array $added): self
+ { /* @ydl-stub */ }
+
+public function getAdded(): ?array
+ { /* @ydl-stub */ }
+
+public function setRemoved(?array $removed): self
+ { /* @ydl-stub */ }
+
+public function getRemoved(): ?array
+ { /* @ydl-stub */ }
+
+public function setModified(?array $modified): self
+ { /* @ydl-stub */ }
+
+public function getModified(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine/DiffLineOp.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DiffEngine;
+use YakNet\Api\Model;
+class DiffLineOp extends Model
+{
+public ?string $op = null;
+public ?string $line = null;
+public function setOp(?string $op): self
+ { /* @ydl-stub */ }
+
+public function getOp(): ?string
+ { /* @ydl-stub */ }
+
+public function setLine(?string $line): self
+ { /* @ydl-stub */ }
+
+public function getLine(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine/DiffLinesRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DiffEngine;
+use YakNet\Api\Model;
+class DiffLinesRequest extends Model
+{
+public ?string $old_text = null;
+public ?string $new_text = null;
+public ?bool $ignore_whitespace = null;
+public function setOldText(?string $oldText): self
+ { /* @ydl-stub */ }
+
+public function getOldText(): ?string
+ { /* @ydl-stub */ }
+
+public function setNewText(?string $newText): self
+ { /* @ydl-stub */ }
+
+public function getNewText(): ?string
+ { /* @ydl-stub */ }
+
+public function setIgnoreWhitespace(?bool $ignoreWhitespace): self
+ { /* @ydl-stub */ }
+
+public function getIgnoreWhitespace(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine/DiffLinesResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DiffEngine;
+use YakNet\Api\Collection;
+class DiffLinesResponse extends Collection
+{
+protected string $collectionKey = 'changes';
+public ?bool $success = null;
+public ?bool $identical = null;
+public ?int $added_lines = null;
+public ?int $removed_lines = null;
+public ?int $unchanged_lines = null;
+public ?float $similarity_percent = null;
+public ?string $unified_diff = null;
+public ?array $changes = null;
+protected array $propertyModelMap = [
+'changes' => DiffLineOp::class,
+];
+protected array $propertyDataTypes = [
+'changes' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setIdentical(?bool $identical): self
+ { /* @ydl-stub */ }
+
+public function getIdentical(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAddedLines(?int $addedLines): self
+ { /* @ydl-stub */ }
+
+public function getAddedLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setRemovedLines(?int $removedLines): self
+ { /* @ydl-stub */ }
+
+public function getRemovedLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setUnchangedLines(?int $unchangedLines): self
+ { /* @ydl-stub */ }
+
+public function getUnchangedLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setSimilarityPercent(?float $similarityPercent): self
+ { /* @ydl-stub */ }
+
+public function getSimilarityPercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setUnifiedDiff(?string $unifiedDiff): self
+ { /* @ydl-stub */ }
+
+public function getUnifiedDiff(): ?string
+ { /* @ydl-stub */ }
+
+public function setChanges(?array $changes): self
+ { /* @ydl-stub */ }
+
+public function getChanges(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine/Resource/Compare.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\DiffEngine\Resource;
+use YakNet\Api\DiffEngine\DiffJsonRequest;
+use YakNet\Api\DiffEngine\DiffJsonResponse;
+use YakNet\Api\DiffEngine\DiffLinesRequest;
+use YakNet\Api\DiffEngine\DiffLinesResponse;
+use YakNet\Api\Service\Resource;
+class Compare extends Resource
+{
+public function lines(DiffLinesRequest|array $postBody = [], array $optParams = []): DiffLinesResponse
+ { /* @ydl-stub */ }
+
+public function json(DiffJsonRequest|array $postBody = [], array $optParams = []): DiffJsonResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/DiffEngine.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\DiffEngine\Resource\Compare;
+use YakNet\Api\Service;
+class DiffEngine extends Service
+{
+public Compare $compare;
 public function __construct(Client|array $clientOrConfig = [])
  { /* @ydl-stub */ }
 
@@ -6326,6 +8372,776 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/EcommerceCalc/AmountToWordsRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc;
+use YakNet\Api\Model;
+class AmountToWordsRequest extends Model
+{
+public ?float $amount = null;
+public ?string $currency = null;
+public ?bool $prefix_yalniz = null;
+public function setAmount(?float $amount): self
+ { /* @ydl-stub */ }
+
+public function getAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setCurrency(?string $currency): self
+ { /* @ydl-stub */ }
+
+public function getCurrency(): ?string
+ { /* @ydl-stub */ }
+
+public function setPrefixYalniz(?bool $prefixYalniz): self
+ { /* @ydl-stub */ }
+
+public function getPrefixYalniz(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc/AmountToWordsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc;
+use YakNet\Api\Model;
+class AmountToWordsResponse extends Model
+{
+public ?bool $success = null;
+public ?float $amount = null;
+public ?string $currency = null;
+public ?string $words = null;
+public ?string $compact_invoice_text = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAmount(?float $amount): self
+ { /* @ydl-stub */ }
+
+public function getAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setCurrency(?string $currency): self
+ { /* @ydl-stub */ }
+
+public function getCurrency(): ?string
+ { /* @ydl-stub */ }
+
+public function setWords(?string $words): self
+ { /* @ydl-stub */ }
+
+public function getWords(): ?string
+ { /* @ydl-stub */ }
+
+public function setCompactInvoiceText(?string $compactInvoiceText): self
+ { /* @ydl-stub */ }
+
+public function getCompactInvoiceText(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc/DesiCalcRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc;
+use YakNet\Api\Model;
+class DesiCalcRequest extends Model
+{
+public ?float $width_cm = null;
+public ?float $height_cm = null;
+public ?float $length_cm = null;
+public ?float $weight_kg = null;
+public ?string $mode = null;
+public function setWidthCm(?float $widthCm): self
+ { /* @ydl-stub */ }
+
+public function getWidthCm(): ?float
+ { /* @ydl-stub */ }
+
+public function setHeightCm(?float $heightCm): self
+ { /* @ydl-stub */ }
+
+public function getHeightCm(): ?float
+ { /* @ydl-stub */ }
+
+public function setLengthCm(?float $lengthCm): self
+ { /* @ydl-stub */ }
+
+public function getLengthCm(): ?float
+ { /* @ydl-stub */ }
+
+public function setWeightKg(?float $weightKg): self
+ { /* @ydl-stub */ }
+
+public function getWeightKg(): ?float
+ { /* @ydl-stub */ }
+
+public function setMode(?string $mode): self
+ { /* @ydl-stub */ }
+
+public function getMode(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc/DesiCalcResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc;
+use YakNet\Api\Model;
+class DesiCalcResponse extends Model
+{
+public ?bool $success = null;
+public ?float $volume_cm3 = null;
+public ?float $desi = null;
+public ?float $actual_weight_kg = null;
+public ?float $chargeable_weight = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVolumeCm3(?float $volumeCm3): self
+ { /* @ydl-stub */ }
+
+public function getVolumeCm3(): ?float
+ { /* @ydl-stub */ }
+
+public function setDesi(?float $desi): self
+ { /* @ydl-stub */ }
+
+public function getDesi(): ?float
+ { /* @ydl-stub */ }
+
+public function setActualWeightKg(?float $actualWeightKg): self
+ { /* @ydl-stub */ }
+
+public function getActualWeightKg(): ?float
+ { /* @ydl-stub */ }
+
+public function setChargeableWeight(?float $chargeableWeight): self
+ { /* @ydl-stub */ }
+
+public function getChargeableWeight(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc/MarginCalcRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc;
+use YakNet\Api\Model;
+class MarginCalcRequest extends Model
+{
+public ?float $sale_price = null;
+public ?float $buy_cost = null;
+public ?float $commission_percent = null;
+public ?float $shipping_cost = null;
+public ?float $vat_percent = null;
+public function setSalePrice(?float $salePrice): self
+ { /* @ydl-stub */ }
+
+public function getSalePrice(): ?float
+ { /* @ydl-stub */ }
+
+public function setBuyCost(?float $buyCost): self
+ { /* @ydl-stub */ }
+
+public function getBuyCost(): ?float
+ { /* @ydl-stub */ }
+
+public function setCommissionPercent(?float $commissionPercent): self
+ { /* @ydl-stub */ }
+
+public function getCommissionPercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setShippingCost(?float $shippingCost): self
+ { /* @ydl-stub */ }
+
+public function getShippingCost(): ?float
+ { /* @ydl-stub */ }
+
+public function setVatPercent(?float $vatPercent): self
+ { /* @ydl-stub */ }
+
+public function getVatPercent(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc/MarginCalcResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc;
+use YakNet\Api\Model;
+class MarginCalcResponse extends Model
+{
+public ?bool $success = null;
+public ?float $sale_price = null;
+public ?float $commission_fee = null;
+public ?float $net_vat_payable = null;
+public ?float $net_profit = null;
+public ?float $profit_margin_percent = null;
+public ?float $roi_percent = null;
+public ?float $break_even_price = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSalePrice(?float $salePrice): self
+ { /* @ydl-stub */ }
+
+public function getSalePrice(): ?float
+ { /* @ydl-stub */ }
+
+public function setCommissionFee(?float $commissionFee): self
+ { /* @ydl-stub */ }
+
+public function getCommissionFee(): ?float
+ { /* @ydl-stub */ }
+
+public function setNetVatPayable(?float $netVatPayable): self
+ { /* @ydl-stub */ }
+
+public function getNetVatPayable(): ?float
+ { /* @ydl-stub */ }
+
+public function setNetProfit(?float $netProfit): self
+ { /* @ydl-stub */ }
+
+public function getNetProfit(): ?float
+ { /* @ydl-stub */ }
+
+public function setProfitMarginPercent(?float $profitMarginPercent): self
+ { /* @ydl-stub */ }
+
+public function getProfitMarginPercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setRoiPercent(?float $roiPercent): self
+ { /* @ydl-stub */ }
+
+public function getRoiPercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setBreakEvenPrice(?float $breakEvenPrice): self
+ { /* @ydl-stub */ }
+
+public function getBreakEvenPrice(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc/Resource/Pricing.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\EcommerceCalc\Resource;
+use YakNet\Api\EcommerceCalc\AmountToWordsRequest;
+use YakNet\Api\EcommerceCalc\AmountToWordsResponse;
+use YakNet\Api\EcommerceCalc\DesiCalcRequest;
+use YakNet\Api\EcommerceCalc\DesiCalcResponse;
+use YakNet\Api\EcommerceCalc\MarginCalcRequest;
+use YakNet\Api\EcommerceCalc\MarginCalcResponse;
+use YakNet\Api\Service\Resource;
+class Pricing extends Resource
+{
+public function margin(MarginCalcRequest|array $postBody = [], array $optParams = []): MarginCalcResponse
+ { /* @ydl-stub */ }
+
+public function desi(DesiCalcRequest|array $postBody = [], array $optParams = []): DesiCalcResponse
+ { /* @ydl-stub */ }
+
+public function amountToWords(AmountToWordsRequest|array $postBody = [], array $optParams = []): AmountToWordsResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/EcommerceCalc.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\EcommerceCalc\Resource\Pricing;
+use YakNet\Api\Service;
+class EcommerceCalc extends Service
+{
+public Pricing $pricing;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/BaseDecodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class BaseDecodeRequest extends Model
+{
+public ?string $encoded = null;
+public ?string $scheme = null;
+public function setEncoded(?string $encoded): self
+ { /* @ydl-stub */ }
+
+public function getEncoded(): ?string
+ { /* @ydl-stub */ }
+
+public function setScheme(?string $scheme): self
+ { /* @ydl-stub */ }
+
+public function getScheme(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/BaseDecodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class BaseDecodeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $scheme = null;
+public ?int $decoded_bytes = null;
+public ?bool $is_utf8 = null;
+public ?string $decoded = null;
+public ?string $decoded_hex = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setScheme(?string $scheme): self
+ { /* @ydl-stub */ }
+
+public function getScheme(): ?string
+ { /* @ydl-stub */ }
+
+public function setDecodedBytes(?int $decodedBytes): self
+ { /* @ydl-stub */ }
+
+public function getDecodedBytes(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsUtf8(?bool $isUtf8): self
+ { /* @ydl-stub */ }
+
+public function getIsUtf8(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDecoded(?string $decoded): self
+ { /* @ydl-stub */ }
+
+public function getDecoded(): ?string
+ { /* @ydl-stub */ }
+
+public function setDecodedHex(?string $decodedHex): self
+ { /* @ydl-stub */ }
+
+public function getDecodedHex(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/BaseEncodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class BaseEncodeRequest extends Model
+{
+public ?string $input = null;
+public ?string $scheme = null;
+public function setInput(?string $input): self
+ { /* @ydl-stub */ }
+
+public function getInput(): ?string
+ { /* @ydl-stub */ }
+
+public function setScheme(?string $scheme): self
+ { /* @ydl-stub */ }
+
+public function getScheme(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/BaseEncodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class BaseEncodeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $scheme = null;
+public ?int $input_bytes = null;
+public ?int $encoded_length = null;
+public ?string $encoded = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setScheme(?string $scheme): self
+ { /* @ydl-stub */ }
+
+public function getScheme(): ?string
+ { /* @ydl-stub */ }
+
+public function setInputBytes(?int $inputBytes): self
+ { /* @ydl-stub */ }
+
+public function getInputBytes(): ?int
+ { /* @ydl-stub */ }
+
+public function setEncodedLength(?int $encodedLength): self
+ { /* @ydl-stub */ }
+
+public function getEncodedLength(): ?int
+ { /* @ydl-stub */ }
+
+public function setEncoded(?string $encoded): self
+ { /* @ydl-stub */ }
+
+public function getEncoded(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/HashDigestRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class HashDigestRequest extends Model
+{
+public ?string $input = null;
+public ?array $algorithms = null;
+public function setInput(?string $input): self
+ { /* @ydl-stub */ }
+
+public function getInput(): ?string
+ { /* @ydl-stub */ }
+
+public function setAlgorithms(?array $algorithms): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithms(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/HashDigestResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class HashDigestResponse extends Model
+{
+public ?bool $success = null;
+public ?int $input_bytes = null;
+public ?array $digests = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setInputBytes(?int $inputBytes): self
+ { /* @ydl-stub */ }
+
+public function getInputBytes(): ?int
+ { /* @ydl-stub */ }
+
+public function setDigests(?array $digests): self
+ { /* @ydl-stub */ }
+
+public function getDigests(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/HashHmacRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class HashHmacRequest extends Model
+{
+public ?string $input = null;
+public ?string $secret = null;
+public ?string $algorithm = null;
+public function setInput(?string $input): self
+ { /* @ydl-stub */ }
+
+public function getInput(): ?string
+ { /* @ydl-stub */ }
+
+public function setSecret(?string $secret): self
+ { /* @ydl-stub */ }
+
+public function getSecret(): ?string
+ { /* @ydl-stub */ }
+
+public function setAlgorithm(?string $algorithm): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithm(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/HashHmacResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class HashHmacResponse extends Model
+{
+public ?bool $success = null;
+public ?string $algorithm = null;
+public ?string $hex = null;
+public ?string $base64 = null;
+public ?string $base64url = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAlgorithm(?string $algorithm): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithm(): ?string
+ { /* @ydl-stub */ }
+
+public function setHex(?string $hex): self
+ { /* @ydl-stub */ }
+
+public function getHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setBase64(?string $base64): self
+ { /* @ydl-stub */ }
+
+public function getBase64(): ?string
+ { /* @ydl-stub */ }
+
+public function setBase64url(?string $base64url): self
+ { /* @ydl-stub */ }
+
+public function getBase64url(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/MorseDecodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class MorseDecodeRequest extends Model
+{
+public ?string $morse = null;
+public function setMorse(?string $morse): self
+ { /* @ydl-stub */ }
+
+public function getMorse(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/MorseDecodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class MorseDecodeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $morse = null;
+public ?string $decoded = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMorse(?string $morse): self
+ { /* @ydl-stub */ }
+
+public function getMorse(): ?string
+ { /* @ydl-stub */ }
+
+public function setDecoded(?string $decoded): self
+ { /* @ydl-stub */ }
+
+public function getDecoded(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/MorseEncodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class MorseEncodeRequest extends Model
+{
+public ?string $text = null;
+public function setText(?string $text): self
+ { /* @ydl-stub */ }
+
+public function getText(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/MorseEncodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding;
+use YakNet\Api\Model;
+class MorseEncodeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $original = null;
+public ?string $morse = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setOriginal(?string $original): self
+ { /* @ydl-stub */ }
+
+public function getOriginal(): ?string
+ { /* @ydl-stub */ }
+
+public function setMorse(?string $morse): self
+ { /* @ydl-stub */ }
+
+public function getMorse(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/Resource/Base.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding\Resource;
+use YakNet\Api\Encoding\BaseDecodeRequest;
+use YakNet\Api\Encoding\BaseDecodeResponse;
+use YakNet\Api\Encoding\BaseEncodeRequest;
+use YakNet\Api\Encoding\BaseEncodeResponse;
+use YakNet\Api\Service\Resource;
+class Base extends Resource
+{
+public function encode(BaseEncodeRequest|array $postBody = [], array $optParams = []): BaseEncodeResponse
+ { /* @ydl-stub */ }
+
+public function decode(BaseDecodeRequest|array $postBody = [], array $optParams = []): BaseDecodeResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/Resource/Hashing.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding\Resource;
+use YakNet\Api\Encoding\HashDigestRequest;
+use YakNet\Api\Encoding\HashDigestResponse;
+use YakNet\Api\Encoding\HashHmacRequest;
+use YakNet\Api\Encoding\HashHmacResponse;
+use YakNet\Api\Service\Resource;
+class Hashing extends Resource
+{
+public function digest(HashDigestRequest|array $postBody = [], array $optParams = []): HashDigestResponse
+ { /* @ydl-stub */ }
+
+public function hmac(HashHmacRequest|array $postBody = [], array $optParams = []): HashHmacResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding/Resource/Morse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Encoding\Resource;
+use YakNet\Api\Encoding\MorseDecodeRequest;
+use YakNet\Api\Encoding\MorseDecodeResponse;
+use YakNet\Api\Encoding\MorseEncodeRequest;
+use YakNet\Api\Encoding\MorseEncodeResponse;
+use YakNet\Api\Service\Resource;
+class Morse extends Resource
+{
+public function encode(MorseEncodeRequest|array $postBody = [], array $optParams = []): MorseEncodeResponse
+ { /* @ydl-stub */ }
+
+public function decode(MorseDecodeRequest|array $postBody = [], array $optParams = []): MorseDecodeResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Encoding.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Encoding\Resource\Base;
+use YakNet\Api\Encoding\Resource\Hashing;
+use YakNet\Api\Encoding\Resource\Morse;
+use YakNet\Api\Service;
+class Encoding extends Service
+{
+public Base $base;
+public Hashing $hashing;
+public Morse $morse;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/Exception/YakNetException.php
 // ========================================================
 declare(strict_types=1);
@@ -6355,6 +9171,372 @@ public function getRawBody(): string
  { /* @ydl-stub */ }
 
 public function getPayload(): array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/BoundingBox.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class BoundingBox extends Model
+{
+public ?float $min_lat = null;
+public ?float $max_lat = null;
+public ?float $min_lng = null;
+public ?float $max_lng = null;
+public function setMinLat(?float $minLat): self
+ { /* @ydl-stub */ }
+
+public function getMinLat(): ?float
+ { /* @ydl-stub */ }
+
+public function setMaxLat(?float $maxLat): self
+ { /* @ydl-stub */ }
+
+public function getMaxLat(): ?float
+ { /* @ydl-stub */ }
+
+public function setMinLng(?float $minLng): self
+ { /* @ydl-stub */ }
+
+public function getMinLng(): ?float
+ { /* @ydl-stub */ }
+
+public function setMaxLng(?float $maxLng): self
+ { /* @ydl-stub */ }
+
+public function getMaxLng(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoBboxRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoBboxRequest extends Model
+{
+public ?float $lat = null;
+public ?float $lng = null;
+public ?float $radius_km = null;
+public function setLat(?float $lat): self
+ { /* @ydl-stub */ }
+
+public function getLat(): ?float
+ { /* @ydl-stub */ }
+
+public function setLng(?float $lng): self
+ { /* @ydl-stub */ }
+
+public function getLng(): ?float
+ { /* @ydl-stub */ }
+
+public function setRadiusKm(?float $radiusKm): self
+ { /* @ydl-stub */ }
+
+public function getRadiusKm(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoBboxResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoBboxResponse extends Model
+{
+public ?bool $success = null;
+public ?GeoPoint $center = null;
+public ?float $radius_km = null;
+public ?BoundingBox $bbox = null;
+protected array $propertyModelMap = [
+'center' => GeoPoint::class,
+'bbox' => BoundingBox::class,
+];
+protected array $propertyDataTypes = [
+'center' => 'object',
+'bbox' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCenter(?GeoPoint $center): self
+ { /* @ydl-stub */ }
+
+public function getCenter(): ?GeoPoint
+ { /* @ydl-stub */ }
+
+public function setRadiusKm(?float $radiusKm): self
+ { /* @ydl-stub */ }
+
+public function getRadiusKm(): ?float
+ { /* @ydl-stub */ }
+
+public function setBbox(?BoundingBox $bbox): self
+ { /* @ydl-stub */ }
+
+public function getBbox(): ?BoundingBox
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoBetweenRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoBetweenRequest extends Model
+{
+public ?float $lat1 = null;
+public ?float $lng1 = null;
+public ?float $lat2 = null;
+public ?float $lng2 = null;
+public function setLat1(?float $lat1): self
+ { /* @ydl-stub */ }
+
+public function getLat1(): ?float
+ { /* @ydl-stub */ }
+
+public function setLng1(?float $lng1): self
+ { /* @ydl-stub */ }
+
+public function getLng1(): ?float
+ { /* @ydl-stub */ }
+
+public function setLat2(?float $lat2): self
+ { /* @ydl-stub */ }
+
+public function getLat2(): ?float
+ { /* @ydl-stub */ }
+
+public function setLng2(?float $lng2): self
+ { /* @ydl-stub */ }
+
+public function getLng2(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoBetweenResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoBetweenResponse extends Model
+{
+public ?bool $success = null;
+public ?float $distance_km = null;
+public ?float $distance_meters = null;
+public ?float $distance_miles = null;
+public ?float $distance_nautical_miles = null;
+public ?float $bearing_degrees = null;
+public ?string $compass_direction_tr = null;
+public ?GeoPoint $midpoint = null;
+protected array $propertyModelMap = [
+'midpoint' => GeoPoint::class,
+];
+protected array $propertyDataTypes = [
+'midpoint' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDistanceKm(?float $distanceKm): self
+ { /* @ydl-stub */ }
+
+public function getDistanceKm(): ?float
+ { /* @ydl-stub */ }
+
+public function setDistanceMeters(?float $distanceMeters): self
+ { /* @ydl-stub */ }
+
+public function getDistanceMeters(): ?float
+ { /* @ydl-stub */ }
+
+public function setDistanceMiles(?float $distanceMiles): self
+ { /* @ydl-stub */ }
+
+public function getDistanceMiles(): ?float
+ { /* @ydl-stub */ }
+
+public function setDistanceNauticalMiles(?float $distanceNauticalMiles): self
+ { /* @ydl-stub */ }
+
+public function getDistanceNauticalMiles(): ?float
+ { /* @ydl-stub */ }
+
+public function setBearingDegrees(?float $bearingDegrees): self
+ { /* @ydl-stub */ }
+
+public function getBearingDegrees(): ?float
+ { /* @ydl-stub */ }
+
+public function setCompassDirectionTr(?string $compassDirectionTr): self
+ { /* @ydl-stub */ }
+
+public function getCompassDirectionTr(): ?string
+ { /* @ydl-stub */ }
+
+public function setMidpoint(?GeoPoint $midpoint): self
+ { /* @ydl-stub */ }
+
+public function getMidpoint(): ?GeoPoint
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoCitiesRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoCitiesRequest extends Model
+{
+public ?string $from_city = null;
+public ?string $to_city = null;
+public function setFromCity(?string $fromCity): self
+ { /* @ydl-stub */ }
+
+public function getFromCity(): ?string
+ { /* @ydl-stub */ }
+
+public function setToCity(?string $toCity): self
+ { /* @ydl-stub */ }
+
+public function getToCity(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoCitiesResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoCitiesResponse extends Model
+{
+public ?bool $success = null;
+public ?string $from_city = null;
+public ?string $to_city = null;
+public ?float $air_distance_km = null;
+public ?float $estimated_road_km = null;
+public ?float $estimated_drive_hours = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setFromCity(?string $fromCity): self
+ { /* @ydl-stub */ }
+
+public function getFromCity(): ?string
+ { /* @ydl-stub */ }
+
+public function setToCity(?string $toCity): self
+ { /* @ydl-stub */ }
+
+public function getToCity(): ?string
+ { /* @ydl-stub */ }
+
+public function setAirDistanceKm(?float $airDistanceKm): self
+ { /* @ydl-stub */ }
+
+public function getAirDistanceKm(): ?float
+ { /* @ydl-stub */ }
+
+public function setEstimatedRoadKm(?float $estimatedRoadKm): self
+ { /* @ydl-stub */ }
+
+public function getEstimatedRoadKm(): ?float
+ { /* @ydl-stub */ }
+
+public function setEstimatedDriveHours(?float $estimatedDriveHours): self
+ { /* @ydl-stub */ }
+
+public function getEstimatedDriveHours(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/GeoPoint.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial;
+use YakNet\Api\Model;
+class GeoPoint extends Model
+{
+public ?float $latitude = null;
+public ?float $longitude = null;
+public function setLatitude(?float $latitude): self
+ { /* @ydl-stub */ }
+
+public function getLatitude(): ?float
+ { /* @ydl-stub */ }
+
+public function setLongitude(?float $longitude): self
+ { /* @ydl-stub */ }
+
+public function getLongitude(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial/Resource/Distance.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\GeoSpatial\Resource;
+use YakNet\Api\GeoSpatial\GeoBboxRequest;
+use YakNet\Api\GeoSpatial\GeoBboxResponse;
+use YakNet\Api\GeoSpatial\GeoBetweenRequest;
+use YakNet\Api\GeoSpatial\GeoBetweenResponse;
+use YakNet\Api\GeoSpatial\GeoCitiesRequest;
+use YakNet\Api\GeoSpatial\GeoCitiesResponse;
+use YakNet\Api\Service\Resource;
+class Distance extends Resource
+{
+public function between(GeoBetweenRequest|array $postBody = [], array $optParams = []): GeoBetweenResponse
+ { /* @ydl-stub */ }
+
+public function cities(GeoCitiesRequest|array $postBody = [], array $optParams = []): GeoCitiesResponse
+ { /* @ydl-stub */ }
+
+public function bbox(GeoBboxRequest|array $postBody = [], array $optParams = []): GeoBboxResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/GeoSpatial.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\GeoSpatial\Resource\Distance;
+use YakNet\Api\Service;
+class GeoSpatial extends Service
+{
+public Distance $distance;
+public function __construct(Client|array $clientOrConfig = [])
  { /* @ydl-stub */ }
 
 }
@@ -6493,6 +9675,2292 @@ namespace YakNet\Api\Http;
 interface TransportInterface
 {
 public function send(string $method, string $url, array $headers = [], ?string $body = null, int $timeout = 15): HttpResponse;
+}
+
+// ========================================================
+// File: src/HttpInspector/HeaderFinding.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector;
+use YakNet\Api\Model;
+class HeaderFinding extends Model
+{
+public ?string $header = null;
+public ?string $status = null;
+public ?string $recommendation = null;
+public function setHeader(?string $header): self
+ { /* @ydl-stub */ }
+
+public function getHeader(): ?string
+ { /* @ydl-stub */ }
+
+public function setStatus(?string $status): self
+ { /* @ydl-stub */ }
+
+public function getStatus(): ?string
+ { /* @ydl-stub */ }
+
+public function setRecommendation(?string $recommendation): self
+ { /* @ydl-stub */ }
+
+public function getRecommendation(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector/HttpStatusInfo.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector;
+use YakNet\Api\Model;
+class HttpStatusInfo extends Model
+{
+public ?bool $success = null;
+public ?int $code = null;
+public ?string $category = null;
+public ?string $phrase = null;
+public ?string $title_tr = null;
+public ?bool $retryable = null;
+public ?bool $cacheable = null;
+public ?string $description_tr = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCode(?int $code): self
+ { /* @ydl-stub */ }
+
+public function getCode(): ?int
+ { /* @ydl-stub */ }
+
+public function setCategory(?string $category): self
+ { /* @ydl-stub */ }
+
+public function getCategory(): ?string
+ { /* @ydl-stub */ }
+
+public function setPhrase(?string $phrase): self
+ { /* @ydl-stub */ }
+
+public function getPhrase(): ?string
+ { /* @ydl-stub */ }
+
+public function setTitleTr(?string $titleTr): self
+ { /* @ydl-stub */ }
+
+public function getTitleTr(): ?string
+ { /* @ydl-stub */ }
+
+public function setRetryable(?bool $retryable): self
+ { /* @ydl-stub */ }
+
+public function getRetryable(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCacheable(?bool $cacheable): self
+ { /* @ydl-stub */ }
+
+public function getCacheable(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDescriptionTr(?string $descriptionTr): self
+ { /* @ydl-stub */ }
+
+public function getDescriptionTr(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector/HttpStatusListResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector;
+use YakNet\Api\Collection;
+class HttpStatusListResponse extends Collection
+{
+protected string $collectionKey = 'codes';
+public ?bool $success = null;
+public ?int $count = null;
+public ?array $codes = null;
+protected array $propertyModelMap = [
+'codes' => HttpStatusInfo::class,
+];
+protected array $propertyDataTypes = [
+'codes' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setCodes(?array $codes): self
+ { /* @ydl-stub */ }
+
+public function getCodes(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector/Resource/Headers.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector\Resource;
+use YakNet\Api\HttpInspector\SecurityHeadersAuditRequest;
+use YakNet\Api\HttpInspector\SecurityHeadersAuditResponse;
+use YakNet\Api\Service\Resource;
+class Headers extends Resource
+{
+public function auditSecurity(SecurityHeadersAuditRequest|array $postBody = [], array $optParams = []): SecurityHeadersAuditResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector/Resource/StatusCodes.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector\Resource;
+use YakNet\Api\HttpInspector\HttpStatusInfo;
+use YakNet\Api\HttpInspector\HttpStatusListResponse;
+use YakNet\Api\Service\Resource;
+class StatusCodes extends Resource
+{
+public function listResource(array $optParams = []): HttpStatusListResponse
+ { /* @ydl-stub */ }
+
+public function get(string $code, array $optParams = []): HttpStatusInfo
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector/SecurityHeadersAuditRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector;
+use YakNet\Api\Model;
+class SecurityHeadersAuditRequest extends Model
+{
+public ?array $headers = null;
+public function setHeaders(?array $headers): self
+ { /* @ydl-stub */ }
+
+public function getHeaders(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector/SecurityHeadersAuditResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\HttpInspector;
+use YakNet\Api\Collection;
+class SecurityHeadersAuditResponse extends Collection
+{
+protected string $collectionKey = 'findings';
+public ?bool $success = null;
+public ?int $score = null;
+public ?string $grade = null;
+public ?array $passed_headers = null;
+public ?array $findings = null;
+protected array $propertyModelMap = [
+'findings' => HeaderFinding::class,
+];
+protected array $propertyDataTypes = [
+'findings' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setScore(?int $score): self
+ { /* @ydl-stub */ }
+
+public function getScore(): ?int
+ { /* @ydl-stub */ }
+
+public function setGrade(?string $grade): self
+ { /* @ydl-stub */ }
+
+public function getGrade(): ?string
+ { /* @ydl-stub */ }
+
+public function setPassedHeaders(?array $passedHeaders): self
+ { /* @ydl-stub */ }
+
+public function getPassedHeaders(): ?array
+ { /* @ydl-stub */ }
+
+public function setFindings(?array $findings): self
+ { /* @ydl-stub */ }
+
+public function getFindings(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/HttpInspector.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\HttpInspector\Resource\Headers;
+use YakNet\Api\HttpInspector\Resource\StatusCodes;
+use YakNet\Api\Service;
+class HttpInspector extends Service
+{
+public StatusCodes $statusCodes;
+public Headers $headers;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IcsCalendar/CalendarLinksRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IcsCalendar;
+use YakNet\Api\Model;
+class CalendarLinksRequest extends Model
+{
+public ?string $summary = null;
+public ?string $start = null;
+public ?string $end = null;
+public ?string $location = null;
+public ?string $description = null;
+public function setSummary(?string $summary): self
+ { /* @ydl-stub */ }
+
+public function getSummary(): ?string
+ { /* @ydl-stub */ }
+
+public function setStart(?string $start): self
+ { /* @ydl-stub */ }
+
+public function getStart(): ?string
+ { /* @ydl-stub */ }
+
+public function setEnd(?string $end): self
+ { /* @ydl-stub */ }
+
+public function getEnd(): ?string
+ { /* @ydl-stub */ }
+
+public function setLocation(?string $location): self
+ { /* @ydl-stub */ }
+
+public function getLocation(): ?string
+ { /* @ydl-stub */ }
+
+public function setDescription(?string $description): self
+ { /* @ydl-stub */ }
+
+public function getDescription(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IcsCalendar/CalendarLinksResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IcsCalendar;
+use YakNet\Api\Model;
+class CalendarLinksResponse extends Model
+{
+public ?bool $success = null;
+public ?string $google_calendar_url = null;
+public ?string $outlook_live_url = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setGoogleCalendarUrl(?string $googleCalendarUrl): self
+ { /* @ydl-stub */ }
+
+public function getGoogleCalendarUrl(): ?string
+ { /* @ydl-stub */ }
+
+public function setOutlookLiveUrl(?string $outlookLiveUrl): self
+ { /* @ydl-stub */ }
+
+public function getOutlookLiveUrl(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IcsCalendar/IcsGenerateRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IcsCalendar;
+use YakNet\Api\Model;
+class IcsGenerateRequest extends Model
+{
+public ?string $summary = null;
+public ?string $start = null;
+public ?string $end = null;
+public ?string $timezone = null;
+public ?string $location = null;
+public ?string $description = null;
+public ?int $alarm_minutes = null;
+public function setSummary(?string $summary): self
+ { /* @ydl-stub */ }
+
+public function getSummary(): ?string
+ { /* @ydl-stub */ }
+
+public function setStart(?string $start): self
+ { /* @ydl-stub */ }
+
+public function getStart(): ?string
+ { /* @ydl-stub */ }
+
+public function setEnd(?string $end): self
+ { /* @ydl-stub */ }
+
+public function getEnd(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimezone(?string $timezone): self
+ { /* @ydl-stub */ }
+
+public function getTimezone(): ?string
+ { /* @ydl-stub */ }
+
+public function setLocation(?string $location): self
+ { /* @ydl-stub */ }
+
+public function getLocation(): ?string
+ { /* @ydl-stub */ }
+
+public function setDescription(?string $description): self
+ { /* @ydl-stub */ }
+
+public function getDescription(): ?string
+ { /* @ydl-stub */ }
+
+public function setAlarmMinutes(?int $alarmMinutes): self
+ { /* @ydl-stub */ }
+
+public function getAlarmMinutes(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IcsCalendar/IcsGenerateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IcsCalendar;
+use YakNet\Api\Model;
+class IcsGenerateResponse extends Model
+{
+public ?bool $success = null;
+public ?string $uid = null;
+public ?string $mime_type = null;
+public ?string $ics_content = null;
+public ?string $data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setUid(?string $uid): self
+ { /* @ydl-stub */ }
+
+public function getUid(): ?string
+ { /* @ydl-stub */ }
+
+public function setMimeType(?string $mimeType): self
+ { /* @ydl-stub */ }
+
+public function getMimeType(): ?string
+ { /* @ydl-stub */ }
+
+public function setIcsContent(?string $icsContent): self
+ { /* @ydl-stub */ }
+
+public function getIcsContent(): ?string
+ { /* @ydl-stub */ }
+
+public function setDataUri(?string $dataUri): self
+ { /* @ydl-stub */ }
+
+public function getDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IcsCalendar/Resource/Events.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IcsCalendar\Resource;
+use YakNet\Api\IcsCalendar\CalendarLinksRequest;
+use YakNet\Api\IcsCalendar\CalendarLinksResponse;
+use YakNet\Api\IcsCalendar\IcsGenerateRequest;
+use YakNet\Api\IcsCalendar\IcsGenerateResponse;
+use YakNet\Api\Service\Resource;
+class Events extends Resource
+{
+public function generate(IcsGenerateRequest|array $postBody = [], array $optParams = []): IcsGenerateResponse
+ { /* @ydl-stub */ }
+
+public function links(CalendarLinksRequest|array $postBody = [], array $optParams = []): CalendarLinksResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IcsCalendar.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\IcsCalendar\Resource\Events;
+use YakNet\Api\Service;
+class IcsCalendar extends Service
+{
+public Events $events;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/NanoidGenerateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class NanoidGenerateResponse extends Model
+{
+public ?bool $success = null;
+public ?int $size = null;
+public ?int $alphabet_length = null;
+public ?float $entropy_bits = null;
+public ?string $id = null;
+public ?array $ids = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSize(?int $size): self
+ { /* @ydl-stub */ }
+
+public function getSize(): ?int
+ { /* @ydl-stub */ }
+
+public function setAlphabetLength(?int $alphabetLength): self
+ { /* @ydl-stub */ }
+
+public function getAlphabetLength(): ?int
+ { /* @ydl-stub */ }
+
+public function setEntropyBits(?float $entropyBits): self
+ { /* @ydl-stub */ }
+
+public function getEntropyBits(): ?float
+ { /* @ydl-stub */ }
+
+public function setId(?string $id): self
+ { /* @ydl-stub */ }
+
+public function getId(): ?string
+ { /* @ydl-stub */ }
+
+public function setIds(?array $ids): self
+ { /* @ydl-stub */ }
+
+public function getIds(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/Resource/Nanoid.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers\Resource;
+use YakNet\Api\Identifiers\NanoidGenerateResponse;
+use YakNet\Api\Service\Resource;
+class Nanoid extends Resource
+{
+public function generate(array $optParams = []): NanoidGenerateResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/Resource/Snowflake.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers\Resource;
+use YakNet\Api\Identifiers\SnowflakeDecodeRequest;
+use YakNet\Api\Identifiers\SnowflakeDecodeResponse;
+use YakNet\Api\Identifiers\SnowflakeGenerateResponse;
+use YakNet\Api\Service\Resource;
+class Snowflake extends Resource
+{
+public function generate(array $optParams = []): SnowflakeGenerateResponse
+ { /* @ydl-stub */ }
+
+public function decode(SnowflakeDecodeRequest|array $postBody = [], array $optParams = []): SnowflakeDecodeResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/Resource/Ulid.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers\Resource;
+use YakNet\Api\Identifiers\UlidDecodeRequest;
+use YakNet\Api\Identifiers\UlidDecodeResponse;
+use YakNet\Api\Identifiers\UlidGenerateResponse;
+use YakNet\Api\Service\Resource;
+class Ulid extends Resource
+{
+public function generate(array $optParams = []): UlidGenerateResponse
+ { /* @ydl-stub */ }
+
+public function decode(UlidDecodeRequest|array $postBody = [], array $optParams = []): UlidDecodeResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/Resource/Uuid.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers\Resource;
+use YakNet\Api\Identifiers\UuidGenerateResponse;
+use YakNet\Api\Identifiers\UuidInspectRequest;
+use YakNet\Api\Identifiers\UuidInspectResponse;
+use YakNet\Api\Service\Resource;
+class Uuid extends Resource
+{
+public function generate(array $optParams = []): UuidGenerateResponse
+ { /* @ydl-stub */ }
+
+public function inspect(UuidInspectRequest|array $postBody = [], array $optParams = []): UuidInspectResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/SnowflakeDecodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class SnowflakeDecodeRequest extends Model
+{
+public ?string $id = null;
+public function setId(?string $id): self
+ { /* @ydl-stub */ }
+
+public function getId(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/SnowflakeDecodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class SnowflakeDecodeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $id = null;
+public ?int $timestamp_ms = null;
+public ?string $iso_datetime = null;
+public ?int $datacenter_id = null;
+public ?int $worker_id = null;
+public ?int $sequence = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setId(?string $id): self
+ { /* @ydl-stub */ }
+
+public function getId(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimestampMs(?int $timestampMs): self
+ { /* @ydl-stub */ }
+
+public function getTimestampMs(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsoDatetime(?string $isoDatetime): self
+ { /* @ydl-stub */ }
+
+public function getIsoDatetime(): ?string
+ { /* @ydl-stub */ }
+
+public function setDatacenterId(?int $datacenterId): self
+ { /* @ydl-stub */ }
+
+public function getDatacenterId(): ?int
+ { /* @ydl-stub */ }
+
+public function setWorkerId(?int $workerId): self
+ { /* @ydl-stub */ }
+
+public function getWorkerId(): ?int
+ { /* @ydl-stub */ }
+
+public function setSequence(?int $sequence): self
+ { /* @ydl-stub */ }
+
+public function getSequence(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/SnowflakeGenerateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class SnowflakeGenerateResponse extends Model
+{
+public ?bool $success = null;
+public ?int $epoch_ms = null;
+public ?int $datacenter_id = null;
+public ?int $worker_id = null;
+public ?int $count = null;
+public ?string $id = null;
+public ?array $ids = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setEpochMs(?int $epochMs): self
+ { /* @ydl-stub */ }
+
+public function getEpochMs(): ?int
+ { /* @ydl-stub */ }
+
+public function setDatacenterId(?int $datacenterId): self
+ { /* @ydl-stub */ }
+
+public function getDatacenterId(): ?int
+ { /* @ydl-stub */ }
+
+public function setWorkerId(?int $workerId): self
+ { /* @ydl-stub */ }
+
+public function getWorkerId(): ?int
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setId(?string $id): self
+ { /* @ydl-stub */ }
+
+public function getId(): ?string
+ { /* @ydl-stub */ }
+
+public function setIds(?array $ids): self
+ { /* @ydl-stub */ }
+
+public function getIds(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/UlidDecodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class UlidDecodeRequest extends Model
+{
+public ?string $ulid = null;
+public function setUlid(?string $ulid): self
+ { /* @ydl-stub */ }
+
+public function getUlid(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/UlidDecodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class UlidDecodeResponse extends Model
+{
+public ?bool $success = null;
+public ?string $ulid = null;
+public ?bool $valid = null;
+public ?int $timestamp_ms = null;
+public ?string $iso_datetime = null;
+public ?string $randomness_part = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setUlid(?string $ulid): self
+ { /* @ydl-stub */ }
+
+public function getUlid(): ?string
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setTimestampMs(?int $timestampMs): self
+ { /* @ydl-stub */ }
+
+public function getTimestampMs(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsoDatetime(?string $isoDatetime): self
+ { /* @ydl-stub */ }
+
+public function getIsoDatetime(): ?string
+ { /* @ydl-stub */ }
+
+public function setRandomnessPart(?string $randomnessPart): self
+ { /* @ydl-stub */ }
+
+public function getRandomnessPart(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/UlidGenerateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class UlidGenerateResponse extends Model
+{
+public ?bool $success = null;
+public ?int $count = null;
+public ?string $ulid = null;
+public ?array $ulids = null;
+public ?int $timestamp_ms = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setUlid(?string $ulid): self
+ { /* @ydl-stub */ }
+
+public function getUlid(): ?string
+ { /* @ydl-stub */ }
+
+public function setUlids(?array $ulids): self
+ { /* @ydl-stub */ }
+
+public function getUlids(): ?array
+ { /* @ydl-stub */ }
+
+public function setTimestampMs(?int $timestampMs): self
+ { /* @ydl-stub */ }
+
+public function getTimestampMs(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/UuidGenerateResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class UuidGenerateResponse extends Model
+{
+public ?bool $success = null;
+public ?string $version = null;
+public ?int $count = null;
+public ?string $uuid = null;
+public ?array $uuids = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setUuid(?string $uuid): self
+ { /* @ydl-stub */ }
+
+public function getUuid(): ?string
+ { /* @ydl-stub */ }
+
+public function setUuids(?array $uuids): self
+ { /* @ydl-stub */ }
+
+public function getUuids(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/UuidInspectRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class UuidInspectRequest extends Model
+{
+public ?string $uuid = null;
+public function setUuid(?string $uuid): self
+ { /* @ydl-stub */ }
+
+public function getUuid(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers/UuidInspectResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Identifiers;
+use YakNet\Api\Model;
+class UuidInspectResponse extends Model
+{
+public ?bool $success = null;
+public ?string $uuid = null;
+public ?bool $valid = null;
+public ?bool $is_nil = null;
+public ?int $version = null;
+public ?string $variant = null;
+public ?string $urn = null;
+public ?int $timestamp_ms = null;
+public ?string $iso_datetime = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setUuid(?string $uuid): self
+ { /* @ydl-stub */ }
+
+public function getUuid(): ?string
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setIsNil(?bool $isNil): self
+ { /* @ydl-stub */ }
+
+public function getIsNil(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVersion(?int $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?int
+ { /* @ydl-stub */ }
+
+public function setVariant(?string $variant): self
+ { /* @ydl-stub */ }
+
+public function getVariant(): ?string
+ { /* @ydl-stub */ }
+
+public function setUrn(?string $urn): self
+ { /* @ydl-stub */ }
+
+public function getUrn(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimestampMs(?int $timestampMs): self
+ { /* @ydl-stub */ }
+
+public function getTimestampMs(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsoDatetime(?string $isoDatetime): self
+ { /* @ydl-stub */ }
+
+public function getIsoDatetime(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Identifiers.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Identifiers\Resource\Nanoid;
+use YakNet\Api\Identifiers\Resource\Snowflake;
+use YakNet\Api\Identifiers\Resource\Ulid;
+use YakNet\Api\Identifiers\Resource\Uuid;
+use YakNet\Api\Service;
+class Identifiers extends Service
+{
+public Uuid $uuid;
+public Ulid $ulid;
+public Snowflake $snowflake;
+public Nanoid $nanoid;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/ContainsRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Model;
+class ContainsRequest extends Model
+{
+public ?string $cidr = null;
+public ?string $ip = null;
+public function setCidr(?string $cidr): self
+ { /* @ydl-stub */ }
+
+public function getCidr(): ?string
+ { /* @ydl-stub */ }
+
+public function setIp(?string $ip): self
+ { /* @ydl-stub */ }
+
+public function getIp(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/ContainsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Model;
+class ContainsResponse extends Model
+{
+public ?bool $success = null;
+public ?string $cidr = null;
+public ?string $ip = null;
+public ?bool $contains = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCidr(?string $cidr): self
+ { /* @ydl-stub */ }
+
+public function getCidr(): ?string
+ { /* @ydl-stub */ }
+
+public function setIp(?string $ip): self
+ { /* @ydl-stub */ }
+
+public function getIp(): ?string
+ { /* @ydl-stub */ }
+
+public function setContains(?bool $contains): self
+ { /* @ydl-stub */ }
+
+public function getContains(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/Resource/Cidr.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc\Resource;
+use YakNet\Api\IpCalc\ContainsRequest;
+use YakNet\Api\IpCalc\ContainsResponse;
+use YakNet\Api\IpCalc\SplitSubnetsRequest;
+use YakNet\Api\IpCalc\SplitSubnetsResponse;
+use YakNet\Api\IpCalc\SubnetRequest;
+use YakNet\Api\IpCalc\SubnetResponse;
+use YakNet\Api\Service\Resource;
+class Cidr extends Resource
+{
+public function subnet(SubnetRequest|array $postBody = [], array $optParams = []): SubnetResponse
+ { /* @ydl-stub */ }
+
+public function contains(ContainsRequest|array $postBody = [], array $optParams = []): ContainsResponse
+ { /* @ydl-stub */ }
+
+public function split(SplitSubnetsRequest|array $postBody = [], array $optParams = []): SplitSubnetsResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/SplitSubnetsRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Model;
+class SplitSubnetsRequest extends Model
+{
+public ?string $cidr = null;
+public ?int $new_prefix = null;
+public function setCidr(?string $cidr): self
+ { /* @ydl-stub */ }
+
+public function getCidr(): ?string
+ { /* @ydl-stub */ }
+
+public function setNewPrefix(?int $newPrefix): self
+ { /* @ydl-stub */ }
+
+public function getNewPrefix(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/SplitSubnetsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Collection;
+class SplitSubnetsResponse extends Collection
+{
+protected string $collectionKey = 'subnets';
+public ?bool $success = null;
+public ?string $parent_cidr = null;
+public ?int $new_prefix = null;
+public ?int $subnet_count = null;
+public ?array $subnets = null;
+protected array $propertyModelMap = [
+'subnets' => SubnetItem::class,
+];
+protected array $propertyDataTypes = [
+'subnets' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setParentCidr(?string $parentCidr): self
+ { /* @ydl-stub */ }
+
+public function getParentCidr(): ?string
+ { /* @ydl-stub */ }
+
+public function setNewPrefix(?int $newPrefix): self
+ { /* @ydl-stub */ }
+
+public function getNewPrefix(): ?int
+ { /* @ydl-stub */ }
+
+public function setSubnetCount(?int $subnetCount): self
+ { /* @ydl-stub */ }
+
+public function getSubnetCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setSubnets(?array $subnets): self
+ { /* @ydl-stub */ }
+
+public function getSubnets(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/SubnetItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Model;
+class SubnetItem extends Model
+{
+public ?string $cidr = null;
+public ?string $network = null;
+public ?string $broadcast = null;
+public ?int $usable_hosts = null;
+public function setCidr(?string $cidr): self
+ { /* @ydl-stub */ }
+
+public function getCidr(): ?string
+ { /* @ydl-stub */ }
+
+public function setNetwork(?string $network): self
+ { /* @ydl-stub */ }
+
+public function getNetwork(): ?string
+ { /* @ydl-stub */ }
+
+public function setBroadcast(?string $broadcast): self
+ { /* @ydl-stub */ }
+
+public function getBroadcast(): ?string
+ { /* @ydl-stub */ }
+
+public function setUsableHosts(?int $usableHosts): self
+ { /* @ydl-stub */ }
+
+public function getUsableHosts(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/SubnetRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Model;
+class SubnetRequest extends Model
+{
+public ?string $cidr = null;
+public function setCidr(?string $cidr): self
+ { /* @ydl-stub */ }
+
+public function getCidr(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc/SubnetResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IpCalc;
+use YakNet\Api\Model;
+class SubnetResponse extends Model
+{
+public ?bool $success = null;
+public ?int $version = null;
+public ?string $input = null;
+public ?string $network_address = null;
+public ?string $broadcast_address = null;
+public ?string $netmask = null;
+public ?string $wildcard_mask = null;
+public ?string $binary_netmask = null;
+public ?int $prefix_length = null;
+public ?string $first_usable_host = null;
+public ?string $last_usable_host = null;
+public ?int $total_addresses = null;
+public ?int $usable_hosts = null;
+public ?string $scope = null;
+public ?string $reverse_dns_ptr = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVersion(?int $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?int
+ { /* @ydl-stub */ }
+
+public function setInput(?string $input): self
+ { /* @ydl-stub */ }
+
+public function getInput(): ?string
+ { /* @ydl-stub */ }
+
+public function setNetworkAddress(?string $networkAddress): self
+ { /* @ydl-stub */ }
+
+public function getNetworkAddress(): ?string
+ { /* @ydl-stub */ }
+
+public function setBroadcastAddress(?string $broadcastAddress): self
+ { /* @ydl-stub */ }
+
+public function getBroadcastAddress(): ?string
+ { /* @ydl-stub */ }
+
+public function setNetmask(?string $netmask): self
+ { /* @ydl-stub */ }
+
+public function getNetmask(): ?string
+ { /* @ydl-stub */ }
+
+public function setWildcardMask(?string $wildcardMask): self
+ { /* @ydl-stub */ }
+
+public function getWildcardMask(): ?string
+ { /* @ydl-stub */ }
+
+public function setBinaryNetmask(?string $binaryNetmask): self
+ { /* @ydl-stub */ }
+
+public function getBinaryNetmask(): ?string
+ { /* @ydl-stub */ }
+
+public function setPrefixLength(?int $prefixLength): self
+ { /* @ydl-stub */ }
+
+public function getPrefixLength(): ?int
+ { /* @ydl-stub */ }
+
+public function setFirstUsableHost(?string $firstUsableHost): self
+ { /* @ydl-stub */ }
+
+public function getFirstUsableHost(): ?string
+ { /* @ydl-stub */ }
+
+public function setLastUsableHost(?string $lastUsableHost): self
+ { /* @ydl-stub */ }
+
+public function getLastUsableHost(): ?string
+ { /* @ydl-stub */ }
+
+public function setTotalAddresses(?int $totalAddresses): self
+ { /* @ydl-stub */ }
+
+public function getTotalAddresses(): ?int
+ { /* @ydl-stub */ }
+
+public function setUsableHosts(?int $usableHosts): self
+ { /* @ydl-stub */ }
+
+public function getUsableHosts(): ?int
+ { /* @ydl-stub */ }
+
+public function setScope(?string $scope): self
+ { /* @ydl-stub */ }
+
+public function getScope(): ?string
+ { /* @ydl-stub */ }
+
+public function setReverseDnsPtr(?string $reverseDnsPtr): self
+ { /* @ydl-stub */ }
+
+public function getReverseDnsPtr(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IpCalc.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\IpCalc\Resource\Cidr;
+use YakNet\Api\Service;
+class IpCalc extends Service
+{
+public Cidr $cidr;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/HijriConvertResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar;
+use YakNet\Api\Model;
+class HijriConvertResponse extends Model
+{
+public ?bool $success = null;
+public ?string $gregorian_date = null;
+public ?int $hijri_year = null;
+public ?int $hijri_month = null;
+public ?int $hijri_day = null;
+public ?string $hijri_month_name = null;
+public ?string $hijri_formatted = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setGregorianDate(?string $gregorianDate): self
+ { /* @ydl-stub */ }
+
+public function getGregorianDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setHijriYear(?int $hijriYear): self
+ { /* @ydl-stub */ }
+
+public function getHijriYear(): ?int
+ { /* @ydl-stub */ }
+
+public function setHijriMonth(?int $hijriMonth): self
+ { /* @ydl-stub */ }
+
+public function getHijriMonth(): ?int
+ { /* @ydl-stub */ }
+
+public function setHijriDay(?int $hijriDay): self
+ { /* @ydl-stub */ }
+
+public function getHijriDay(): ?int
+ { /* @ydl-stub */ }
+
+public function setHijriMonthName(?string $hijriMonthName): self
+ { /* @ydl-stub */ }
+
+public function getHijriMonthName(): ?string
+ { /* @ydl-stub */ }
+
+public function setHijriFormatted(?string $hijriFormatted): self
+ { /* @ydl-stub */ }
+
+public function getHijriFormatted(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/HolyDayEvent.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar;
+use YakNet\Api\Model;
+class HolyDayEvent extends Model
+{
+public ?string $gregorian_date = null;
+public ?int $hijri_year = null;
+public ?string $name = null;
+public function setGregorianDate(?string $gregorianDate): self
+ { /* @ydl-stub */ }
+
+public function getGregorianDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setHijriYear(?int $hijriYear): self
+ { /* @ydl-stub */ }
+
+public function getHijriYear(): ?int
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/HolyDaysResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar;
+use YakNet\Api\Collection;
+class HolyDaysResponse extends Collection
+{
+protected string $collectionKey = 'events';
+public ?bool $success = null;
+public ?int $year = null;
+public ?int $count = null;
+public ?array $events = null;
+protected array $propertyModelMap = [
+'events' => HolyDayEvent::class,
+];
+protected array $propertyDataTypes = [
+'events' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setYear(?int $year): self
+ { /* @ydl-stub */ }
+
+public function getYear(): ?int
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setEvents(?array $events): self
+ { /* @ydl-stub */ }
+
+public function getEvents(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/PrayerDailySchedule.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar;
+use YakNet\Api\Model;
+class PrayerDailySchedule extends Model
+{
+public ?string $imsak = null;
+public ?string $gunes = null;
+public ?string $ogle = null;
+public ?string $ikindi = null;
+public ?string $aksam = null;
+public ?string $yatsi = null;
+public function setImsak(?string $imsak): self
+ { /* @ydl-stub */ }
+
+public function getImsak(): ?string
+ { /* @ydl-stub */ }
+
+public function setGunes(?string $gunes): self
+ { /* @ydl-stub */ }
+
+public function getGunes(): ?string
+ { /* @ydl-stub */ }
+
+public function setOgle(?string $ogle): self
+ { /* @ydl-stub */ }
+
+public function getOgle(): ?string
+ { /* @ydl-stub */ }
+
+public function setIkindi(?string $ikindi): self
+ { /* @ydl-stub */ }
+
+public function getIkindi(): ?string
+ { /* @ydl-stub */ }
+
+public function setAksam(?string $aksam): self
+ { /* @ydl-stub */ }
+
+public function getAksam(): ?string
+ { /* @ydl-stub */ }
+
+public function setYatsi(?string $yatsi): self
+ { /* @ydl-stub */ }
+
+public function getYatsi(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/PrayerTimesResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar;
+use YakNet\Api\Model;
+class PrayerTimesResponse extends Model
+{
+public ?bool $success = null;
+public ?string $location = null;
+public ?string $date = null;
+public ?float $latitude = null;
+public ?float $longitude = null;
+public ?PrayerDailySchedule $times = null;
+protected array $propertyModelMap = [
+'times' => PrayerDailySchedule::class,
+];
+protected array $propertyDataTypes = [
+'times' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setLocation(?string $location): self
+ { /* @ydl-stub */ }
+
+public function getLocation(): ?string
+ { /* @ydl-stub */ }
+
+public function setDate(?string $date): self
+ { /* @ydl-stub */ }
+
+public function getDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setLatitude(?float $latitude): self
+ { /* @ydl-stub */ }
+
+public function getLatitude(): ?float
+ { /* @ydl-stub */ }
+
+public function setLongitude(?float $longitude): self
+ { /* @ydl-stub */ }
+
+public function getLongitude(): ?float
+ { /* @ydl-stub */ }
+
+public function setTimes(?PrayerDailySchedule $times): self
+ { /* @ydl-stub */ }
+
+public function getTimes(): ?PrayerDailySchedule
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/Resource/Hijri.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar\Resource;
+use YakNet\Api\IslamicCalendar\HijriConvertResponse;
+use YakNet\Api\IslamicCalendar\HolyDaysResponse;
+use YakNet\Api\Service\Resource;
+class Hijri extends Resource
+{
+public function convert(array $optParams = []): HijriConvertResponse
+ { /* @ydl-stub */ }
+
+public function holyDays(array $optParams = []): HolyDaysResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar/Resource/Prayer.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\IslamicCalendar\Resource;
+use YakNet\Api\IslamicCalendar\PrayerTimesResponse;
+use YakNet\Api\Service\Resource;
+class Prayer extends Resource
+{
+public function times(array $optParams = []): PrayerTimesResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/IslamicCalendar.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\IslamicCalendar\Resource\Hijri;
+use YakNet\Api\IslamicCalendar\Resource\Prayer;
+use YakNet\Api\Service;
+class IslamicCalendar extends Service
+{
+public Hijri $hijri;
+public Prayer $prayer;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/JwtDecodeRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio;
+use YakNet\Api\Model;
+class JwtDecodeRequest extends Model
+{
+public ?string $token = null;
+public function setToken(?string $token): self
+ { /* @ydl-stub */ }
+
+public function getToken(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/JwtDecodeResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio;
+use YakNet\Api\Model;
+class JwtDecodeResponse extends Model
+{
+public ?bool $success = null;
+public ?bool $malformed = null;
+public ?string $algorithm = null;
+public ?string $type = null;
+public ?array $header = null;
+public ?array $payload = null;
+public ?string $signature_hex = null;
+public ?bool $is_expired = null;
+public ?bool $not_yet_valid = null;
+public ?string $expires_at = null;
+public ?string $issued_at = null;
+public ?array $warnings = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMalformed(?bool $malformed): self
+ { /* @ydl-stub */ }
+
+public function getMalformed(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAlgorithm(?string $algorithm): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithm(): ?string
+ { /* @ydl-stub */ }
+
+public function setType(?string $type): self
+ { /* @ydl-stub */ }
+
+public function getType(): ?string
+ { /* @ydl-stub */ }
+
+public function setHeader(?array $header): self
+ { /* @ydl-stub */ }
+
+public function getHeader(): ?array
+ { /* @ydl-stub */ }
+
+public function setPayload(?array $payload): self
+ { /* @ydl-stub */ }
+
+public function getPayload(): ?array
+ { /* @ydl-stub */ }
+
+public function setSignatureHex(?string $signatureHex): self
+ { /* @ydl-stub */ }
+
+public function getSignatureHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setIsExpired(?bool $isExpired): self
+ { /* @ydl-stub */ }
+
+public function getIsExpired(): ?bool
+ { /* @ydl-stub */ }
+
+public function setNotYetValid(?bool $notYetValid): self
+ { /* @ydl-stub */ }
+
+public function getNotYetValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setExpiresAt(?string $expiresAt): self
+ { /* @ydl-stub */ }
+
+public function getExpiresAt(): ?string
+ { /* @ydl-stub */ }
+
+public function setIssuedAt(?string $issuedAt): self
+ { /* @ydl-stub */ }
+
+public function getIssuedAt(): ?string
+ { /* @ydl-stub */ }
+
+public function setWarnings(?array $warnings): self
+ { /* @ydl-stub */ }
+
+public function getWarnings(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/JwtSignRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio;
+use YakNet\Api\Model;
+class JwtSignRequest extends Model
+{
+public ?array $payload = null;
+public ?string $secret = null;
+public ?string $algorithm = null;
+public ?int $expires_in = null;
+public ?string $issuer = null;
+public ?string $subject = null;
+public function setPayload(?array $payload): self
+ { /* @ydl-stub */ }
+
+public function getPayload(): ?array
+ { /* @ydl-stub */ }
+
+public function setSecret(?string $secret): self
+ { /* @ydl-stub */ }
+
+public function getSecret(): ?string
+ { /* @ydl-stub */ }
+
+public function setAlgorithm(?string $algorithm): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithm(): ?string
+ { /* @ydl-stub */ }
+
+public function setExpiresIn(?int $expiresIn): self
+ { /* @ydl-stub */ }
+
+public function getExpiresIn(): ?int
+ { /* @ydl-stub */ }
+
+public function setIssuer(?string $issuer): self
+ { /* @ydl-stub */ }
+
+public function getIssuer(): ?string
+ { /* @ydl-stub */ }
+
+public function setSubject(?string $subject): self
+ { /* @ydl-stub */ }
+
+public function getSubject(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/JwtSignResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio;
+use YakNet\Api\Model;
+class JwtSignResponse extends Model
+{
+public ?bool $success = null;
+public ?string $algorithm = null;
+public ?string $token = null;
+public ?array $claims = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAlgorithm(?string $algorithm): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithm(): ?string
+ { /* @ydl-stub */ }
+
+public function setToken(?string $token): self
+ { /* @ydl-stub */ }
+
+public function getToken(): ?string
+ { /* @ydl-stub */ }
+
+public function setClaims(?array $claims): self
+ { /* @ydl-stub */ }
+
+public function getClaims(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/JwtVerifyRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio;
+use YakNet\Api\Model;
+class JwtVerifyRequest extends Model
+{
+public ?string $token = null;
+public ?string $secret = null;
+public ?int $leeway_seconds = null;
+public function setToken(?string $token): self
+ { /* @ydl-stub */ }
+
+public function getToken(): ?string
+ { /* @ydl-stub */ }
+
+public function setSecret(?string $secret): self
+ { /* @ydl-stub */ }
+
+public function getSecret(): ?string
+ { /* @ydl-stub */ }
+
+public function setLeewaySeconds(?int $leewaySeconds): self
+ { /* @ydl-stub */ }
+
+public function getLeewaySeconds(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/JwtVerifyResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio;
+use YakNet\Api\Model;
+class JwtVerifyResponse extends Model
+{
+public ?bool $success = null;
+public ?bool $valid = null;
+public ?bool $signature_valid = null;
+public ?string $reason = null;
+public ?string $algorithm = null;
+public ?array $payload = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSignatureValid(?bool $signatureValid): self
+ { /* @ydl-stub */ }
+
+public function getSignatureValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setReason(?string $reason): self
+ { /* @ydl-stub */ }
+
+public function getReason(): ?string
+ { /* @ydl-stub */ }
+
+public function setAlgorithm(?string $algorithm): self
+ { /* @ydl-stub */ }
+
+public function getAlgorithm(): ?string
+ { /* @ydl-stub */ }
+
+public function setPayload(?array $payload): self
+ { /* @ydl-stub */ }
+
+public function getPayload(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio/Resource/Tokens.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\JwtStudio\Resource;
+use YakNet\Api\JwtStudio\JwtDecodeRequest;
+use YakNet\Api\JwtStudio\JwtDecodeResponse;
+use YakNet\Api\JwtStudio\JwtSignRequest;
+use YakNet\Api\JwtStudio\JwtSignResponse;
+use YakNet\Api\JwtStudio\JwtVerifyRequest;
+use YakNet\Api\JwtStudio\JwtVerifyResponse;
+use YakNet\Api\Service\Resource;
+class Tokens extends Resource
+{
+public function decode(JwtDecodeRequest|array $postBody = [], array $optParams = []): JwtDecodeResponse
+ { /* @ydl-stub */ }
+
+public function sign(JwtSignRequest|array $postBody = [], array $optParams = []): JwtSignResponse
+ { /* @ydl-stub */ }
+
+public function verify(JwtVerifyRequest|array $postBody = [], array $optParams = []): JwtVerifyResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/JwtStudio.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\JwtStudio\Resource\Tokens;
+use YakNet\Api\Service;
+class JwtStudio extends Service
+{
+public Tokens $tokens;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc/AmortizationRow.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\LoanCalc;
+use YakNet\Api\Model;
+class AmortizationRow extends Model
+{
+public ?int $month = null;
+public ?float $installment = null;
+public ?float $principal_paid = null;
+public ?float $interest_paid = null;
+public ?float $tax_paid = null;
+public ?float $remaining_balance = null;
+public function setMonth(?int $month): self
+ { /* @ydl-stub */ }
+
+public function getMonth(): ?int
+ { /* @ydl-stub */ }
+
+public function setInstallment(?float $installment): self
+ { /* @ydl-stub */ }
+
+public function getInstallment(): ?float
+ { /* @ydl-stub */ }
+
+public function setPrincipalPaid(?float $principalPaid): self
+ { /* @ydl-stub */ }
+
+public function getPrincipalPaid(): ?float
+ { /* @ydl-stub */ }
+
+public function setInterestPaid(?float $interestPaid): self
+ { /* @ydl-stub */ }
+
+public function getInterestPaid(): ?float
+ { /* @ydl-stub */ }
+
+public function setTaxPaid(?float $taxPaid): self
+ { /* @ydl-stub */ }
+
+public function getTaxPaid(): ?float
+ { /* @ydl-stub */ }
+
+public function setRemainingBalance(?float $remainingBalance): self
+ { /* @ydl-stub */ }
+
+public function getRemainingBalance(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc/DepositYieldRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\LoanCalc;
+use YakNet\Api\Model;
+class DepositYieldRequest extends Model
+{
+public ?float $principal = null;
+public ?float $annual_rate_percent = null;
+public ?int $days = null;
+public ?float $withholding_tax_percent = null;
+public function setPrincipal(?float $principal): self
+ { /* @ydl-stub */ }
+
+public function getPrincipal(): ?float
+ { /* @ydl-stub */ }
+
+public function setAnnualRatePercent(?float $annualRatePercent): self
+ { /* @ydl-stub */ }
+
+public function getAnnualRatePercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setDays(?int $days): self
+ { /* @ydl-stub */ }
+
+public function getDays(): ?int
+ { /* @ydl-stub */ }
+
+public function setWithholdingTaxPercent(?float $withholdingTaxPercent): self
+ { /* @ydl-stub */ }
+
+public function getWithholdingTaxPercent(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc/DepositYieldResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\LoanCalc;
+use YakNet\Api\Model;
+class DepositYieldResponse extends Model
+{
+public ?bool $success = null;
+public ?float $principal = null;
+public ?int $days = null;
+public ?float $gross_interest = null;
+public ?float $withholding_tax = null;
+public ?float $net_interest = null;
+public ?float $maturity_balance = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setPrincipal(?float $principal): self
+ { /* @ydl-stub */ }
+
+public function getPrincipal(): ?float
+ { /* @ydl-stub */ }
+
+public function setDays(?int $days): self
+ { /* @ydl-stub */ }
+
+public function getDays(): ?int
+ { /* @ydl-stub */ }
+
+public function setGrossInterest(?float $grossInterest): self
+ { /* @ydl-stub */ }
+
+public function getGrossInterest(): ?float
+ { /* @ydl-stub */ }
+
+public function setWithholdingTax(?float $withholdingTax): self
+ { /* @ydl-stub */ }
+
+public function getWithholdingTax(): ?float
+ { /* @ydl-stub */ }
+
+public function setNetInterest(?float $netInterest): self
+ { /* @ydl-stub */ }
+
+public function getNetInterest(): ?float
+ { /* @ydl-stub */ }
+
+public function setMaturityBalance(?float $maturityBalance): self
+ { /* @ydl-stub */ }
+
+public function getMaturityBalance(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc/LoanAmortizationRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\LoanCalc;
+use YakNet\Api\Model;
+class LoanAmortizationRequest extends Model
+{
+public ?float $principal = null;
+public ?float $monthly_rate_percent = null;
+public ?int $months = null;
+public ?string $loan_type = null;
+public function setPrincipal(?float $principal): self
+ { /* @ydl-stub */ }
+
+public function getPrincipal(): ?float
+ { /* @ydl-stub */ }
+
+public function setMonthlyRatePercent(?float $monthlyRatePercent): self
+ { /* @ydl-stub */ }
+
+public function getMonthlyRatePercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setMonths(?int $months): self
+ { /* @ydl-stub */ }
+
+public function getMonths(): ?int
+ { /* @ydl-stub */ }
+
+public function setLoanType(?string $loanType): self
+ { /* @ydl-stub */ }
+
+public function getLoanType(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc/LoanAmortizationResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\LoanCalc;
+use YakNet\Api\Collection;
+class LoanAmortizationResponse extends Collection
+{
+protected string $collectionKey = 'schedule';
+public ?bool $success = null;
+public ?string $loan_type = null;
+public ?float $principal = null;
+public ?int $months = null;
+public ?float $monthly_rate_percent = null;
+public ?float $effective_monthly_rate_percent = null;
+public ?float $monthly_installment = null;
+public ?float $total_payment = null;
+public ?float $total_interest = null;
+public ?float $total_kkdf_bsmv_tax = null;
+public ?array $schedule = null;
+protected array $propertyModelMap = [
+'schedule' => AmortizationRow::class,
+];
+protected array $propertyDataTypes = [
+'schedule' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setLoanType(?string $loanType): self
+ { /* @ydl-stub */ }
+
+public function getLoanType(): ?string
+ { /* @ydl-stub */ }
+
+public function setPrincipal(?float $principal): self
+ { /* @ydl-stub */ }
+
+public function getPrincipal(): ?float
+ { /* @ydl-stub */ }
+
+public function setMonths(?int $months): self
+ { /* @ydl-stub */ }
+
+public function getMonths(): ?int
+ { /* @ydl-stub */ }
+
+public function setMonthlyRatePercent(?float $monthlyRatePercent): self
+ { /* @ydl-stub */ }
+
+public function getMonthlyRatePercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setEffectiveMonthlyRatePercent(?float $effectiveMonthlyRatePercent): self
+ { /* @ydl-stub */ }
+
+public function getEffectiveMonthlyRatePercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setMonthlyInstallment(?float $monthlyInstallment): self
+ { /* @ydl-stub */ }
+
+public function getMonthlyInstallment(): ?float
+ { /* @ydl-stub */ }
+
+public function setTotalPayment(?float $totalPayment): self
+ { /* @ydl-stub */ }
+
+public function getTotalPayment(): ?float
+ { /* @ydl-stub */ }
+
+public function setTotalInterest(?float $totalInterest): self
+ { /* @ydl-stub */ }
+
+public function getTotalInterest(): ?float
+ { /* @ydl-stub */ }
+
+public function setTotalKkdfBsmvTax(?float $totalKkdfBsmvTax): self
+ { /* @ydl-stub */ }
+
+public function getTotalKkdfBsmvTax(): ?float
+ { /* @ydl-stub */ }
+
+public function setSchedule(?array $schedule): self
+ { /* @ydl-stub */ }
+
+public function getSchedule(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc/Resource/Credit.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\LoanCalc\Resource;
+use YakNet\Api\LoanCalc\DepositYieldRequest;
+use YakNet\Api\LoanCalc\DepositYieldResponse;
+use YakNet\Api\LoanCalc\LoanAmortizationRequest;
+use YakNet\Api\LoanCalc\LoanAmortizationResponse;
+use YakNet\Api\Service\Resource;
+class Credit extends Resource
+{
+public function amortization(LoanAmortizationRequest|array $postBody = [], array $optParams = []): LoanAmortizationResponse
+ { /* @ydl-stub */ }
+
+public function deposit(DepositYieldRequest|array $postBody = [], array $optParams = []): DepositYieldResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/LoanCalc.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\LoanCalc\Resource\Credit;
+use YakNet\Api\Service;
+class LoanCalc extends Service
+{
+public Credit $credit;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
 }
 
 // ========================================================
@@ -6725,6 +12193,1190 @@ use YakNet\Api\Service;
 class Logging extends Service
 {
 public Entries $entries;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MacLookup/MacFormatRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MacLookup;
+use YakNet\Api\Model;
+class MacFormatRequest extends Model
+{
+public ?string $mac = null;
+public function setMac(?string $mac): self
+ { /* @ydl-stub */ }
+
+public function getMac(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MacLookup/MacFormatResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MacLookup;
+use YakNet\Api\Model;
+class MacFormatResponse extends Model
+{
+public ?bool $success = null;
+public ?string $ieee_colon_upper = null;
+public ?string $ieee_colon_lower = null;
+public ?string $ietf_hyphen = null;
+public ?string $cisco_dot = null;
+public ?string $bare_hex = null;
+public ?string $ipv6_link_local = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setIeeeColonUpper(?string $ieeeColonUpper): self
+ { /* @ydl-stub */ }
+
+public function getIeeeColonUpper(): ?string
+ { /* @ydl-stub */ }
+
+public function setIeeeColonLower(?string $ieeeColonLower): self
+ { /* @ydl-stub */ }
+
+public function getIeeeColonLower(): ?string
+ { /* @ydl-stub */ }
+
+public function setIetfHyphen(?string $ietfHyphen): self
+ { /* @ydl-stub */ }
+
+public function getIetfHyphen(): ?string
+ { /* @ydl-stub */ }
+
+public function setCiscoDot(?string $ciscoDot): self
+ { /* @ydl-stub */ }
+
+public function getCiscoDot(): ?string
+ { /* @ydl-stub */ }
+
+public function setBareHex(?string $bareHex): self
+ { /* @ydl-stub */ }
+
+public function getBareHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setIpv6LinkLocal(?string $ipv6LinkLocal): self
+ { /* @ydl-stub */ }
+
+public function getIpv6LinkLocal(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MacLookup/MacLookupResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MacLookup;
+use YakNet\Api\Model;
+class MacLookupResponse extends Model
+{
+public ?bool $success = null;
+public ?string $mac_colon = null;
+public ?string $oui_prefix = null;
+public ?string $vendor = null;
+public ?string $transmission_type = null;
+public ?string $administration_type = null;
+public ?string $ipv6_link_local = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMacColon(?string $macColon): self
+ { /* @ydl-stub */ }
+
+public function getMacColon(): ?string
+ { /* @ydl-stub */ }
+
+public function setOuiPrefix(?string $ouiPrefix): self
+ { /* @ydl-stub */ }
+
+public function getOuiPrefix(): ?string
+ { /* @ydl-stub */ }
+
+public function setVendor(?string $vendor): self
+ { /* @ydl-stub */ }
+
+public function getVendor(): ?string
+ { /* @ydl-stub */ }
+
+public function setTransmissionType(?string $transmissionType): self
+ { /* @ydl-stub */ }
+
+public function getTransmissionType(): ?string
+ { /* @ydl-stub */ }
+
+public function setAdministrationType(?string $administrationType): self
+ { /* @ydl-stub */ }
+
+public function getAdministrationType(): ?string
+ { /* @ydl-stub */ }
+
+public function setIpv6LinkLocal(?string $ipv6LinkLocal): self
+ { /* @ydl-stub */ }
+
+public function getIpv6LinkLocal(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MacLookup/MacRandomResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MacLookup;
+use YakNet\Api\Model;
+class MacRandomResponse extends Model
+{
+public ?bool $success = null;
+public ?int $count = null;
+public ?string $mac = null;
+public ?array $macs = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setMac(?string $mac): self
+ { /* @ydl-stub */ }
+
+public function getMac(): ?string
+ { /* @ydl-stub */ }
+
+public function setMacs(?array $macs): self
+ { /* @ydl-stub */ }
+
+public function getMacs(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MacLookup/Resource/Addresses.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MacLookup\Resource;
+use YakNet\Api\MacLookup\MacFormatRequest;
+use YakNet\Api\MacLookup\MacFormatResponse;
+use YakNet\Api\MacLookup\MacLookupResponse;
+use YakNet\Api\MacLookup\MacRandomResponse;
+use YakNet\Api\Service\Resource;
+class Addresses extends Resource
+{
+public function lookup(array $optParams = []): MacLookupResponse
+ { /* @ydl-stub */ }
+
+public function format(MacFormatRequest|array $postBody = [], array $optParams = []): MacFormatResponse
+ { /* @ydl-stub */ }
+
+public function random(array $optParams = []): MacRandomResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MacLookup.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\MacLookup\Resource\Addresses;
+use YakNet\Api\Service;
+class MacLookup extends Service
+{
+public Addresses $addresses;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/DescriptiveStatsRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats;
+use YakNet\Api\Model;
+class DescriptiveStatsRequest extends Model
+{
+public ?array $values = null;
+public function setValues(?array $values): self
+ { /* @ydl-stub */ }
+
+public function getValues(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/DescriptiveStatsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats;
+use YakNet\Api\Model;
+class DescriptiveStatsResponse extends Model
+{
+public ?bool $success = null;
+public ?int $count = null;
+public ?float $sum = null;
+public ?float $min = null;
+public ?float $max = null;
+public ?float $range = null;
+public ?float $mean = null;
+public ?float $median = null;
+public ?float $variance = null;
+public ?float $std_dev = null;
+public ?float $q1 = null;
+public ?float $q3 = null;
+public ?float $iqr = null;
+public ?array $outliers = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setSum(?float $sum): self
+ { /* @ydl-stub */ }
+
+public function getSum(): ?float
+ { /* @ydl-stub */ }
+
+public function setMin(?float $min): self
+ { /* @ydl-stub */ }
+
+public function getMin(): ?float
+ { /* @ydl-stub */ }
+
+public function setMax(?float $max): self
+ { /* @ydl-stub */ }
+
+public function getMax(): ?float
+ { /* @ydl-stub */ }
+
+public function setRange(?float $range): self
+ { /* @ydl-stub */ }
+
+public function getRange(): ?float
+ { /* @ydl-stub */ }
+
+public function setMean(?float $mean): self
+ { /* @ydl-stub */ }
+
+public function getMean(): ?float
+ { /* @ydl-stub */ }
+
+public function setMedian(?float $median): self
+ { /* @ydl-stub */ }
+
+public function getMedian(): ?float
+ { /* @ydl-stub */ }
+
+public function setVariance(?float $variance): self
+ { /* @ydl-stub */ }
+
+public function getVariance(): ?float
+ { /* @ydl-stub */ }
+
+public function setStdDev(?float $stdDev): self
+ { /* @ydl-stub */ }
+
+public function getStdDev(): ?float
+ { /* @ydl-stub */ }
+
+public function setQ1(?float $q1): self
+ { /* @ydl-stub */ }
+
+public function getQ1(): ?float
+ { /* @ydl-stub */ }
+
+public function setQ3(?float $q3): self
+ { /* @ydl-stub */ }
+
+public function getQ3(): ?float
+ { /* @ydl-stub */ }
+
+public function setIqr(?float $iqr): self
+ { /* @ydl-stub */ }
+
+public function getIqr(): ?float
+ { /* @ydl-stub */ }
+
+public function setOutliers(?array $outliers): self
+ { /* @ydl-stub */ }
+
+public function getOutliers(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/PrimeAnalysisRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats;
+use YakNet\Api\Model;
+class PrimeAnalysisRequest extends Model
+{
+public ?int $number = null;
+public function setNumber(?int $number): self
+ { /* @ydl-stub */ }
+
+public function getNumber(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/PrimeAnalysisResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats;
+use YakNet\Api\Model;
+class PrimeAnalysisResponse extends Model
+{
+public ?bool $success = null;
+public ?int $number = null;
+public ?bool $is_prime = null;
+public ?array $prime_factors = null;
+public ?string $roman_numeral = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setNumber(?int $number): self
+ { /* @ydl-stub */ }
+
+public function getNumber(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsPrime(?bool $isPrime): self
+ { /* @ydl-stub */ }
+
+public function getIsPrime(): ?bool
+ { /* @ydl-stub */ }
+
+public function setPrimeFactors(?array $primeFactors): self
+ { /* @ydl-stub */ }
+
+public function getPrimeFactors(): ?array
+ { /* @ydl-stub */ }
+
+public function setRomanNumeral(?string $romanNumeral): self
+ { /* @ydl-stub */ }
+
+public function getRomanNumeral(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/RegressionRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats;
+use YakNet\Api\Model;
+class RegressionRequest extends Model
+{
+public ?array $x = null;
+public ?array $y = null;
+public ?float $predict_x = null;
+public function setX(?array $x): self
+ { /* @ydl-stub */ }
+
+public function getX(): ?array
+ { /* @ydl-stub */ }
+
+public function setY(?array $y): self
+ { /* @ydl-stub */ }
+
+public function getY(): ?array
+ { /* @ydl-stub */ }
+
+public function setPredictX(?float $predictX): self
+ { /* @ydl-stub */ }
+
+public function getPredictX(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/RegressionResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats;
+use YakNet\Api\Model;
+class RegressionResponse extends Model
+{
+public ?bool $success = null;
+public ?float $slope = null;
+public ?float $intercept = null;
+public ?float $pearson_r = null;
+public ?float $r_squared = null;
+public ?string $equation = null;
+public ?float $predicted_y = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSlope(?float $slope): self
+ { /* @ydl-stub */ }
+
+public function getSlope(): ?float
+ { /* @ydl-stub */ }
+
+public function setIntercept(?float $intercept): self
+ { /* @ydl-stub */ }
+
+public function getIntercept(): ?float
+ { /* @ydl-stub */ }
+
+public function setPearsonR(?float $pearsonR): self
+ { /* @ydl-stub */ }
+
+public function getPearsonR(): ?float
+ { /* @ydl-stub */ }
+
+public function setRSquared(?float $rSquared): self
+ { /* @ydl-stub */ }
+
+public function getRSquared(): ?float
+ { /* @ydl-stub */ }
+
+public function setEquation(?string $equation): self
+ { /* @ydl-stub */ }
+
+public function getEquation(): ?string
+ { /* @ydl-stub */ }
+
+public function setPredictedY(?float $predictedY): self
+ { /* @ydl-stub */ }
+
+public function getPredictedY(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/Resource/Numbers.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats\Resource;
+use YakNet\Api\MathStats\PrimeAnalysisRequest;
+use YakNet\Api\MathStats\PrimeAnalysisResponse;
+use YakNet\Api\Service\Resource;
+class Numbers extends Resource
+{
+public function prime(PrimeAnalysisRequest|array $postBody = [], array $optParams = []): PrimeAnalysisResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats/Resource/Statistics.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MathStats\Resource;
+use YakNet\Api\MathStats\DescriptiveStatsRequest;
+use YakNet\Api\MathStats\DescriptiveStatsResponse;
+use YakNet\Api\MathStats\RegressionRequest;
+use YakNet\Api\MathStats\RegressionResponse;
+use YakNet\Api\Service\Resource;
+class Statistics extends Resource
+{
+public function descriptive(DescriptiveStatsRequest|array $postBody = [], array $optParams = []): DescriptiveStatsResponse
+ { /* @ydl-stub */ }
+
+public function regression(RegressionRequest|array $postBody = [], array $optParams = []): RegressionResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MathStats.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\MathStats\Resource\Numbers;
+use YakNet\Api\MathStats\Resource\Statistics;
+use YakNet\Api\Service;
+class MathStats extends Service
+{
+public Statistics $statistics;
+public Numbers $numbers;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MimeCatalog/MimeEntry.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MimeCatalog;
+use YakNet\Api\Model;
+class MimeEntry extends Model
+{
+public ?string $mime_type = null;
+public ?array $extensions = null;
+public ?string $category = null;
+public ?bool $compressible = null;
+public ?string $upload_risk = null;
+public function setMimeType(?string $mimeType): self
+ { /* @ydl-stub */ }
+
+public function getMimeType(): ?string
+ { /* @ydl-stub */ }
+
+public function setExtensions(?array $extensions): self
+ { /* @ydl-stub */ }
+
+public function getExtensions(): ?array
+ { /* @ydl-stub */ }
+
+public function setCategory(?string $category): self
+ { /* @ydl-stub */ }
+
+public function getCategory(): ?string
+ { /* @ydl-stub */ }
+
+public function setCompressible(?bool $compressible): self
+ { /* @ydl-stub */ }
+
+public function getCompressible(): ?bool
+ { /* @ydl-stub */ }
+
+public function setUploadRisk(?string $uploadRisk): self
+ { /* @ydl-stub */ }
+
+public function getUploadRisk(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MimeCatalog/MimeLookupResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MimeCatalog;
+use YakNet\Api\Collection;
+class MimeLookupResponse extends Collection
+{
+protected string $collectionKey = 'entries';
+public ?bool $success = null;
+public ?bool $found = null;
+public ?int $count = null;
+public ?array $entries = null;
+protected array $propertyModelMap = [
+'entries' => MimeEntry::class,
+];
+protected array $propertyDataTypes = [
+'entries' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setFound(?bool $found): self
+ { /* @ydl-stub */ }
+
+public function getFound(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setEntries(?array $entries): self
+ { /* @ydl-stub */ }
+
+public function getEntries(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MimeCatalog/MimeSniffRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MimeCatalog;
+use YakNet\Api\Model;
+class MimeSniffRequest extends Model
+{
+public ?string $sample_base64 = null;
+public ?string $sample_hex = null;
+public ?string $claimed_filename = null;
+public function setSampleBase64(?string $sampleBase64): self
+ { /* @ydl-stub */ }
+
+public function getSampleBase64(): ?string
+ { /* @ydl-stub */ }
+
+public function setSampleHex(?string $sampleHex): self
+ { /* @ydl-stub */ }
+
+public function getSampleHex(): ?string
+ { /* @ydl-stub */ }
+
+public function setClaimedFilename(?string $claimedFilename): self
+ { /* @ydl-stub */ }
+
+public function getClaimedFilename(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MimeCatalog/MimeSniffResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MimeCatalog;
+use YakNet\Api\Model;
+class MimeSniffResponse extends Model
+{
+public ?bool $success = null;
+public ?string $detected_mime = null;
+public ?string $detected_extension = null;
+public ?string $magic_hex_prefix = null;
+public ?string $claimed_extension = null;
+public ?bool $extension_mismatch = null;
+public ?string $risk_level = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDetectedMime(?string $detectedMime): self
+ { /* @ydl-stub */ }
+
+public function getDetectedMime(): ?string
+ { /* @ydl-stub */ }
+
+public function setDetectedExtension(?string $detectedExtension): self
+ { /* @ydl-stub */ }
+
+public function getDetectedExtension(): ?string
+ { /* @ydl-stub */ }
+
+public function setMagicHexPrefix(?string $magicHexPrefix): self
+ { /* @ydl-stub */ }
+
+public function getMagicHexPrefix(): ?string
+ { /* @ydl-stub */ }
+
+public function setClaimedExtension(?string $claimedExtension): self
+ { /* @ydl-stub */ }
+
+public function getClaimedExtension(): ?string
+ { /* @ydl-stub */ }
+
+public function setExtensionMismatch(?bool $extensionMismatch): self
+ { /* @ydl-stub */ }
+
+public function getExtensionMismatch(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRiskLevel(?string $riskLevel): self
+ { /* @ydl-stub */ }
+
+public function getRiskLevel(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MimeCatalog/Resource/Types.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MimeCatalog\Resource;
+use YakNet\Api\MimeCatalog\MimeLookupResponse;
+use YakNet\Api\MimeCatalog\MimeSniffRequest;
+use YakNet\Api\MimeCatalog\MimeSniffResponse;
+use YakNet\Api\Service\Resource;
+class Types extends Resource
+{
+public function lookup(array $optParams = []): MimeLookupResponse
+ { /* @ydl-stub */ }
+
+public function sniff(MimeSniffRequest|array $postBody = [], array $optParams = []): MimeSniffResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MimeCatalog.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\MimeCatalog\Resource\Types;
+use YakNet\Api\Service;
+class MimeCatalog extends Service
+{
+public Types $types;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/MockCompaniesResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory;
+use YakNet\Api\Collection;
+class MockCompaniesResponse extends Collection
+{
+protected string $collectionKey = 'companies';
+public ?bool $success = null;
+public ?int $seed = null;
+public ?int $count = null;
+public ?array $companies = null;
+protected array $propertyModelMap = [
+'companies' => MockCompany::class,
+];
+protected array $propertyDataTypes = [
+'companies' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSeed(?int $seed): self
+ { /* @ydl-stub */ }
+
+public function getSeed(): ?int
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setCompanies(?array $companies): self
+ { /* @ydl-stub */ }
+
+public function getCompanies(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/MockCompany.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory;
+use YakNet\Api\Model;
+class MockCompany extends Model
+{
+public ?string $name = null;
+public ?string $sector = null;
+public ?string $vkn = null;
+public ?string $mersis_no = null;
+public ?string $tax_office = null;
+public ?string $iban = null;
+public ?string $domain = null;
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setSector(?string $sector): self
+ { /* @ydl-stub */ }
+
+public function getSector(): ?string
+ { /* @ydl-stub */ }
+
+public function setVkn(?string $vkn): self
+ { /* @ydl-stub */ }
+
+public function getVkn(): ?string
+ { /* @ydl-stub */ }
+
+public function setMersisNo(?string $mersisNo): self
+ { /* @ydl-stub */ }
+
+public function getMersisNo(): ?string
+ { /* @ydl-stub */ }
+
+public function setTaxOffice(?string $taxOffice): self
+ { /* @ydl-stub */ }
+
+public function getTaxOffice(): ?string
+ { /* @ydl-stub */ }
+
+public function setIban(?string $iban): self
+ { /* @ydl-stub */ }
+
+public function getIban(): ?string
+ { /* @ydl-stub */ }
+
+public function setDomain(?string $domain): self
+ { /* @ydl-stub */ }
+
+public function getDomain(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/MockPerson.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory;
+use YakNet\Api\Model;
+class MockPerson extends Model
+{
+public ?string $full_name = null;
+public ?string $first_name = null;
+public ?string $last_name = null;
+public ?string $gender = null;
+public ?string $tckn = null;
+public ?string $email = null;
+public ?string $phone_e164 = null;
+public ?string $iban = null;
+public ?string $city = null;
+public ?string $district = null;
+public ?string $postal_code = null;
+public ?string $birth_date = null;
+public ?string $blood_type = null;
+public function setFullName(?string $fullName): self
+ { /* @ydl-stub */ }
+
+public function getFullName(): ?string
+ { /* @ydl-stub */ }
+
+public function setFirstName(?string $firstName): self
+ { /* @ydl-stub */ }
+
+public function getFirstName(): ?string
+ { /* @ydl-stub */ }
+
+public function setLastName(?string $lastName): self
+ { /* @ydl-stub */ }
+
+public function getLastName(): ?string
+ { /* @ydl-stub */ }
+
+public function setGender(?string $gender): self
+ { /* @ydl-stub */ }
+
+public function getGender(): ?string
+ { /* @ydl-stub */ }
+
+public function setTckn(?string $tckn): self
+ { /* @ydl-stub */ }
+
+public function getTckn(): ?string
+ { /* @ydl-stub */ }
+
+public function setEmail(?string $email): self
+ { /* @ydl-stub */ }
+
+public function getEmail(): ?string
+ { /* @ydl-stub */ }
+
+public function setPhoneE164(?string $phoneE164): self
+ { /* @ydl-stub */ }
+
+public function getPhoneE164(): ?string
+ { /* @ydl-stub */ }
+
+public function setIban(?string $iban): self
+ { /* @ydl-stub */ }
+
+public function getIban(): ?string
+ { /* @ydl-stub */ }
+
+public function setCity(?string $city): self
+ { /* @ydl-stub */ }
+
+public function getCity(): ?string
+ { /* @ydl-stub */ }
+
+public function setDistrict(?string $district): self
+ { /* @ydl-stub */ }
+
+public function getDistrict(): ?string
+ { /* @ydl-stub */ }
+
+public function setPostalCode(?string $postalCode): self
+ { /* @ydl-stub */ }
+
+public function getPostalCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setBirthDate(?string $birthDate): self
+ { /* @ydl-stub */ }
+
+public function getBirthDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setBloodType(?string $bloodType): self
+ { /* @ydl-stub */ }
+
+public function getBloodType(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/MockPersonsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory;
+use YakNet\Api\Collection;
+class MockPersonsResponse extends Collection
+{
+protected string $collectionKey = 'persons';
+public ?bool $success = null;
+public ?int $seed = null;
+public ?int $count = null;
+public ?bool $is_synthetic = null;
+public ?array $persons = null;
+protected array $propertyModelMap = [
+'persons' => MockPerson::class,
+];
+protected array $propertyDataTypes = [
+'persons' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSeed(?int $seed): self
+ { /* @ydl-stub */ }
+
+public function getSeed(): ?int
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsSynthetic(?bool $isSynthetic): self
+ { /* @ydl-stub */ }
+
+public function getIsSynthetic(): ?bool
+ { /* @ydl-stub */ }
+
+public function setPersons(?array $persons): self
+ { /* @ydl-stub */ }
+
+public function getPersons(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/MockTransaction.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory;
+use YakNet\Api\Model;
+class MockTransaction extends Model
+{
+public ?string $transaction_id = null;
+public ?string $order_code = null;
+public ?string $currency = null;
+public ?float $net_amount = null;
+public ?float $vat_amount = null;
+public ?float $total_amount = null;
+public ?int $installments = null;
+public ?string $masked_card = null;
+public ?string $status = null;
+public ?string $created_at = null;
+public function setTransactionId(?string $transactionId): self
+ { /* @ydl-stub */ }
+
+public function getTransactionId(): ?string
+ { /* @ydl-stub */ }
+
+public function setOrderCode(?string $orderCode): self
+ { /* @ydl-stub */ }
+
+public function getOrderCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setCurrency(?string $currency): self
+ { /* @ydl-stub */ }
+
+public function getCurrency(): ?string
+ { /* @ydl-stub */ }
+
+public function setNetAmount(?float $netAmount): self
+ { /* @ydl-stub */ }
+
+public function getNetAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setVatAmount(?float $vatAmount): self
+ { /* @ydl-stub */ }
+
+public function getVatAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setTotalAmount(?float $totalAmount): self
+ { /* @ydl-stub */ }
+
+public function getTotalAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setInstallments(?int $installments): self
+ { /* @ydl-stub */ }
+
+public function getInstallments(): ?int
+ { /* @ydl-stub */ }
+
+public function setMaskedCard(?string $maskedCard): self
+ { /* @ydl-stub */ }
+
+public function getMaskedCard(): ?string
+ { /* @ydl-stub */ }
+
+public function setStatus(?string $status): self
+ { /* @ydl-stub */ }
+
+public function getStatus(): ?string
+ { /* @ydl-stub */ }
+
+public function setCreatedAt(?string $createdAt): self
+ { /* @ydl-stub */ }
+
+public function getCreatedAt(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/MockTransactionsResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory;
+use YakNet\Api\Collection;
+class MockTransactionsResponse extends Collection
+{
+protected string $collectionKey = 'transactions';
+public ?bool $success = null;
+public ?int $seed = null;
+public ?string $currency = null;
+public ?int $count = null;
+public ?array $transactions = null;
+protected array $propertyModelMap = [
+'transactions' => MockTransaction::class,
+];
+protected array $propertyDataTypes = [
+'transactions' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSeed(?int $seed): self
+ { /* @ydl-stub */ }
+
+public function getSeed(): ?int
+ { /* @ydl-stub */ }
+
+public function setCurrency(?string $currency): self
+ { /* @ydl-stub */ }
+
+public function getCurrency(): ?string
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setTransactions(?array $transactions): self
+ { /* @ydl-stub */ }
+
+public function getTransactions(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory/Resource/Generators.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\MockFactory\Resource;
+use YakNet\Api\MockFactory\MockCompaniesResponse;
+use YakNet\Api\MockFactory\MockPersonsResponse;
+use YakNet\Api\MockFactory\MockTransactionsResponse;
+use YakNet\Api\Service\Resource;
+class Generators extends Resource
+{
+public function persons(array $optParams = []): MockPersonsResponse
+ { /* @ydl-stub */ }
+
+public function companies(array $optParams = []): MockCompaniesResponse
+ { /* @ydl-stub */ }
+
+public function transactions(array $optParams = []): MockTransactionsResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/MockFactory.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\MockFactory\Resource\Generators;
+use YakNet\Api\Service;
+class MockFactory extends Service
+{
+public Generators $generators;
 public function __construct(Client|array $clientOrConfig = [])
  { /* @ydl-stub */ }
 
@@ -8561,6 +15213,326 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/RegexLab/RegexCatalogItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Model;
+class RegexCatalogItem extends Model
+{
+public ?string $id = null;
+public ?string $category = null;
+public ?string $name = null;
+public ?string $pattern = null;
+public ?string $sample = null;
+public function setId(?string $id): self
+ { /* @ydl-stub */ }
+
+public function getId(): ?string
+ { /* @ydl-stub */ }
+
+public function setCategory(?string $category): self
+ { /* @ydl-stub */ }
+
+public function getCategory(): ?string
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setPattern(?string $pattern): self
+ { /* @ydl-stub */ }
+
+public function getPattern(): ?string
+ { /* @ydl-stub */ }
+
+public function setSample(?string $sample): self
+ { /* @ydl-stub */ }
+
+public function getSample(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/RegexCatalogResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Collection;
+class RegexCatalogResponse extends Collection
+{
+protected string $collectionKey = 'patterns';
+public ?bool $success = null;
+public ?int $count = null;
+public ?array $patterns = null;
+protected array $propertyModelMap = [
+'patterns' => RegexCatalogItem::class,
+];
+protected array $propertyDataTypes = [
+'patterns' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setPatterns(?array $patterns): self
+ { /* @ydl-stub */ }
+
+public function getPatterns(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/RegexMatchItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Model;
+class RegexMatchItem extends Model
+{
+public ?string $full_match = null;
+public ?int $byte_offset = null;
+public ?array $groups = null;
+public ?array $named_groups = null;
+public function setFullMatch(?string $fullMatch): self
+ { /* @ydl-stub */ }
+
+public function getFullMatch(): ?string
+ { /* @ydl-stub */ }
+
+public function setByteOffset(?int $byteOffset): self
+ { /* @ydl-stub */ }
+
+public function getByteOffset(): ?int
+ { /* @ydl-stub */ }
+
+public function setGroups(?array $groups): self
+ { /* @ydl-stub */ }
+
+public function getGroups(): ?array
+ { /* @ydl-stub */ }
+
+public function setNamedGroups(?array $namedGroups): self
+ { /* @ydl-stub */ }
+
+public function getNamedGroups(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/RegexReplaceRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Model;
+class RegexReplaceRequest extends Model
+{
+public ?string $pattern = null;
+public ?string $flags = null;
+public ?string $replacement = null;
+public ?string $subject = null;
+public ?int $limit = null;
+public function setPattern(?string $pattern): self
+ { /* @ydl-stub */ }
+
+public function getPattern(): ?string
+ { /* @ydl-stub */ }
+
+public function setFlags(?string $flags): self
+ { /* @ydl-stub */ }
+
+public function getFlags(): ?string
+ { /* @ydl-stub */ }
+
+public function setReplacement(?string $replacement): self
+ { /* @ydl-stub */ }
+
+public function getReplacement(): ?string
+ { /* @ydl-stub */ }
+
+public function setSubject(?string $subject): self
+ { /* @ydl-stub */ }
+
+public function getSubject(): ?string
+ { /* @ydl-stub */ }
+
+public function setLimit(?int $limit): self
+ { /* @ydl-stub */ }
+
+public function getLimit(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/RegexReplaceResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Model;
+class RegexReplaceResponse extends Model
+{
+public ?bool $success = null;
+public ?int $replacements_count = null;
+public ?string $result = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setReplacementsCount(?int $replacementsCount): self
+ { /* @ydl-stub */ }
+
+public function getReplacementsCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setResult(?string $result): self
+ { /* @ydl-stub */ }
+
+public function getResult(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/RegexTestRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Model;
+class RegexTestRequest extends Model
+{
+public ?string $pattern = null;
+public ?string $flags = null;
+public ?string $subject = null;
+public function setPattern(?string $pattern): self
+ { /* @ydl-stub */ }
+
+public function getPattern(): ?string
+ { /* @ydl-stub */ }
+
+public function setFlags(?string $flags): self
+ { /* @ydl-stub */ }
+
+public function getFlags(): ?string
+ { /* @ydl-stub */ }
+
+public function setSubject(?string $subject): self
+ { /* @ydl-stub */ }
+
+public function getSubject(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/RegexTestResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab;
+use YakNet\Api\Collection;
+class RegexTestResponse extends Collection
+{
+protected string $collectionKey = 'matches';
+public ?bool $success = null;
+public ?bool $matched = null;
+public ?int $match_count = null;
+public ?float $execution_ms = null;
+public ?array $matches = null;
+protected array $propertyModelMap = [
+'matches' => RegexMatchItem::class,
+];
+protected array $propertyDataTypes = [
+'matches' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMatched(?bool $matched): self
+ { /* @ydl-stub */ }
+
+public function getMatched(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMatchCount(?int $matchCount): self
+ { /* @ydl-stub */ }
+
+public function getMatchCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setExecutionMs(?float $executionMs): self
+ { /* @ydl-stub */ }
+
+public function getExecutionMs(): ?float
+ { /* @ydl-stub */ }
+
+public function setMatches(?array $matches): self
+ { /* @ydl-stub */ }
+
+public function getMatches(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab/Resource/Patterns.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\RegexLab\Resource;
+use YakNet\Api\RegexLab\RegexCatalogResponse;
+use YakNet\Api\RegexLab\RegexReplaceRequest;
+use YakNet\Api\RegexLab\RegexReplaceResponse;
+use YakNet\Api\RegexLab\RegexTestRequest;
+use YakNet\Api\RegexLab\RegexTestResponse;
+use YakNet\Api\Service\Resource;
+class Patterns extends Resource
+{
+public function test(RegexTestRequest|array $postBody = [], array $optParams = []): RegexTestResponse
+ { /* @ydl-stub */ }
+
+public function replace(RegexReplaceRequest|array $postBody = [], array $optParams = []): RegexReplaceResponse
+ { /* @ydl-stub */ }
+
+public function catalog(array $optParams = []): RegexCatalogResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/RegexLab.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\RegexLab\Resource\Patterns;
+use YakNet\Api\Service;
+class RegexLab extends Service
+{
+public Patterns $patterns;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/ResourceManager/CloudServiceItem.php
 // ========================================================
 declare(strict_types=1);
@@ -9307,6 +16279,363 @@ use YakNet\Api\Service;
 class SecretManager extends Service
 {
 public Secrets $secrets;
+public Versions $versions;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/Resource/Versions.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer\Resource;
+use YakNet\Api\SemVer\SemverBumpRequest;
+use YakNet\Api\SemVer\SemverBumpResponse;
+use YakNet\Api\SemVer\SemverCompareRequest;
+use YakNet\Api\SemVer\SemverCompareResponse;
+use YakNet\Api\SemVer\SemverParseRequest;
+use YakNet\Api\SemVer\SemverParseResponse;
+use YakNet\Api\SemVer\SemverSatisfiesRequest;
+use YakNet\Api\SemVer\SemverSatisfiesResponse;
+use YakNet\Api\Service\Resource;
+class Versions extends Resource
+{
+public function parse(SemverParseRequest|array $postBody = [], array $optParams = []): SemverParseResponse
+ { /* @ydl-stub */ }
+
+public function compare(SemverCompareRequest|array $postBody = [], array $optParams = []): SemverCompareResponse
+ { /* @ydl-stub */ }
+
+public function bump(SemverBumpRequest|array $postBody = [], array $optParams = []): SemverBumpResponse
+ { /* @ydl-stub */ }
+
+public function satisfies(SemverSatisfiesRequest|array $postBody = [], array $optParams = []): SemverSatisfiesResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverBumpRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverBumpRequest extends Model
+{
+public ?string $version = null;
+public ?string $release = null;
+public ?string $preid = null;
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
+ { /* @ydl-stub */ }
+
+public function setRelease(?string $release): self
+ { /* @ydl-stub */ }
+
+public function getRelease(): ?string
+ { /* @ydl-stub */ }
+
+public function setPreid(?string $preid): self
+ { /* @ydl-stub */ }
+
+public function getPreid(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverBumpResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverBumpResponse extends Model
+{
+public ?bool $success = null;
+public ?string $previous = null;
+public ?string $release = null;
+public ?string $next_version = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setPrevious(?string $previous): self
+ { /* @ydl-stub */ }
+
+public function getPrevious(): ?string
+ { /* @ydl-stub */ }
+
+public function setRelease(?string $release): self
+ { /* @ydl-stub */ }
+
+public function getRelease(): ?string
+ { /* @ydl-stub */ }
+
+public function setNextVersion(?string $nextVersion): self
+ { /* @ydl-stub */ }
+
+public function getNextVersion(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverCompareRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverCompareRequest extends Model
+{
+public ?string $v1 = null;
+public ?string $v2 = null;
+public ?array $versions = null;
+public function setV1(?string $v1): self
+ { /* @ydl-stub */ }
+
+public function getV1(): ?string
+ { /* @ydl-stub */ }
+
+public function setV2(?string $v2): self
+ { /* @ydl-stub */ }
+
+public function getV2(): ?string
+ { /* @ydl-stub */ }
+
+public function setVersions(?array $versions): self
+ { /* @ydl-stub */ }
+
+public function getVersions(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverCompareResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverCompareResponse extends Model
+{
+public ?bool $success = null;
+public ?string $v1 = null;
+public ?string $v2 = null;
+public ?int $comparison = null;
+public ?string $relation = null;
+public ?array $sorted_versions = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setV1(?string $v1): self
+ { /* @ydl-stub */ }
+
+public function getV1(): ?string
+ { /* @ydl-stub */ }
+
+public function setV2(?string $v2): self
+ { /* @ydl-stub */ }
+
+public function getV2(): ?string
+ { /* @ydl-stub */ }
+
+public function setComparison(?int $comparison): self
+ { /* @ydl-stub */ }
+
+public function getComparison(): ?int
+ { /* @ydl-stub */ }
+
+public function setRelation(?string $relation): self
+ { /* @ydl-stub */ }
+
+public function getRelation(): ?string
+ { /* @ydl-stub */ }
+
+public function setSortedVersions(?array $sortedVersions): self
+ { /* @ydl-stub */ }
+
+public function getSortedVersions(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverParseRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverParseRequest extends Model
+{
+public ?string $version = null;
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverParseResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverParseResponse extends Model
+{
+public ?bool $success = null;
+public ?string $input = null;
+public ?bool $valid = null;
+public ?int $major = null;
+public ?int $minor = null;
+public ?int $patch = null;
+public ?string $prerelease = null;
+public ?string $build = null;
+public ?string $normalized = null;
+public ?bool $is_stable = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setInput(?string $input): self
+ { /* @ydl-stub */ }
+
+public function getInput(): ?string
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMajor(?int $major): self
+ { /* @ydl-stub */ }
+
+public function getMajor(): ?int
+ { /* @ydl-stub */ }
+
+public function setMinor(?int $minor): self
+ { /* @ydl-stub */ }
+
+public function getMinor(): ?int
+ { /* @ydl-stub */ }
+
+public function setPatch(?int $patch): self
+ { /* @ydl-stub */ }
+
+public function getPatch(): ?int
+ { /* @ydl-stub */ }
+
+public function setPrerelease(?string $prerelease): self
+ { /* @ydl-stub */ }
+
+public function getPrerelease(): ?string
+ { /* @ydl-stub */ }
+
+public function setBuild(?string $build): self
+ { /* @ydl-stub */ }
+
+public function getBuild(): ?string
+ { /* @ydl-stub */ }
+
+public function setNormalized(?string $normalized): self
+ { /* @ydl-stub */ }
+
+public function getNormalized(): ?string
+ { /* @ydl-stub */ }
+
+public function setIsStable(?bool $isStable): self
+ { /* @ydl-stub */ }
+
+public function getIsStable(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverSatisfiesRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverSatisfiesRequest extends Model
+{
+public ?string $version = null;
+public ?string $constraint = null;
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
+ { /* @ydl-stub */ }
+
+public function setConstraint(?string $constraint): self
+ { /* @ydl-stub */ }
+
+public function getConstraint(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer/SemverSatisfiesResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SemVer;
+use YakNet\Api\Model;
+class SemverSatisfiesResponse extends Model
+{
+public ?bool $success = null;
+public ?string $version = null;
+public ?string $constraint = null;
+public ?bool $satisfies = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
+ { /* @ydl-stub */ }
+
+public function setConstraint(?string $constraint): self
+ { /* @ydl-stub */ }
+
+public function getConstraint(): ?string
+ { /* @ydl-stub */ }
+
+public function setSatisfies(?bool $satisfies): self
+ { /* @ydl-stub */ }
+
+public function getSatisfies(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SemVer.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\SemVer\Resource\Versions;
+use YakNet\Api\Service;
+class SemVer extends Service
+{
 public Versions $versions;
 public function __construct(Client|array $clientOrConfig = [])
  { /* @ydl-stub */ }
@@ -10573,6 +17902,334 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/SvgCharts/BarChartRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Model;
+class BarChartRequest extends Model
+{
+public ?array $labels = null;
+public ?array $values = null;
+public ?string $title = null;
+public ?string $color = null;
+public function setLabels(?array $labels): self
+ { /* @ydl-stub */ }
+
+public function getLabels(): ?array
+ { /* @ydl-stub */ }
+
+public function setValues(?array $values): self
+ { /* @ydl-stub */ }
+
+public function getValues(): ?array
+ { /* @ydl-stub */ }
+
+public function setTitle(?string $title): self
+ { /* @ydl-stub */ }
+
+public function getTitle(): ?string
+ { /* @ydl-stub */ }
+
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/BarChartResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Model;
+class BarChartResponse extends Model
+{
+public ?bool $success = null;
+public ?int $bars_count = null;
+public ?float $max_value = null;
+public ?string $svg = null;
+public ?string $data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setBarsCount(?int $barsCount): self
+ { /* @ydl-stub */ }
+
+public function getBarsCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setMaxValue(?float $maxValue): self
+ { /* @ydl-stub */ }
+
+public function getMaxValue(): ?float
+ { /* @ydl-stub */ }
+
+public function setSvg(?string $svg): self
+ { /* @ydl-stub */ }
+
+public function getSvg(): ?string
+ { /* @ydl-stub */ }
+
+public function setDataUri(?string $dataUri): self
+ { /* @ydl-stub */ }
+
+public function getDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/DonutChartRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Collection;
+class DonutChartRequest extends Collection
+{
+protected string $collectionKey = 'segments';
+public ?array $segments = null;
+public ?string $title = null;
+protected array $propertyModelMap = [
+'segments' => DonutSegment::class,
+];
+protected array $propertyDataTypes = [
+'segments' => 'array',
+];
+public function setSegments(?array $segments): self
+ { /* @ydl-stub */ }
+
+public function getSegments(): ?array
+ { /* @ydl-stub */ }
+
+public function setTitle(?string $title): self
+ { /* @ydl-stub */ }
+
+public function getTitle(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/DonutChartResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Model;
+class DonutChartResponse extends Model
+{
+public ?bool $success = null;
+public ?float $total = null;
+public ?int $segments_count = null;
+public ?string $svg = null;
+public ?string $data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setTotal(?float $total): self
+ { /* @ydl-stub */ }
+
+public function getTotal(): ?float
+ { /* @ydl-stub */ }
+
+public function setSegmentsCount(?int $segmentsCount): self
+ { /* @ydl-stub */ }
+
+public function getSegmentsCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setSvg(?string $svg): self
+ { /* @ydl-stub */ }
+
+public function getSvg(): ?string
+ { /* @ydl-stub */ }
+
+public function setDataUri(?string $dataUri): self
+ { /* @ydl-stub */ }
+
+public function getDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/DonutSegment.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Model;
+class DonutSegment extends Model
+{
+public ?string $label = null;
+public ?float $value = null;
+public ?string $color = null;
+public function setLabel(?string $label): self
+ { /* @ydl-stub */ }
+
+public function getLabel(): ?string
+ { /* @ydl-stub */ }
+
+public function setValue(?float $value): self
+ { /* @ydl-stub */ }
+
+public function getValue(): ?float
+ { /* @ydl-stub */ }
+
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/Resource/Render.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\SvgCharts\BarChartRequest;
+use YakNet\Api\SvgCharts\BarChartResponse;
+use YakNet\Api\SvgCharts\DonutChartRequest;
+use YakNet\Api\SvgCharts\DonutChartResponse;
+use YakNet\Api\SvgCharts\SparklineRequest;
+use YakNet\Api\SvgCharts\SparklineResponse;
+class Render extends Resource
+{
+public function sparkline(SparklineRequest|array $postBody = [], array $optParams = []): SparklineResponse
+ { /* @ydl-stub */ }
+
+public function bar(BarChartRequest|array $postBody = [], array $optParams = []): BarChartResponse
+ { /* @ydl-stub */ }
+
+public function donut(DonutChartRequest|array $postBody = [], array $optParams = []): DonutChartResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/SparklineRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Model;
+class SparklineRequest extends Model
+{
+public ?array $values = null;
+public ?int $width = null;
+public ?int $height = null;
+public ?string $color = null;
+public ?string $title = null;
+public function setValues(?array $values): self
+ { /* @ydl-stub */ }
+
+public function getValues(): ?array
+ { /* @ydl-stub */ }
+
+public function setWidth(?int $width): self
+ { /* @ydl-stub */ }
+
+public function getWidth(): ?int
+ { /* @ydl-stub */ }
+
+public function setHeight(?int $height): self
+ { /* @ydl-stub */ }
+
+public function getHeight(): ?int
+ { /* @ydl-stub */ }
+
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+public function setTitle(?string $title): self
+ { /* @ydl-stub */ }
+
+public function getTitle(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts/SparklineResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\SvgCharts;
+use YakNet\Api\Model;
+class SparklineResponse extends Model
+{
+public ?bool $success = null;
+public ?float $min = null;
+public ?float $max = null;
+public ?int $points_count = null;
+public ?string $svg = null;
+public ?string $data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMin(?float $min): self
+ { /* @ydl-stub */ }
+
+public function getMin(): ?float
+ { /* @ydl-stub */ }
+
+public function setMax(?float $max): self
+ { /* @ydl-stub */ }
+
+public function getMax(): ?float
+ { /* @ydl-stub */ }
+
+public function setPointsCount(?int $pointsCount): self
+ { /* @ydl-stub */ }
+
+public function getPointsCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setSvg(?string $svg): self
+ { /* @ydl-stub */ }
+
+public function getSvg(): ?string
+ { /* @ydl-stub */ }
+
+public function setDataUri(?string $dataUri): self
+ { /* @ydl-stub */ }
+
+public function getDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/SvgCharts.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\SvgCharts\Resource\Render;
+class SvgCharts extends Service
+{
+public Render $render;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/TextUtils/KeywordStat.php
 // ========================================================
 declare(strict_types=1);
@@ -11347,6 +19004,965 @@ public function __construct(Client|array $clientOrConfig = [])
 }
 
 // ========================================================
+// File: src/TrPayroll/FreelanceSmmRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll;
+use YakNet\Api\Model;
+class FreelanceSmmRequest extends Model
+{
+public ?float $amount = null;
+public ?string $mode = null;
+public ?float $stopaj_rate = null;
+public ?float $vat_rate = null;
+public function setAmount(?float $amount): self
+ { /* @ydl-stub */ }
+
+public function getAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setMode(?string $mode): self
+ { /* @ydl-stub */ }
+
+public function getMode(): ?string
+ { /* @ydl-stub */ }
+
+public function setStopajRate(?float $stopajRate): self
+ { /* @ydl-stub */ }
+
+public function getStopajRate(): ?float
+ { /* @ydl-stub */ }
+
+public function setVatRate(?float $vatRate): self
+ { /* @ydl-stub */ }
+
+public function getVatRate(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll/FreelanceSmmResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll;
+use YakNet\Api\Model;
+class FreelanceSmmResponse extends Model
+{
+public ?bool $success = null;
+public ?string $mode = null;
+public ?float $gross_amount = null;
+public ?float $stopaj_amount = null;
+public ?float $net_fee = null;
+public ?float $vat_amount = null;
+public ?float $total_collected = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setMode(?string $mode): self
+ { /* @ydl-stub */ }
+
+public function getMode(): ?string
+ { /* @ydl-stub */ }
+
+public function setGrossAmount(?float $grossAmount): self
+ { /* @ydl-stub */ }
+
+public function getGrossAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setStopajAmount(?float $stopajAmount): self
+ { /* @ydl-stub */ }
+
+public function getStopajAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setNetFee(?float $netFee): self
+ { /* @ydl-stub */ }
+
+public function getNetFee(): ?float
+ { /* @ydl-stub */ }
+
+public function setVatAmount(?float $vatAmount): self
+ { /* @ydl-stub */ }
+
+public function getVatAmount(): ?float
+ { /* @ydl-stub */ }
+
+public function setTotalCollected(?float $totalCollected): self
+ { /* @ydl-stub */ }
+
+public function getTotalCollected(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll/Resource/Calculations.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\TrPayroll\FreelanceSmmRequest;
+use YakNet\Api\TrPayroll\FreelanceSmmResponse;
+use YakNet\Api\TrPayroll\SalaryCalcRequest;
+use YakNet\Api\TrPayroll\SalaryCalcResponse;
+use YakNet\Api\TrPayroll\SeveranceCalcRequest;
+use YakNet\Api\TrPayroll\SeveranceCalcResponse;
+class Calculations extends Resource
+{
+public function salary(SalaryCalcRequest|array $postBody = [], array $optParams = []): SalaryCalcResponse
+ { /* @ydl-stub */ }
+
+public function severance(SeveranceCalcRequest|array $postBody = [], array $optParams = []): SeveranceCalcResponse
+ { /* @ydl-stub */ }
+
+public function freelance(FreelanceSmmRequest|array $postBody = [], array $optParams = []): FreelanceSmmResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll/SalaryCalcRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll;
+use YakNet\Api\Model;
+class SalaryCalcRequest extends Model
+{
+public ?float $gross_salary = null;
+public ?float $cumulative_tax_base = null;
+public ?bool $is_retired_sgdp = null;
+public function setGrossSalary(?float $grossSalary): self
+ { /* @ydl-stub */ }
+
+public function getGrossSalary(): ?float
+ { /* @ydl-stub */ }
+
+public function setCumulativeTaxBase(?float $cumulativeTaxBase): self
+ { /* @ydl-stub */ }
+
+public function getCumulativeTaxBase(): ?float
+ { /* @ydl-stub */ }
+
+public function setIsRetiredSgdp(?bool $isRetiredSgdp): self
+ { /* @ydl-stub */ }
+
+public function getIsRetiredSgdp(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll/SalaryCalcResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll;
+use YakNet\Api\Model;
+class SalaryCalcResponse extends Model
+{
+public ?bool $success = null;
+public ?float $gross_salary = null;
+public ?float $sgk_worker = null;
+public ?float $unemployment_worker = null;
+public ?float $income_tax_base = null;
+public ?float $tax_bracket_percent = null;
+public ?float $payable_income_tax = null;
+public ?float $payable_stamp_tax = null;
+public ?float $net_salary = null;
+public ?float $total_employer_cost = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setGrossSalary(?float $grossSalary): self
+ { /* @ydl-stub */ }
+
+public function getGrossSalary(): ?float
+ { /* @ydl-stub */ }
+
+public function setSgkWorker(?float $sgkWorker): self
+ { /* @ydl-stub */ }
+
+public function getSgkWorker(): ?float
+ { /* @ydl-stub */ }
+
+public function setUnemploymentWorker(?float $unemploymentWorker): self
+ { /* @ydl-stub */ }
+
+public function getUnemploymentWorker(): ?float
+ { /* @ydl-stub */ }
+
+public function setIncomeTaxBase(?float $incomeTaxBase): self
+ { /* @ydl-stub */ }
+
+public function getIncomeTaxBase(): ?float
+ { /* @ydl-stub */ }
+
+public function setTaxBracketPercent(?float $taxBracketPercent): self
+ { /* @ydl-stub */ }
+
+public function getTaxBracketPercent(): ?float
+ { /* @ydl-stub */ }
+
+public function setPayableIncomeTax(?float $payableIncomeTax): self
+ { /* @ydl-stub */ }
+
+public function getPayableIncomeTax(): ?float
+ { /* @ydl-stub */ }
+
+public function setPayableStampTax(?float $payableStampTax): self
+ { /* @ydl-stub */ }
+
+public function getPayableStampTax(): ?float
+ { /* @ydl-stub */ }
+
+public function setNetSalary(?float $netSalary): self
+ { /* @ydl-stub */ }
+
+public function getNetSalary(): ?float
+ { /* @ydl-stub */ }
+
+public function setTotalEmployerCost(?float $totalEmployerCost): self
+ { /* @ydl-stub */ }
+
+public function getTotalEmployerCost(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll/SeveranceCalcRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll;
+use YakNet\Api\Model;
+class SeveranceCalcRequest extends Model
+{
+public ?string $start_date = null;
+public ?string $end_date = null;
+public ?float $gross_monthly_salary = null;
+public ?float $ceiling_amount = null;
+public function setStartDate(?string $startDate): self
+ { /* @ydl-stub */ }
+
+public function getStartDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setEndDate(?string $endDate): self
+ { /* @ydl-stub */ }
+
+public function getEndDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setGrossMonthlySalary(?float $grossMonthlySalary): self
+ { /* @ydl-stub */ }
+
+public function getGrossMonthlySalary(): ?float
+ { /* @ydl-stub */ }
+
+public function setCeilingAmount(?float $ceilingAmount): self
+ { /* @ydl-stub */ }
+
+public function getCeilingAmount(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll/SeveranceCalcResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrPayroll;
+use YakNet\Api\Model;
+class SeveranceCalcResponse extends Model
+{
+public ?bool $success = null;
+public ?bool $eligible_for_severance = null;
+public ?int $tenure_years = null;
+public ?int $tenure_months = null;
+public ?int $tenure_days = null;
+public ?int $total_days = null;
+public ?float $applied_base_salary = null;
+public ?float $gross_severance = null;
+public ?float $stamp_tax = null;
+public ?float $net_severance = null;
+public ?int $notice_period_weeks = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setEligibleForSeverance(?bool $eligibleForSeverance): self
+ { /* @ydl-stub */ }
+
+public function getEligibleForSeverance(): ?bool
+ { /* @ydl-stub */ }
+
+public function setTenureYears(?int $tenureYears): self
+ { /* @ydl-stub */ }
+
+public function getTenureYears(): ?int
+ { /* @ydl-stub */ }
+
+public function setTenureMonths(?int $tenureMonths): self
+ { /* @ydl-stub */ }
+
+public function getTenureMonths(): ?int
+ { /* @ydl-stub */ }
+
+public function setTenureDays(?int $tenureDays): self
+ { /* @ydl-stub */ }
+
+public function getTenureDays(): ?int
+ { /* @ydl-stub */ }
+
+public function setTotalDays(?int $totalDays): self
+ { /* @ydl-stub */ }
+
+public function getTotalDays(): ?int
+ { /* @ydl-stub */ }
+
+public function setAppliedBaseSalary(?float $appliedBaseSalary): self
+ { /* @ydl-stub */ }
+
+public function getAppliedBaseSalary(): ?float
+ { /* @ydl-stub */ }
+
+public function setGrossSeverance(?float $grossSeverance): self
+ { /* @ydl-stub */ }
+
+public function getGrossSeverance(): ?float
+ { /* @ydl-stub */ }
+
+public function setStampTax(?float $stampTax): self
+ { /* @ydl-stub */ }
+
+public function getStampTax(): ?float
+ { /* @ydl-stub */ }
+
+public function setNetSeverance(?float $netSeverance): self
+ { /* @ydl-stub */ }
+
+public function getNetSeverance(): ?float
+ { /* @ydl-stub */ }
+
+public function setNoticePeriodWeeks(?int $noticePeriodWeeks): self
+ { /* @ydl-stub */ }
+
+public function getNoticePeriodWeeks(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrPayroll.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\TrPayroll\Resource\Calculations;
+class TrPayroll extends Service
+{
+public Calculations $calculations;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/AreaCodeItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom;
+use YakNet\Api\Model;
+class AreaCodeItem extends Model
+{
+public ?string $area_code = null;
+public ?string $province = null;
+public function setAreaCode(?string $areaCode): self
+ { /* @ydl-stub */ }
+
+public function getAreaCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setProvince(?string $province): self
+ { /* @ydl-stub */ }
+
+public function getProvince(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/AreaCodesListResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom;
+use YakNet\Api\Collection;
+class AreaCodesListResponse extends Collection
+{
+protected string $collectionKey = 'area_codes';
+public ?bool $success = null;
+public ?int $count = null;
+public ?array $area_codes = null;
+protected array $propertyModelMap = [
+'area_codes' => AreaCodeItem::class,
+];
+protected array $propertyDataTypes = [
+'area_codes' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setAreaCodes(?array $areaCodes): self
+ { /* @ydl-stub */ }
+
+public function getAreaCodes(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/EmergencyNumbersResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom;
+use YakNet\Api\Collection;
+class EmergencyNumbersResponse extends Collection
+{
+protected string $collectionKey = 'numbers';
+public ?bool $success = null;
+public ?int $count = null;
+public ?array $numbers = null;
+protected array $propertyModelMap = [
+'numbers' => ShortNumberItem::class,
+];
+protected array $propertyDataTypes = [
+'numbers' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setNumbers(?array $numbers): self
+ { /* @ydl-stub */ }
+
+public function getNumbers(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/PhoneParseRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom;
+use YakNet\Api\Model;
+class PhoneParseRequest extends Model
+{
+public ?string $phone = null;
+public function setPhone(?string $phone): self
+ { /* @ydl-stub */ }
+
+public function getPhone(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/PhoneParseResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom;
+use YakNet\Api\Model;
+class PhoneParseResponse extends Model
+{
+public ?bool $success = null;
+public ?bool $valid = null;
+public ?string $e164 = null;
+public ?string $national_formatted = null;
+public ?string $international_formatted = null;
+public ?string $prefix_code = null;
+public ?string $line_type = null;
+public ?string $operator_or_province = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setE164(?string $e164): self
+ { /* @ydl-stub */ }
+
+public function getE164(): ?string
+ { /* @ydl-stub */ }
+
+public function setNationalFormatted(?string $nationalFormatted): self
+ { /* @ydl-stub */ }
+
+public function getNationalFormatted(): ?string
+ { /* @ydl-stub */ }
+
+public function setInternationalFormatted(?string $internationalFormatted): self
+ { /* @ydl-stub */ }
+
+public function getInternationalFormatted(): ?string
+ { /* @ydl-stub */ }
+
+public function setPrefixCode(?string $prefixCode): self
+ { /* @ydl-stub */ }
+
+public function getPrefixCode(): ?string
+ { /* @ydl-stub */ }
+
+public function setLineType(?string $lineType): self
+ { /* @ydl-stub */ }
+
+public function getLineType(): ?string
+ { /* @ydl-stub */ }
+
+public function setOperatorOrProvince(?string $operatorOrProvince): self
+ { /* @ydl-stub */ }
+
+public function getOperatorOrProvince(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/Resource/Numbers.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\TrTelecom\AreaCodesListResponse;
+use YakNet\Api\TrTelecom\EmergencyNumbersResponse;
+use YakNet\Api\TrTelecom\PhoneParseRequest;
+use YakNet\Api\TrTelecom\PhoneParseResponse;
+class Numbers extends Resource
+{
+public function parse(PhoneParseRequest|array $postBody = [], array $optParams = []): PhoneParseResponse
+ { /* @ydl-stub */ }
+
+public function areaCodes(array $optParams = []): AreaCodesListResponse
+ { /* @ydl-stub */ }
+
+public function emergency(array $optParams = []): EmergencyNumbersResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom/ShortNumberItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TrTelecom;
+use YakNet\Api\Model;
+class ShortNumberItem extends Model
+{
+public ?string $number = null;
+public ?string $name = null;
+public ?bool $free = null;
+public function setNumber(?string $number): self
+ { /* @ydl-stub */ }
+
+public function getNumber(): ?string
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setFree(?bool $free): self
+ { /* @ydl-stub */ }
+
+public function getFree(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TrTelecom.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\TrTelecom\Resource\Numbers;
+class TrTelecom extends Service
+{
+public Numbers $numbers;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/DeasciifyRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class DeasciifyRequest extends Model
+{
+public ?string $text = null;
+public function setText(?string $text): self
+ { /* @ydl-stub */ }
+
+public function getText(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/DeasciifyResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class DeasciifyResponse extends Model
+{
+public ?bool $success = null;
+public ?string $original = null;
+public ?string $converted = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setOriginal(?string $original): self
+ { /* @ydl-stub */ }
+
+public function getOriginal(): ?string
+ { /* @ydl-stub */ }
+
+public function setConverted(?string $converted): self
+ { /* @ydl-stub */ }
+
+public function getConverted(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/Resource/Morphology.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\TurkishNlp\DeasciifyRequest;
+use YakNet\Api\TurkishNlp\DeasciifyResponse;
+use YakNet\Api\TurkishNlp\SuffixInflectRequest;
+use YakNet\Api\TurkishNlp\SuffixInflectResponse;
+use YakNet\Api\TurkishNlp\SyllabifyRequest;
+use YakNet\Api\TurkishNlp\SyllabifyResponse;
+use YakNet\Api\TurkishNlp\VowelHarmonyRequest;
+use YakNet\Api\TurkishNlp\VowelHarmonyResponse;
+class Morphology extends Resource
+{
+public function syllabify(SyllabifyRequest|array $postBody = [], array $optParams = []): SyllabifyResponse
+ { /* @ydl-stub */ }
+
+public function vowelHarmony(VowelHarmonyRequest|array $postBody = [], array $optParams = []): VowelHarmonyResponse
+ { /* @ydl-stub */ }
+
+public function inflectSuffix(SuffixInflectRequest|array $postBody = [], array $optParams = []): SuffixInflectResponse
+ { /* @ydl-stub */ }
+
+public function deasciify(DeasciifyRequest|array $postBody = [], array $optParams = []): DeasciifyResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/SuffixInflectRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class SuffixInflectRequest extends Model
+{
+public ?string $word = null;
+public ?string $case = null;
+public ?bool $proper_noun = null;
+public function setWord(?string $word): self
+ { /* @ydl-stub */ }
+
+public function getWord(): ?string
+ { /* @ydl-stub */ }
+
+public function setCase(?string $case): self
+ { /* @ydl-stub */ }
+
+public function getCase(): ?string
+ { /* @ydl-stub */ }
+
+public function setProperNoun(?bool $properNoun): self
+ { /* @ydl-stub */ }
+
+public function getProperNoun(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/SuffixInflectResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class SuffixInflectResponse extends Model
+{
+public ?bool $success = null;
+public ?string $word = null;
+public ?string $case = null;
+public ?string $suffix = null;
+public ?string $result = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setWord(?string $word): self
+ { /* @ydl-stub */ }
+
+public function getWord(): ?string
+ { /* @ydl-stub */ }
+
+public function setCase(?string $case): self
+ { /* @ydl-stub */ }
+
+public function getCase(): ?string
+ { /* @ydl-stub */ }
+
+public function setSuffix(?string $suffix): self
+ { /* @ydl-stub */ }
+
+public function getSuffix(): ?string
+ { /* @ydl-stub */ }
+
+public function setResult(?string $result): self
+ { /* @ydl-stub */ }
+
+public function getResult(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/SyllabifyRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class SyllabifyRequest extends Model
+{
+public ?string $text = null;
+public function setText(?string $text): self
+ { /* @ydl-stub */ }
+
+public function getText(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/SyllabifyResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Collection;
+class SyllabifyResponse extends Collection
+{
+protected string $collectionKey = 'words';
+public ?bool $success = null;
+public ?int $total_words = null;
+public ?int $total_syllables = null;
+public ?array $words = null;
+protected array $propertyModelMap = [
+'words' => WordSyllables::class,
+];
+protected array $propertyDataTypes = [
+'words' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setTotalWords(?int $totalWords): self
+ { /* @ydl-stub */ }
+
+public function getTotalWords(): ?int
+ { /* @ydl-stub */ }
+
+public function setTotalSyllables(?int $totalSyllables): self
+ { /* @ydl-stub */ }
+
+public function getTotalSyllables(): ?int
+ { /* @ydl-stub */ }
+
+public function setWords(?array $words): self
+ { /* @ydl-stub */ }
+
+public function getWords(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/VowelHarmonyRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class VowelHarmonyRequest extends Model
+{
+public ?string $word = null;
+public function setWord(?string $word): self
+ { /* @ydl-stub */ }
+
+public function getWord(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/VowelHarmonyResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class VowelHarmonyResponse extends Model
+{
+public ?bool $success = null;
+public ?string $word = null;
+public ?array $vowels = null;
+public ?bool $palatal_harmony_buyuk = null;
+public ?bool $labial_harmony_kucuk = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setWord(?string $word): self
+ { /* @ydl-stub */ }
+
+public function getWord(): ?string
+ { /* @ydl-stub */ }
+
+public function setVowels(?array $vowels): self
+ { /* @ydl-stub */ }
+
+public function getVowels(): ?array
+ { /* @ydl-stub */ }
+
+public function setPalatalHarmonyBuyuk(?bool $palatalHarmonyBuyuk): self
+ { /* @ydl-stub */ }
+
+public function getPalatalHarmonyBuyuk(): ?bool
+ { /* @ydl-stub */ }
+
+public function setLabialHarmonyKucuk(?bool $labialHarmonyKucuk): self
+ { /* @ydl-stub */ }
+
+public function getLabialHarmonyKucuk(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp/WordSyllables.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\TurkishNlp;
+use YakNet\Api\Model;
+class WordSyllables extends Model
+{
+public ?string $word = null;
+public ?array $syllables = null;
+public ?string $hyphenated = null;
+public ?int $count = null;
+public function setWord(?string $word): self
+ { /* @ydl-stub */ }
+
+public function getWord(): ?string
+ { /* @ydl-stub */ }
+
+public function setSyllables(?array $syllables): self
+ { /* @ydl-stub */ }
+
+public function getSyllables(): ?array
+ { /* @ydl-stub */ }
+
+public function setHyphenated(?string $hyphenated): self
+ { /* @ydl-stub */ }
+
+public function getHyphenated(): ?string
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/TurkishNlp.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\TurkishNlp\Resource\Morphology;
+class TurkishNlp extends Service
+{
+public Morphology $morphology;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/Turkiye/DistrictItem.php
 // ========================================================
 declare(strict_types=1);
@@ -11947,6 +20563,378 @@ public Districts $districts;
 public PostalCodes $postalCodes;
 public Holidays $holidays;
 public Identity $identity;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/UnitConverter/Resource/Units.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\UnitConverter\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\UnitConverter\UnitCategoriesResponse;
+use YakNet\Api\UnitConverter\UnitConvertRequest;
+use YakNet\Api\UnitConverter\UnitConvertResponse;
+class Units extends Resource
+{
+public function convert(UnitConvertRequest|array $postBody = [], array $optParams = []): UnitConvertResponse
+ { /* @ydl-stub */ }
+
+public function categories(array $optParams = []): UnitCategoriesResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/UnitConverter/UnitCategoriesResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\UnitConverter;
+use YakNet\Api\Model;
+class UnitCategoriesResponse extends Model
+{
+public ?bool $success = null;
+public ?array $categories = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCategories(?array $categories): self
+ { /* @ydl-stub */ }
+
+public function getCategories(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/UnitConverter/UnitConvertRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\UnitConverter;
+use YakNet\Api\Model;
+class UnitConvertRequest extends Model
+{
+public ?float $value = null;
+public ?string $from = null;
+public ?string $to = null;
+public function setValue(?float $value): self
+ { /* @ydl-stub */ }
+
+public function getValue(): ?float
+ { /* @ydl-stub */ }
+
+public function setFrom(?string $from): self
+ { /* @ydl-stub */ }
+
+public function getFrom(): ?string
+ { /* @ydl-stub */ }
+
+public function setTo(?string $to): self
+ { /* @ydl-stub */ }
+
+public function getTo(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/UnitConverter/UnitConvertResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\UnitConverter;
+use YakNet\Api\Model;
+class UnitConvertResponse extends Model
+{
+public ?bool $success = null;
+public ?string $category = null;
+public ?float $value = null;
+public ?string $from = null;
+public ?string $to = null;
+public ?float $result = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCategory(?string $category): self
+ { /* @ydl-stub */ }
+
+public function getCategory(): ?string
+ { /* @ydl-stub */ }
+
+public function setValue(?float $value): self
+ { /* @ydl-stub */ }
+
+public function getValue(): ?float
+ { /* @ydl-stub */ }
+
+public function setFrom(?string $from): self
+ { /* @ydl-stub */ }
+
+public function getFrom(): ?string
+ { /* @ydl-stub */ }
+
+public function setTo(?string $to): self
+ { /* @ydl-stub */ }
+
+public function getTo(): ?string
+ { /* @ydl-stub */ }
+
+public function setResult(?float $result): self
+ { /* @ydl-stub */ }
+
+public function getResult(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/UnitConverter.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\UnitConverter\Resource\Units;
+class UnitConverter extends Service
+{
+public Units $units;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/VCardStudio/Resource/Cards.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\VCardStudio\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\VCardStudio\VCardContactRequest;
+use YakNet\Api\VCardStudio\VCardContactResponse;
+use YakNet\Api\VCardStudio\WifiQrRequest;
+use YakNet\Api\VCardStudio\WifiQrResponse;
+class Cards extends Resource
+{
+public function contact(VCardContactRequest|array $postBody = [], array $optParams = []): VCardContactResponse
+ { /* @ydl-stub */ }
+
+public function wifi(WifiQrRequest|array $postBody = [], array $optParams = []): WifiQrResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/VCardStudio/VCardContactRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\VCardStudio;
+use YakNet\Api\Model;
+class VCardContactRequest extends Model
+{
+public ?string $first_name = null;
+public ?string $last_name = null;
+public ?string $organization = null;
+public ?string $title = null;
+public ?string $phone = null;
+public ?string $email = null;
+public ?string $website = null;
+public function setFirstName(?string $firstName): self
+ { /* @ydl-stub */ }
+
+public function getFirstName(): ?string
+ { /* @ydl-stub */ }
+
+public function setLastName(?string $lastName): self
+ { /* @ydl-stub */ }
+
+public function getLastName(): ?string
+ { /* @ydl-stub */ }
+
+public function setOrganization(?string $organization): self
+ { /* @ydl-stub */ }
+
+public function getOrganization(): ?string
+ { /* @ydl-stub */ }
+
+public function setTitle(?string $title): self
+ { /* @ydl-stub */ }
+
+public function getTitle(): ?string
+ { /* @ydl-stub */ }
+
+public function setPhone(?string $phone): self
+ { /* @ydl-stub */ }
+
+public function getPhone(): ?string
+ { /* @ydl-stub */ }
+
+public function setEmail(?string $email): self
+ { /* @ydl-stub */ }
+
+public function getEmail(): ?string
+ { /* @ydl-stub */ }
+
+public function setWebsite(?string $website): self
+ { /* @ydl-stub */ }
+
+public function getWebsite(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/VCardStudio/VCardContactResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\VCardStudio;
+use YakNet\Api\Model;
+class VCardContactResponse extends Model
+{
+public ?bool $success = null;
+public ?string $full_name = null;
+public ?string $vcard = null;
+public ?string $qr_svg = null;
+public ?string $qr_data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setFullName(?string $fullName): self
+ { /* @ydl-stub */ }
+
+public function getFullName(): ?string
+ { /* @ydl-stub */ }
+
+public function setVcard(?string $vcard): self
+ { /* @ydl-stub */ }
+
+public function getVcard(): ?string
+ { /* @ydl-stub */ }
+
+public function setQrSvg(?string $qrSvg): self
+ { /* @ydl-stub */ }
+
+public function getQrSvg(): ?string
+ { /* @ydl-stub */ }
+
+public function setQrDataUri(?string $qrDataUri): self
+ { /* @ydl-stub */ }
+
+public function getQrDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/VCardStudio/WifiQrRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\VCardStudio;
+use YakNet\Api\Model;
+class WifiQrRequest extends Model
+{
+public ?string $ssid = null;
+public ?string $password = null;
+public ?string $encryption = null;
+public ?bool $hidden = null;
+public function setSsid(?string $ssid): self
+ { /* @ydl-stub */ }
+
+public function getSsid(): ?string
+ { /* @ydl-stub */ }
+
+public function setPassword(?string $password): self
+ { /* @ydl-stub */ }
+
+public function getPassword(): ?string
+ { /* @ydl-stub */ }
+
+public function setEncryption(?string $encryption): self
+ { /* @ydl-stub */ }
+
+public function getEncryption(): ?string
+ { /* @ydl-stub */ }
+
+public function setHidden(?bool $hidden): self
+ { /* @ydl-stub */ }
+
+public function getHidden(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/VCardStudio/WifiQrResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\VCardStudio;
+use YakNet\Api\Model;
+class WifiQrResponse extends Model
+{
+public ?bool $success = null;
+public ?string $ssid = null;
+public ?string $encryption = null;
+public ?string $wifi_uri = null;
+public ?string $qr_svg = null;
+public ?string $qr_data_uri = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setSsid(?string $ssid): self
+ { /* @ydl-stub */ }
+
+public function getSsid(): ?string
+ { /* @ydl-stub */ }
+
+public function setEncryption(?string $encryption): self
+ { /* @ydl-stub */ }
+
+public function getEncryption(): ?string
+ { /* @ydl-stub */ }
+
+public function setWifiUri(?string $wifiUri): self
+ { /* @ydl-stub */ }
+
+public function getWifiUri(): ?string
+ { /* @ydl-stub */ }
+
+public function setQrSvg(?string $qrSvg): self
+ { /* @ydl-stub */ }
+
+public function getQrSvg(): ?string
+ { /* @ydl-stub */ }
+
+public function setQrDataUri(?string $qrDataUri): self
+ { /* @ydl-stub */ }
+
+public function getQrDataUri(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/VCardStudio.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\VCardStudio\Resource\Cards;
+class VCardStudio extends Service
+{
+public Cards $cards;
 public function __construct(Client|array $clientOrConfig = [])
  { /* @ydl-stub */ }
 

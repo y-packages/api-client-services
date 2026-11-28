@@ -1,0 +1,211 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "islamiccalendar:v1",
+    "name": "islamiccalendar",
+    "canonicalName": "IslamicCalendar",
+    "version": "v1",
+    "title": "YakNet Hijri Calendar & Prayer Times API",
+    "description": "Miladi-Hicri takvim dönüşümü, dini günler takvimi ve astronomik namaz vakitleri servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/islamic/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "HijriConvertResponse": {
+            "id": "HijriConvertResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "gregorian_date": {
+                    "type": "string"
+                },
+                "hijri_year": {
+                    "type": "integer"
+                },
+                "hijri_month": {
+                    "type": "integer"
+                },
+                "hijri_day": {
+                    "type": "integer"
+                },
+                "hijri_month_name": {
+                    "type": "string"
+                },
+                "hijri_formatted": {
+                    "type": "string"
+                }
+            }
+        },
+        "HolyDayEvent": {
+            "id": "HolyDayEvent",
+            "type": "object",
+            "properties": {
+                "gregorian_date": {
+                    "type": "string"
+                },
+                "hijri_year": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "HolyDaysResponse": {
+            "id": "HolyDaysResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "year": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "events": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "HolyDayEvent"
+                    }
+                }
+            }
+        },
+        "PrayerDailySchedule": {
+            "id": "PrayerDailySchedule",
+            "type": "object",
+            "properties": {
+                "imsak": {
+                    "type": "string"
+                },
+                "gunes": {
+                    "type": "string"
+                },
+                "ogle": {
+                    "type": "string"
+                },
+                "ikindi": {
+                    "type": "string"
+                },
+                "aksam": {
+                    "type": "string"
+                },
+                "yatsi": {
+                    "type": "string"
+                }
+            }
+        },
+        "PrayerTimesResponse": {
+            "id": "PrayerTimesResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "latitude": {
+                    "type": "number"
+                },
+                "longitude": {
+                    "type": "number"
+                },
+                "times": {
+                    "$ref": "PrayerDailySchedule"
+                }
+            }
+        }
+    },
+    "resources": {
+        "hijri": {
+            "methods": {
+                "convert": {
+                    "id": "islamiccalendar.hijri.convert",
+                    "path": "convert",
+                    "httpMethod": "GET",
+                    "description": "Miladi tarihi Hicri takvime dönüştürür.",
+                    "parameters": {
+                        "date": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "HijriConvertResponse"
+                    }
+                },
+                "holyDays": {
+                    "id": "islamiccalendar.hijri.holyDays",
+                    "path": "holy-days",
+                    "httpMethod": "GET",
+                    "description": "Belirtilen yıl içindeki kandil ve dini bayram tarihlerini listeler.",
+                    "parameters": {
+                        "year": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "HolyDaysResponse"
+                    }
+                }
+            }
+        },
+        "prayer": {
+            "methods": {
+                "times": {
+                    "id": "islamiccalendar.prayer.times",
+                    "path": "times",
+                    "httpMethod": "GET",
+                    "description": "İl veya koordinat için 6 vakit astronomik namaz saatlerini hesaplar.",
+                    "parameters": {
+                        "city": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "date": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "lat": {
+                            "type": "number",
+                            "location": "query",
+                            "required": false
+                        },
+                        "lng": {
+                            "type": "number",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "PrayerTimesResponse"
+                    }
+                }
+            }
+        }
+    }
+}

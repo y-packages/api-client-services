@@ -10,7 +10,7 @@
 
 ---
 
-## Desteklenen Bulut Servisleri (31 Servis, 600+ Üretilmiş Sınıf)
+## Desteklenen Bulut Servisleri (60 Servis, 850+ Üretilmiş Sınıf)
 
 | Servis Sınıfı | Açıklama | Kaynaklar (Resources) |
 | :--- | :--- | :--- |
@@ -45,20 +45,49 @@
 | `YakNet\Api\Turkiye` | Türkiye Açık Veri & Mülki İdare: 81 İl, 972 ilçe, posta kodları, plaka/alan kodları, resmi tatiller ve TCKN doğrulama | `$turkiye->provinces`, `$turkiye->districts`, `$turkiye->postalCodes`, `$turkiye->holidays`, `$turkiye->identity` |
 | `YakNet\Api\Accessibility` | YakNet Accessibility & WCAG Studio: WCAG 2.1 renk kontrast oranı, renk körlüğü simülasyonu, HTML a11y ve okunabilirlik | `$a11y->contrast`, `$a11y->colorblind`, `$a11y->audit`, `$a11y->readability` |
 | `YakNet\Api\CdnJs` | YakNet CdnJs / Açık Kaynak Kütüphane & SRI: NPM/Cdnjs paket arama, sürümler, SRI bütünlük karması ve HTML tag üretimi | `$cdnjs->libraries`, `$cdnjs->sri` |
+| `YakNet\Api\Identifiers` | RFC 9562 UUID v1/v4/v5/v7, Crockford ULID, 64-bit Snowflake ID ve NanoID üretici/çözücü | `$ids->uuid`, `$ids->ulid`, `$ids->snowflake`, `$ids->nanoid` |
+| `YakNet\Api\Encoding` | Çoklu taban kodlama (Base16/32/58/62/64/64URL), SHA-2/SHA-3/XXH128 karma, HMAC ve Mors alfabesi | `$encoding->base`, `$encoding->hashing`, `$encoding->morse` |
+| `YakNet\Api\JwtStudio` | JWT başlık/yük çözümleme, `alg:none` zafiyet denetimi, HS256/384/512 imzalama ve doğrulama | `$jwt->tokens` |
+| `YakNet\Api\SemVer` | SemVer 2.0.0 ayrıştırma, karşılaştırma, sürüm artırma ve `^`/`~`/`>=` kısıt çözümleyici | `$semver->versions` |
+| `YakNet\Api\RegexLab` | ReDoS korumalı düzenli ifade testi, adlandırılmış grup yakalama, değiştirme ve desen kataloğu | `$regex->patterns` |
+| `YakNet\Api\DataTransform` | JSON ↔ CSV, JSON → XML ve iç içe nesne düzleştirme/geri açma (`flatten`/`unflatten`) | `$transform->formats` |
+| `YakNet\Api\DiffEngine` | LCS tabanlı satır satır Unified Diff ve yapısal JSON fark analizi | `$diff->compare` |
+| `YakNet\Api\MockFactory` | Deterministik seed destekli sentetik Türk kişi (geçerli TCKN/IBAN), şirket (VKN) ve işlem üretici | `$mock->generators` |
+| `YakNet\Api\IpCalc` | IPv4/IPv6 CIDR alt ağ analizi, netmask/wildcard, IP kapsama testi ve alt ağlara bölme | `$ipcalc->cidr` |
+| `YakNet\Api\HttpInspector` | RFC HTTP durum kodları Türkçe rehberi ve OWASP güvenlik başlıkları puanlayıcı (A+..F) | `$http->statusCodes`, `$http->headers` |
+| `YakNet\Api\MimeCatalog` | MIME türü sorgulama ve ikili Sihirli Bayt (Magic Bytes) ile uzantı sahteciliği (spoofing) tespiti | `$mime->types` |
+| `YakNet\Api\MacLookup` | IEEE OUI donanım üreticisi sorgulama, Cisco/IEEE biçimlendirme, IPv6 EUI-64 ve LAA MAC üretimi | `$mac->addresses` |
+| `YakNet\Api\CronBuilder` | Cron ifadelerini akıcı Türkçe cümleye çevirme ve parametrik Cron oluşturucu | `$cron->expressions` |
+| `YakNet\Api\ColorStudio` | HEX/RGB/HSL/HSV/CMYK/LAB renk uzayı dönüşümü, renk uyumu ve 50–950 tasarım skalası | `$colors->spaces`, `$colors->palettes` |
+| `YakNet\Api\BarcodeStudio` | GS1 EAN-13/8/UPC-A kontrol basamağı & ülke tespiti (868-869 TR) ve vektörel EAN-13/Code-128 SVG | `$barcodes->barcodes` |
+| `YakNet\Api\SvgCharts` | Sunucu taraflı JavaScript'siz vektörel Sparkline, Sütun ve Halka (Donut) SVG grafik üretici | `$charts->render` |
+| `YakNet\Api\IcsCalendar` | RFC 5545 alarmlı `.ics` takvim dosyası ve Google/Outlook etkinlik ekleme bağlantısı üretici | `$ics->events` |
+| `YakNet\Api\VCardStudio` | vCard 3.0 dijital kartvizit (`.vcf`) ve Wi-Fi otomatik bağlanma QR kodu üretici | `$vcard->cards` |
+| `YakNet\Api\LoanCalc` | KKDF ve BSMV dahil tüketici/konut/ticari kredi amortisman tablosu ve mevduat net getiri hesabı | `$loans->credit` |
+| `YakNet\Api\TrPayroll` | Türkiye SGK/vergi dilimli Brüt/Net maaş bordrosu, kıdem/ihbar tazminatı ve Serbest Meslek Makbuzu | `$payroll->calculations` |
+| `YakNet\Api\EcommerceCalc` | Pazaryeri komisyon/KDV kâr marjı, kargo desi hesabı ve fatura tutarını Türkçe yazıya çevirme | `$ecommerce->pricing` |
+| `YakNet\Api\TrTelecom` | Türk telefon numaralarını E.164 biçimlendirme, operatör/alan kodu tespiti ve acil kısa numaralar | `$telecom->numbers` |
+| `YakNet\Api\IslamicCalendar` | Miladi ↔ Hicri takvim dönüşümü, yıllık kandil/bayram takvimi ve astronomik namaz vakitleri | `$islamic->hijri`, `$islamic->prayer` |
+| `YakNet\Api\GeoSpatial` | Haversine mesafe, pusula açısı, Türkiye iller arası mesafe/sürüş süresi ve sınırlayıcı kutu | `$geo->distance` |
+| `YakNet\Api\UnitConverter` | Uzunluk, kütle, sıcaklık, dijital veri (GB vs GiB), hız ve basınç birimleri dönüştürücü | `$units->units` |
+| `YakNet\Api\MathStats` | Standart sapma, çeyreklik (IQR), aykırı değer, doğrusal regresyon, asal çarpanlar ve Roma rakamı | `$math->statistics`, `$math->numbers` |
+| `YakNet\Api\Astronomy` | Koordinat bazlı gün doğumu/batımı, alacakaranlık, sinodik Ay evresi ve mevsim dönümleri | `$astronomy->celestial` |
+| `YakNet\Api\TurkishNlp` | TDK Türkçe heceleme, büyük/küçük ünlü uyumu, ses olaylı çekim eki ekleme ve ASCII düzeltici | `$nlp->morphology` |
+| `YakNet\Api\Chemistry` | Periyodik tablo element bilgi bankası ve kimyasal formülden (`C6H12O6`) molekül kütlesi hesabı | `$chem->elements` |
 
 ---
 
 ## Kurulum
 
 ### Standart Kurulum (Önerilen — Tek İkili Dosya, 0 Disk Yükü)
-Composer varsayılan olarak 611 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~301 KB) ve IDE stubs tanımlarını indirir:
+Composer varsayılan olarak 858 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~411 KB) ve IDE stubs tanımlarını indirir:
 
 ```bash
 composer require yaknet/api-client-services
 ```
 
 ### Ham Kaynak Kod Kurulumu (Geliştirici Modu)
-Eğer ham PHP kaynak kodlarını (`src/` altındaki 611 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
+Eğer ham PHP kaynak kodlarını (`src/` altındaki 858 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
 
 ```bash
 composer require yaknet/api-client-services --prefer-source
@@ -70,7 +99,7 @@ composer require yaknet/api-client-services --prefer-source
 
 Bu SDK, **Google API Client Services** gibi kütüphanelerin binlerce küçük PHP dosyasından dolayı neden olduğu disk darboğazını (özellikle Windows NTFS ve yavaş HDD disklerdeki kopyalama gecikmelerini) çözmek amacıyla **YakNet DynLink** motoru ile donatılmıştır:
 
-1. **Ultra Hızlı Dağıtım:** 611 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (301 KB) bulunur.
+1. **Ultra Hızlı Dağıtım:** 858 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~411 KB) bulunur.
 2. **Sıfır Disk I/O & Bellek Akışı:** `bootstrap.php` başlatıcısı ile sınıflar doğrudan bellek sanal dosya sistemi (`ydl://`) üzerinden talep anında (on-demand) yüklenir.
 3. **Eksiksiz IDE Desteği:** `stubs/api-client-services.stub.php` sayesinde PhpStorm, VS Code (Intelephense) ve PHPStan kod tamamlama ve tip güvenliğinden %100 faydalanır.
 4. **Yeniden Derleme:** Kaynak kodda değişiklik yapıldığında tek komutla ikili dosya güncellenir:

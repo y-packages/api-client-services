@@ -1,0 +1,220 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "mathstats:v1",
+    "name": "mathstats",
+    "canonicalName": "MathStats",
+    "version": "v1",
+    "title": "YakNet Math, Statistics & Regression API",
+    "description": "Betimsel istatistik, çeyreklik/aykırı değer analizi, doğrusal regresyon ve sayı teorisi servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/math/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "DescriptiveStatsRequest": {
+            "id": "DescriptiveStatsRequest",
+            "type": "object",
+            "properties": {
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "DescriptiveStatsResponse": {
+            "id": "DescriptiveStatsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "sum": {
+                    "type": "number"
+                },
+                "min": {
+                    "type": "number"
+                },
+                "max": {
+                    "type": "number"
+                },
+                "range": {
+                    "type": "number"
+                },
+                "mean": {
+                    "type": "number"
+                },
+                "median": {
+                    "type": "number"
+                },
+                "variance": {
+                    "type": "number"
+                },
+                "std_dev": {
+                    "type": "number"
+                },
+                "q1": {
+                    "type": "number"
+                },
+                "q3": {
+                    "type": "number"
+                },
+                "iqr": {
+                    "type": "number"
+                },
+                "outliers": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "RegressionRequest": {
+            "id": "RegressionRequest",
+            "type": "object",
+            "properties": {
+                "x": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "y": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "predict_x": {
+                    "type": "number"
+                }
+            }
+        },
+        "RegressionResponse": {
+            "id": "RegressionResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "slope": {
+                    "type": "number"
+                },
+                "intercept": {
+                    "type": "number"
+                },
+                "pearson_r": {
+                    "type": "number"
+                },
+                "r_squared": {
+                    "type": "number"
+                },
+                "equation": {
+                    "type": "string"
+                },
+                "predicted_y": {
+                    "type": "number"
+                }
+            }
+        },
+        "PrimeAnalysisRequest": {
+            "id": "PrimeAnalysisRequest",
+            "type": "object",
+            "properties": {
+                "number": {
+                    "type": "integer"
+                }
+            }
+        },
+        "PrimeAnalysisResponse": {
+            "id": "PrimeAnalysisResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "number": {
+                    "type": "integer"
+                },
+                "is_prime": {
+                    "type": "boolean"
+                },
+                "prime_factors": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "roman_numeral": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "statistics": {
+            "methods": {
+                "descriptive": {
+                    "id": "mathstats.statistics.descriptive",
+                    "path": "descriptive",
+                    "httpMethod": "POST",
+                    "description": "Sayı dizisi için ortalama, medyan, standart sapma, çeyreklik ve aykırı değerleri hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DescriptiveStatsRequest"
+                    },
+                    "response": {
+                        "$ref": "DescriptiveStatsResponse"
+                    }
+                },
+                "regression": {
+                    "id": "mathstats.statistics.regression",
+                    "path": "regression",
+                    "httpMethod": "POST",
+                    "description": "En küçük kareler yöntemiyle doğrusal regresyon ve korelasyon hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "RegressionRequest"
+                    },
+                    "response": {
+                        "$ref": "RegressionResponse"
+                    }
+                }
+            }
+        },
+        "numbers": {
+            "methods": {
+                "prime": {
+                    "id": "mathstats.numbers.prime",
+                    "path": "prime",
+                    "httpMethod": "POST",
+                    "description": "Asallık testi, asal çarpanlara ayırma ve Roma rakamı dönüşümü yapar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "PrimeAnalysisRequest"
+                    },
+                    "response": {
+                        "$ref": "PrimeAnalysisResponse"
+                    }
+                }
+            }
+        }
+    }
+}

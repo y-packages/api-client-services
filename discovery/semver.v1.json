@@ -1,0 +1,238 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "semver:v1",
+    "name": "semver",
+    "canonicalName": "SemVer",
+    "version": "v1",
+    "title": "YakNet SemVer 2.0.0 & Constraint Solver API",
+    "description": "Semantik sürümleme (SemVer 2.0.0) ayrıştırma, karşılaştırma, artırma ve bağımlılık kısıtı testi servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/semver/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SemverParseRequest": {
+            "id": "SemverParseRequest",
+            "type": "object",
+            "properties": {
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "SemverParseResponse": {
+            "id": "SemverParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "input": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "major": {
+                    "type": "integer"
+                },
+                "minor": {
+                    "type": "integer"
+                },
+                "patch": {
+                    "type": "integer"
+                },
+                "prerelease": {
+                    "type": "string"
+                },
+                "build": {
+                    "type": "string"
+                },
+                "normalized": {
+                    "type": "string"
+                },
+                "is_stable": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SemverCompareRequest": {
+            "id": "SemverCompareRequest",
+            "type": "object",
+            "properties": {
+                "v1": {
+                    "type": "string"
+                },
+                "v2": {
+                    "type": "string"
+                },
+                "versions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "SemverCompareResponse": {
+            "id": "SemverCompareResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "v1": {
+                    "type": "string"
+                },
+                "v2": {
+                    "type": "string"
+                },
+                "comparison": {
+                    "type": "integer"
+                },
+                "relation": {
+                    "type": "string"
+                },
+                "sorted_versions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "SemverBumpRequest": {
+            "id": "SemverBumpRequest",
+            "type": "object",
+            "properties": {
+                "version": {
+                    "type": "string"
+                },
+                "release": {
+                    "type": "string"
+                },
+                "preid": {
+                    "type": "string"
+                }
+            }
+        },
+        "SemverBumpResponse": {
+            "id": "SemverBumpResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "previous": {
+                    "type": "string"
+                },
+                "release": {
+                    "type": "string"
+                },
+                "next_version": {
+                    "type": "string"
+                }
+            }
+        },
+        "SemverSatisfiesRequest": {
+            "id": "SemverSatisfiesRequest",
+            "type": "object",
+            "properties": {
+                "version": {
+                    "type": "string"
+                },
+                "constraint": {
+                    "type": "string"
+                }
+            }
+        },
+        "SemverSatisfiesResponse": {
+            "id": "SemverSatisfiesResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "version": {
+                    "type": "string"
+                },
+                "constraint": {
+                    "type": "string"
+                },
+                "satisfies": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "resources": {
+        "versions": {
+            "methods": {
+                "parse": {
+                    "id": "semver.versions.parse",
+                    "path": "parse",
+                    "httpMethod": "POST",
+                    "description": "SemVer dizgesini bileşenlerine ayırır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SemverParseRequest"
+                    },
+                    "response": {
+                        "$ref": "SemverParseResponse"
+                    }
+                },
+                "compare": {
+                    "id": "semver.versions.compare",
+                    "path": "compare",
+                    "httpMethod": "POST",
+                    "description": "İki SemVer sürümünü karşılaştırır ve isteğe bağlı listeyi sıralar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SemverCompareRequest"
+                    },
+                    "response": {
+                        "$ref": "SemverCompareResponse"
+                    }
+                },
+                "bump": {
+                    "id": "semver.versions.bump",
+                    "path": "bump",
+                    "httpMethod": "POST",
+                    "description": "Sürüm numarasını major, minor, patch veya prerelease düzeyinde artırır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SemverBumpRequest"
+                    },
+                    "response": {
+                        "$ref": "SemverBumpResponse"
+                    }
+                },
+                "satisfies": {
+                    "id": "semver.versions.satisfies",
+                    "path": "satisfies",
+                    "httpMethod": "POST",
+                    "description": "Sürümün verilen Composer/NPM kısıt ifadesini (^, ~, >=) karşılayıp karşılamadığını sınar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SemverSatisfiesRequest"
+                    },
+                    "response": {
+                        "$ref": "SemverSatisfiesResponse"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,181 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "httpinspector:v1",
+    "name": "httpinspector",
+    "canonicalName": "HttpInspector",
+    "version": "v1",
+    "title": "YakNet HTTP Status & Security Headers Inspector API",
+    "description": "RFC HTTP durum kodları bilgi bankası ve güvenlik yanıt başlıkları puanlama servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/http-inspector/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "HttpStatusInfo": {
+            "id": "HttpStatusInfo",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "code": {
+                    "type": "integer"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "phrase": {
+                    "type": "string"
+                },
+                "title_tr": {
+                    "type": "string"
+                },
+                "retryable": {
+                    "type": "boolean"
+                },
+                "cacheable": {
+                    "type": "boolean"
+                },
+                "description_tr": {
+                    "type": "string"
+                }
+            }
+        },
+        "HttpStatusListResponse": {
+            "id": "HttpStatusListResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "codes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "HttpStatusInfo"
+                    }
+                }
+            }
+        },
+        "SecurityHeadersAuditRequest": {
+            "id": "SecurityHeadersAuditRequest",
+            "type": "object",
+            "properties": {
+                "headers": {
+                    "type": "object"
+                }
+            }
+        },
+        "HeaderFinding": {
+            "id": "HeaderFinding",
+            "type": "object",
+            "properties": {
+                "header": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "recommendation": {
+                    "type": "string"
+                }
+            }
+        },
+        "SecurityHeadersAuditResponse": {
+            "id": "SecurityHeadersAuditResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "score": {
+                    "type": "integer"
+                },
+                "grade": {
+                    "type": "string"
+                },
+                "passed_headers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "findings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "HeaderFinding"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "statusCodes": {
+            "methods": {
+                "listResource": {
+                    "id": "httpinspector.statusCodes.list",
+                    "path": "status-codes",
+                    "httpMethod": "GET",
+                    "description": "Standart HTTP durum kodlarını listeler.",
+                    "parameters": {
+                        "category": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "HttpStatusListResponse"
+                    }
+                },
+                "get": {
+                    "id": "httpinspector.statusCodes.get",
+                    "path": "status-codes/{code}",
+                    "httpMethod": "GET",
+                    "description": "Tek bir HTTP durum kodunun ayrıntılarını getirir.",
+                    "parameters": {
+                        "code": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true
+                        }
+                    },
+                    "response": {
+                        "$ref": "HttpStatusInfo"
+                    }
+                }
+            }
+        },
+        "headers": {
+            "methods": {
+                "auditSecurity": {
+                    "id": "httpinspector.headers.auditSecurity",
+                    "path": "security-headers",
+                    "httpMethod": "POST",
+                    "description": "HTTP yanıt başlıklarını OWASP güvenlik standartlarına göre puanlar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SecurityHeadersAuditRequest"
+                    },
+                    "response": {
+                        "$ref": "SecurityHeadersAuditResponse"
+                    }
+                }
+            }
+        }
+    }
+}

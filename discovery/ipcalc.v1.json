@@ -1,0 +1,216 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "ipcalc:v1",
+    "name": "ipcalc",
+    "canonicalName": "IpCalc",
+    "version": "v1",
+    "title": "YakNet IPv4/IPv6 Subnet & CIDR Calculator API",
+    "description": "IPv4/IPv6 CIDR alt ağ hesaplama, IP kapsama testi ve alt ağ bölme servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/ipcalc/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SubnetRequest": {
+            "id": "SubnetRequest",
+            "type": "object",
+            "properties": {
+                "cidr": {
+                    "type": "string"
+                }
+            }
+        },
+        "SubnetResponse": {
+            "id": "SubnetResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "version": {
+                    "type": "integer"
+                },
+                "input": {
+                    "type": "string"
+                },
+                "network_address": {
+                    "type": "string"
+                },
+                "broadcast_address": {
+                    "type": "string"
+                },
+                "netmask": {
+                    "type": "string"
+                },
+                "wildcard_mask": {
+                    "type": "string"
+                },
+                "binary_netmask": {
+                    "type": "string"
+                },
+                "prefix_length": {
+                    "type": "integer"
+                },
+                "first_usable_host": {
+                    "type": "string"
+                },
+                "last_usable_host": {
+                    "type": "string"
+                },
+                "total_addresses": {
+                    "type": "integer"
+                },
+                "usable_hosts": {
+                    "type": "integer"
+                },
+                "scope": {
+                    "type": "string"
+                },
+                "reverse_dns_ptr": {
+                    "type": "string"
+                }
+            }
+        },
+        "ContainsRequest": {
+            "id": "ContainsRequest",
+            "type": "object",
+            "properties": {
+                "cidr": {
+                    "type": "string"
+                },
+                "ip": {
+                    "type": "string"
+                }
+            }
+        },
+        "ContainsResponse": {
+            "id": "ContainsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "cidr": {
+                    "type": "string"
+                },
+                "ip": {
+                    "type": "string"
+                },
+                "contains": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SplitSubnetsRequest": {
+            "id": "SplitSubnetsRequest",
+            "type": "object",
+            "properties": {
+                "cidr": {
+                    "type": "string"
+                },
+                "new_prefix": {
+                    "type": "integer"
+                }
+            }
+        },
+        "SubnetItem": {
+            "id": "SubnetItem",
+            "type": "object",
+            "properties": {
+                "cidr": {
+                    "type": "string"
+                },
+                "network": {
+                    "type": "string"
+                },
+                "broadcast": {
+                    "type": "string"
+                },
+                "usable_hosts": {
+                    "type": "integer"
+                }
+            }
+        },
+        "SplitSubnetsResponse": {
+            "id": "SplitSubnetsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "parent_cidr": {
+                    "type": "string"
+                },
+                "new_prefix": {
+                    "type": "integer"
+                },
+                "subnet_count": {
+                    "type": "integer"
+                },
+                "subnets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SubnetItem"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "cidr": {
+            "methods": {
+                "subnet": {
+                    "id": "ipcalc.cidr.subnet",
+                    "path": "subnet",
+                    "httpMethod": "POST",
+                    "description": "CIDR bloğunun ağ, yayın, maske ve kullanılabilir IP aralığını hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SubnetRequest"
+                    },
+                    "response": {
+                        "$ref": "SubnetResponse"
+                    }
+                },
+                "contains": {
+                    "id": "ipcalc.cidr.contains",
+                    "path": "contains",
+                    "httpMethod": "POST",
+                    "description": "Bir IP adresinin belirtilen CIDR bloğu içinde olup olmadığını denetler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ContainsRequest"
+                    },
+                    "response": {
+                        "$ref": "ContainsResponse"
+                    }
+                },
+                "split": {
+                    "id": "ipcalc.cidr.split",
+                    "path": "subnets-split",
+                    "httpMethod": "POST",
+                    "description": "IPv4 CIDR bloğunu daha küçük alt ağlara böler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SplitSubnetsRequest"
+                    },
+                    "response": {
+                        "$ref": "SplitSubnetsResponse"
+                    }
+                }
+            }
+        }
+    }
+}

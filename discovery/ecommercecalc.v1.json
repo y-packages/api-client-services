@@ -1,0 +1,201 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "ecommercecalc:v1",
+    "name": "ecommercecalc",
+    "canonicalName": "EcommerceCalc",
+    "version": "v1",
+    "title": "YakNet E-Commerce Margin, Desi & Invoice Text API",
+    "description": "Pazaryeri komisyon/kâr marjı, kargo desi hesabı ve fatura tutarını Türkçe yazıya çevirme servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/ecommerce/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "MarginCalcRequest": {
+            "id": "MarginCalcRequest",
+            "type": "object",
+            "properties": {
+                "sale_price": {
+                    "type": "number"
+                },
+                "buy_cost": {
+                    "type": "number"
+                },
+                "commission_percent": {
+                    "type": "number"
+                },
+                "shipping_cost": {
+                    "type": "number"
+                },
+                "vat_percent": {
+                    "type": "number"
+                }
+            }
+        },
+        "MarginCalcResponse": {
+            "id": "MarginCalcResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "sale_price": {
+                    "type": "number"
+                },
+                "commission_fee": {
+                    "type": "number"
+                },
+                "net_vat_payable": {
+                    "type": "number"
+                },
+                "net_profit": {
+                    "type": "number"
+                },
+                "profit_margin_percent": {
+                    "type": "number"
+                },
+                "roi_percent": {
+                    "type": "number"
+                },
+                "break_even_price": {
+                    "type": "number"
+                }
+            }
+        },
+        "DesiCalcRequest": {
+            "id": "DesiCalcRequest",
+            "type": "object",
+            "properties": {
+                "width_cm": {
+                    "type": "number"
+                },
+                "height_cm": {
+                    "type": "number"
+                },
+                "length_cm": {
+                    "type": "number"
+                },
+                "weight_kg": {
+                    "type": "number"
+                },
+                "mode": {
+                    "type": "string"
+                }
+            }
+        },
+        "DesiCalcResponse": {
+            "id": "DesiCalcResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "volume_cm3": {
+                    "type": "number"
+                },
+                "desi": {
+                    "type": "number"
+                },
+                "actual_weight_kg": {
+                    "type": "number"
+                },
+                "chargeable_weight": {
+                    "type": "number"
+                }
+            }
+        },
+        "AmountToWordsRequest": {
+            "id": "AmountToWordsRequest",
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "prefix_yalniz": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "AmountToWordsResponse": {
+            "id": "AmountToWordsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "words": {
+                    "type": "string"
+                },
+                "compact_invoice_text": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "pricing": {
+            "methods": {
+                "margin": {
+                    "id": "ecommercecalc.pricing.margin",
+                    "path": "margin",
+                    "httpMethod": "POST",
+                    "description": "Pazaryeri komisyonu, kargo ve KDV sonrası net kâr ve başabaş fiyatını hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MarginCalcRequest"
+                    },
+                    "response": {
+                        "$ref": "MarginCalcResponse"
+                    }
+                },
+                "desi": {
+                    "id": "ecommercecalc.pricing.desi",
+                    "path": "desi",
+                    "httpMethod": "POST",
+                    "description": "Paket boyutlarından hacimsel kargo desisini hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DesiCalcRequest"
+                    },
+                    "response": {
+                        "$ref": "DesiCalcResponse"
+                    }
+                },
+                "amountToWords": {
+                    "id": "ecommercecalc.pricing.amountToWords",
+                    "path": "amount-to-words",
+                    "httpMethod": "POST",
+                    "description": "Parasal tutarı resmi fatura formatında Türkçe yazıya çevirir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "AmountToWordsRequest"
+                    },
+                    "response": {
+                        "$ref": "AmountToWordsResponse"
+                    }
+                }
+            }
+        }
+    }
+}

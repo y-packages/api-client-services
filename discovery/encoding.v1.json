@@ -1,0 +1,302 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "encoding:v1",
+    "name": "encoding",
+    "canonicalName": "Encoding",
+    "version": "v1",
+    "title": "YakNet Cloud Encoding, Hashing & Morse API",
+    "description": "Çok tabanlı (Base16/32/58/62/64/64URL) kodlama, çoklu kriptografik özet (hash) ve Mors alfabesi dönüşüm servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/encoding/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "BaseEncodeRequest": {
+            "id": "BaseEncodeRequest",
+            "type": "object",
+            "properties": {
+                "input": {
+                    "type": "string"
+                },
+                "scheme": {
+                    "type": "string"
+                }
+            }
+        },
+        "BaseEncodeResponse": {
+            "id": "BaseEncodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "scheme": {
+                    "type": "string"
+                },
+                "input_bytes": {
+                    "type": "integer"
+                },
+                "encoded_length": {
+                    "type": "integer"
+                },
+                "encoded": {
+                    "type": "string"
+                }
+            }
+        },
+        "BaseDecodeRequest": {
+            "id": "BaseDecodeRequest",
+            "type": "object",
+            "properties": {
+                "encoded": {
+                    "type": "string"
+                },
+                "scheme": {
+                    "type": "string"
+                }
+            }
+        },
+        "BaseDecodeResponse": {
+            "id": "BaseDecodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "scheme": {
+                    "type": "string"
+                },
+                "decoded_bytes": {
+                    "type": "integer"
+                },
+                "is_utf8": {
+                    "type": "boolean"
+                },
+                "decoded": {
+                    "type": "string"
+                },
+                "decoded_hex": {
+                    "type": "string"
+                }
+            }
+        },
+        "HashDigestRequest": {
+            "id": "HashDigestRequest",
+            "type": "object",
+            "properties": {
+                "input": {
+                    "type": "string"
+                },
+                "algorithms": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "HashDigestResponse": {
+            "id": "HashDigestResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "input_bytes": {
+                    "type": "integer"
+                },
+                "digests": {
+                    "type": "object"
+                }
+            }
+        },
+        "HashHmacRequest": {
+            "id": "HashHmacRequest",
+            "type": "object",
+            "properties": {
+                "input": {
+                    "type": "string"
+                },
+                "secret": {
+                    "type": "string"
+                },
+                "algorithm": {
+                    "type": "string"
+                }
+            }
+        },
+        "HashHmacResponse": {
+            "id": "HashHmacResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "hex": {
+                    "type": "string"
+                },
+                "base64": {
+                    "type": "string"
+                },
+                "base64url": {
+                    "type": "string"
+                }
+            }
+        },
+        "MorseEncodeRequest": {
+            "id": "MorseEncodeRequest",
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string"
+                }
+            }
+        },
+        "MorseEncodeResponse": {
+            "id": "MorseEncodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "original": {
+                    "type": "string"
+                },
+                "morse": {
+                    "type": "string"
+                }
+            }
+        },
+        "MorseDecodeRequest": {
+            "id": "MorseDecodeRequest",
+            "type": "object",
+            "properties": {
+                "morse": {
+                    "type": "string"
+                }
+            }
+        },
+        "MorseDecodeResponse": {
+            "id": "MorseDecodeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "morse": {
+                    "type": "string"
+                },
+                "decoded": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "base": {
+            "methods": {
+                "encode": {
+                    "id": "encoding.base.encode",
+                    "path": "base/encode",
+                    "httpMethod": "POST",
+                    "description": "Metni Base16, Base32, Base58, Base62, Base64 veya Base64URL biçimine kodlar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "BaseEncodeRequest"
+                    },
+                    "response": {
+                        "$ref": "BaseEncodeResponse"
+                    }
+                },
+                "decode": {
+                    "id": "encoding.base.decode",
+                    "path": "base/decode",
+                    "httpMethod": "POST",
+                    "description": "Kodlanmış Base16/32/58/62/64/64URL verisini çözümler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "BaseDecodeRequest"
+                    },
+                    "response": {
+                        "$ref": "BaseDecodeResponse"
+                    }
+                }
+            }
+        },
+        "hashing": {
+            "methods": {
+                "digest": {
+                    "id": "encoding.hashing.digest",
+                    "path": "hash/digest",
+                    "httpMethod": "POST",
+                    "description": "Çoklu özet algoritmalarıyla (SHA-256, SHA3-256, XXH128, CRC32B vb.) karma üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "HashDigestRequest"
+                    },
+                    "response": {
+                        "$ref": "HashDigestResponse"
+                    }
+                },
+                "hmac": {
+                    "id": "encoding.hashing.hmac",
+                    "path": "hash/hmac",
+                    "httpMethod": "POST",
+                    "description": "Gizli anahtar ile HMAC-SHA256/384/512 imzası üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "HashHmacRequest"
+                    },
+                    "response": {
+                        "$ref": "HashHmacResponse"
+                    }
+                }
+            }
+        },
+        "morse": {
+            "methods": {
+                "encode": {
+                    "id": "encoding.morse.encode",
+                    "path": "morse/encode",
+                    "httpMethod": "POST",
+                    "description": "Metni Mors alfabesi nokta ve çizgilerine çevirir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MorseEncodeRequest"
+                    },
+                    "response": {
+                        "$ref": "MorseEncodeResponse"
+                    }
+                },
+                "decode": {
+                    "id": "encoding.morse.decode",
+                    "path": "morse/decode",
+                    "httpMethod": "POST",
+                    "description": "Mors alfabesi dizgesini düz metne çözümler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MorseDecodeRequest"
+                    },
+                    "response": {
+                        "$ref": "MorseDecodeResponse"
+                    }
+                }
+            }
+        }
+    }
+}

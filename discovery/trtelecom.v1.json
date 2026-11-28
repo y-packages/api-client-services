@@ -1,0 +1,174 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "trtelecom:v1",
+    "name": "trtelecom",
+    "canonicalName": "TrTelecom",
+    "version": "v1",
+    "title": "YakNet Turkiye Telecom, Area Codes & Emergency API",
+    "description": "Türkiye telefon numarası E.164 biçimlendirme, il alan kodları ve acil kısa numaralar rehberi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/telecom/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "PhoneParseRequest": {
+            "id": "PhoneParseRequest",
+            "type": "object",
+            "properties": {
+                "phone": {
+                    "type": "string"
+                }
+            }
+        },
+        "PhoneParseResponse": {
+            "id": "PhoneParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "e164": {
+                    "type": "string"
+                },
+                "national_formatted": {
+                    "type": "string"
+                },
+                "international_formatted": {
+                    "type": "string"
+                },
+                "prefix_code": {
+                    "type": "string"
+                },
+                "line_type": {
+                    "type": "string"
+                },
+                "operator_or_province": {
+                    "type": "string"
+                }
+            }
+        },
+        "AreaCodeItem": {
+            "id": "AreaCodeItem",
+            "type": "object",
+            "properties": {
+                "area_code": {
+                    "type": "string"
+                },
+                "province": {
+                    "type": "string"
+                }
+            }
+        },
+        "AreaCodesListResponse": {
+            "id": "AreaCodesListResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "area_codes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "AreaCodeItem"
+                    }
+                }
+            }
+        },
+        "ShortNumberItem": {
+            "id": "ShortNumberItem",
+            "type": "object",
+            "properties": {
+                "number": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "free": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "EmergencyNumbersResponse": {
+            "id": "EmergencyNumbersResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "numbers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "ShortNumberItem"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "numbers": {
+            "methods": {
+                "parse": {
+                    "id": "trtelecom.numbers.parse",
+                    "path": "parse",
+                    "httpMethod": "POST",
+                    "description": "Türk telefon numarasını E.164 biçimine çevirir ve operatör/il bilgisini çözümler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "PhoneParseRequest"
+                    },
+                    "response": {
+                        "$ref": "PhoneParseResponse"
+                    }
+                },
+                "areaCodes": {
+                    "id": "trtelecom.numbers.areaCodes",
+                    "path": "area-codes",
+                    "httpMethod": "GET",
+                    "description": "Türkiye il sabit telefon alan kodlarını listeler.",
+                    "parameters": {
+                        "q": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "AreaCodesListResponse"
+                    }
+                },
+                "emergency": {
+                    "id": "trtelecom.numbers.emergency",
+                    "path": "emergency",
+                    "httpMethod": "GET",
+                    "description": "Türkiye acil ve kamu kısa numaralarını listeler.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "EmergencyNumbersResponse"
+                    }
+                }
+            }
+        }
+    }
+}

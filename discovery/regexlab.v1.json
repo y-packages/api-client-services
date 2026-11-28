@@ -1,0 +1,210 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "regexlab:v1",
+    "name": "regexlab",
+    "canonicalName": "RegexLab",
+    "version": "v1",
+    "title": "YakNet Regex Lab & Pattern Catalog API",
+    "description": "ReDoS korumalı düzenli ifade eşleştirme, değiştirme ve doğrulanmış desen kataloğu servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/regex/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "RegexTestRequest": {
+            "id": "RegexTestRequest",
+            "type": "object",
+            "properties": {
+                "pattern": {
+                    "type": "string"
+                },
+                "flags": {
+                    "type": "string"
+                },
+                "subject": {
+                    "type": "string"
+                }
+            }
+        },
+        "RegexMatchItem": {
+            "id": "RegexMatchItem",
+            "type": "object",
+            "properties": {
+                "full_match": {
+                    "type": "string"
+                },
+                "byte_offset": {
+                    "type": "integer"
+                },
+                "groups": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "named_groups": {
+                    "type": "object"
+                }
+            }
+        },
+        "RegexTestResponse": {
+            "id": "RegexTestResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "matched": {
+                    "type": "boolean"
+                },
+                "match_count": {
+                    "type": "integer"
+                },
+                "execution_ms": {
+                    "type": "number"
+                },
+                "matches": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "RegexMatchItem"
+                    }
+                }
+            }
+        },
+        "RegexReplaceRequest": {
+            "id": "RegexReplaceRequest",
+            "type": "object",
+            "properties": {
+                "pattern": {
+                    "type": "string"
+                },
+                "flags": {
+                    "type": "string"
+                },
+                "replacement": {
+                    "type": "string"
+                },
+                "subject": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                }
+            }
+        },
+        "RegexReplaceResponse": {
+            "id": "RegexReplaceResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "replacements_count": {
+                    "type": "integer"
+                },
+                "result": {
+                    "type": "string"
+                }
+            }
+        },
+        "RegexCatalogItem": {
+            "id": "RegexCatalogItem",
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "pattern": {
+                    "type": "string"
+                },
+                "sample": {
+                    "type": "string"
+                }
+            }
+        },
+        "RegexCatalogResponse": {
+            "id": "RegexCatalogResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "patterns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "RegexCatalogItem"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "patterns": {
+            "methods": {
+                "test": {
+                    "id": "regexlab.patterns.test",
+                    "path": "test",
+                    "httpMethod": "POST",
+                    "description": "Düzenli ifadeyi metin üzerinde çalıştırır ve tüm yakalama gruplarını döndürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "RegexTestRequest"
+                    },
+                    "response": {
+                        "$ref": "RegexTestResponse"
+                    }
+                },
+                "replace": {
+                    "id": "regexlab.patterns.replace",
+                    "path": "replace",
+                    "httpMethod": "POST",
+                    "description": "Düzenli ifadeyle eşleşen bölümleri değiştirir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "RegexReplaceRequest"
+                    },
+                    "response": {
+                        "$ref": "RegexReplaceResponse"
+                    }
+                },
+                "catalog": {
+                    "id": "regexlab.patterns.catalog",
+                    "path": "catalog",
+                    "httpMethod": "GET",
+                    "description": "Hazır doğrulanmış düzenli ifade desenlerini listeler.",
+                    "parameters": {
+                        "category": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "RegexCatalogResponse"
+                    }
+                }
+            }
+        }
+    }
+}

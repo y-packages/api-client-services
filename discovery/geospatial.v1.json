@@ -1,0 +1,219 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "geospatial:v1",
+    "name": "geospatial",
+    "canonicalName": "GeoSpatial",
+    "version": "v1",
+    "title": "YakNet GeoSpatial & City Distance API",
+    "description": "Küresel Haversine mesafe, pusula açısı, orta nokta, Türkiye iller arası mesafe ve sınırlayıcı kutu servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/geo/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "GeoPoint": {
+            "id": "GeoPoint",
+            "type": "object",
+            "properties": {
+                "latitude": {
+                    "type": "number"
+                },
+                "longitude": {
+                    "type": "number"
+                }
+            }
+        },
+        "GeoBetweenRequest": {
+            "id": "GeoBetweenRequest",
+            "type": "object",
+            "properties": {
+                "lat1": {
+                    "type": "number"
+                },
+                "lng1": {
+                    "type": "number"
+                },
+                "lat2": {
+                    "type": "number"
+                },
+                "lng2": {
+                    "type": "number"
+                }
+            }
+        },
+        "GeoBetweenResponse": {
+            "id": "GeoBetweenResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "distance_km": {
+                    "type": "number"
+                },
+                "distance_meters": {
+                    "type": "number"
+                },
+                "distance_miles": {
+                    "type": "number"
+                },
+                "distance_nautical_miles": {
+                    "type": "number"
+                },
+                "bearing_degrees": {
+                    "type": "number"
+                },
+                "compass_direction_tr": {
+                    "type": "string"
+                },
+                "midpoint": {
+                    "$ref": "GeoPoint"
+                }
+            }
+        },
+        "GeoCitiesRequest": {
+            "id": "GeoCitiesRequest",
+            "type": "object",
+            "properties": {
+                "from_city": {
+                    "type": "string"
+                },
+                "to_city": {
+                    "type": "string"
+                }
+            }
+        },
+        "GeoCitiesResponse": {
+            "id": "GeoCitiesResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "from_city": {
+                    "type": "string"
+                },
+                "to_city": {
+                    "type": "string"
+                },
+                "air_distance_km": {
+                    "type": "number"
+                },
+                "estimated_road_km": {
+                    "type": "number"
+                },
+                "estimated_drive_hours": {
+                    "type": "number"
+                }
+            }
+        },
+        "GeoBboxRequest": {
+            "id": "GeoBboxRequest",
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
+                },
+                "radius_km": {
+                    "type": "number"
+                }
+            }
+        },
+        "BoundingBox": {
+            "id": "BoundingBox",
+            "type": "object",
+            "properties": {
+                "min_lat": {
+                    "type": "number"
+                },
+                "max_lat": {
+                    "type": "number"
+                },
+                "min_lng": {
+                    "type": "number"
+                },
+                "max_lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "GeoBboxResponse": {
+            "id": "GeoBboxResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "center": {
+                    "$ref": "GeoPoint"
+                },
+                "radius_km": {
+                    "type": "number"
+                },
+                "bbox": {
+                    "$ref": "BoundingBox"
+                }
+            }
+        }
+    },
+    "resources": {
+        "distance": {
+            "methods": {
+                "between": {
+                    "id": "geospatial.distance.between",
+                    "path": "between",
+                    "httpMethod": "POST",
+                    "description": "İki koordinat arasındaki mesafe, yön ve orta noktayı hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "GeoBetweenRequest"
+                    },
+                    "response": {
+                        "$ref": "GeoBetweenResponse"
+                    }
+                },
+                "cities": {
+                    "id": "geospatial.distance.cities",
+                    "path": "cities",
+                    "httpMethod": "POST",
+                    "description": "İki Türkiye ili arasındaki kuş uçuşu ve tahmini karayolu mesafesini hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "GeoCitiesRequest"
+                    },
+                    "response": {
+                        "$ref": "GeoCitiesResponse"
+                    }
+                },
+                "bbox": {
+                    "id": "geospatial.distance.bbox",
+                    "path": "bbox",
+                    "httpMethod": "POST",
+                    "description": "Merkez koordinat ve yarıçaptan sınırlayıcı kutu (Bounding Box) üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "GeoBboxRequest"
+                    },
+                    "response": {
+                        "$ref": "GeoBboxResponse"
+                    }
+                }
+            }
+        }
+    }
+}

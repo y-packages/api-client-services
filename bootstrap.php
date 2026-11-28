@@ -5,8 +5,8 @@ declare(strict_types=1);
 /*
  * YakNet API Client Services — Universal Dynamic Linker & Bootstrap
  *
- * When installed via Composer (default distribution archive), all 611+ service classes
- * are bundled inside `dist/api-client-services.ydl` (301 KB) and linked directly in-memory
+ * When installed via Composer (default distribution archive), all 858+ service classes
+ * are bundled inside `dist/api-client-services.ydl` (~411 KB) and linked directly in-memory
  * via YakNet DynLink with zero disk thrashing.
  *
  * If installed with `--prefer-source` or during development, fallback PSR-4 autoloader
@@ -20,8 +20,8 @@ if (class_exists(\YakNet\Api\Client::class, false)) {
 
 $ydlBinary = __DIR__ . '/dist/api-client-services.ydl';
 
-// 1. Force source mode if explicitly requested by environment (e.g. YAKNET_SDK_SOURCE=1)
-if (getenv('YAKNET_SDK_SOURCE') === '1' && is_dir(__DIR__ . '/src')) {
+// 1. Force source mode if explicitly requested by environment (e.g. YAKNET_SDK_SOURCE=1) or during static analysis
+if ((getenv('YAKNET_SDK_SOURCE') === '1' || defined('__PHPSTAN_RUNNING__')) && is_dir(__DIR__ . '/src')) {
     return;
 }
 

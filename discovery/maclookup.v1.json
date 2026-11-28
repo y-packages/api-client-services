@@ -1,0 +1,162 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "maclookup:v1",
+    "name": "maclookup",
+    "canonicalName": "MacLookup",
+    "version": "v1",
+    "title": "YakNet MAC Address & OUI Lookup API",
+    "description": "IEEE OUI donanım üreticisi sorgulama, EUI-64 dönüşümü, MAC biçimlendirme ve rastgele LAA MAC üretimi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/mac/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "MacLookupResponse": {
+            "id": "MacLookupResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "mac_colon": {
+                    "type": "string"
+                },
+                "oui_prefix": {
+                    "type": "string"
+                },
+                "vendor": {
+                    "type": "string"
+                },
+                "transmission_type": {
+                    "type": "string"
+                },
+                "administration_type": {
+                    "type": "string"
+                },
+                "ipv6_link_local": {
+                    "type": "string"
+                }
+            }
+        },
+        "MacFormatRequest": {
+            "id": "MacFormatRequest",
+            "type": "object",
+            "properties": {
+                "mac": {
+                    "type": "string"
+                }
+            }
+        },
+        "MacFormatResponse": {
+            "id": "MacFormatResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "ieee_colon_upper": {
+                    "type": "string"
+                },
+                "ieee_colon_lower": {
+                    "type": "string"
+                },
+                "ietf_hyphen": {
+                    "type": "string"
+                },
+                "cisco_dot": {
+                    "type": "string"
+                },
+                "bare_hex": {
+                    "type": "string"
+                },
+                "ipv6_link_local": {
+                    "type": "string"
+                }
+            }
+        },
+        "MacRandomResponse": {
+            "id": "MacRandomResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "mac": {
+                    "type": "string"
+                },
+                "macs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "addresses": {
+            "methods": {
+                "lookup": {
+                    "id": "maclookup.addresses.lookup",
+                    "path": "lookup",
+                    "httpMethod": "GET",
+                    "description": "MAC adresinin üreticisini ve bit özelliklerini sorgular.",
+                    "parameters": {
+                        "mac": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true
+                        }
+                    },
+                    "response": {
+                        "$ref": "MacLookupResponse"
+                    }
+                },
+                "format": {
+                    "id": "maclookup.addresses.format",
+                    "path": "format",
+                    "httpMethod": "POST",
+                    "description": "MAC adresini IEEE, IETF, Cisco ve IPv6 Link-Local formatlarına dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MacFormatRequest"
+                    },
+                    "response": {
+                        "$ref": "MacFormatResponse"
+                    }
+                },
+                "random": {
+                    "id": "maclookup.addresses.random",
+                    "path": "random",
+                    "httpMethod": "GET",
+                    "description": "Standartlara uygun yerel yönetimli (LAA) rastgele Unicast MAC üretir.",
+                    "parameters": {
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "MacRandomResponse"
+                    }
+                }
+            }
+        }
+    }
+}

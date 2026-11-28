@@ -1,0 +1,143 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "icscalendar:v1",
+    "name": "icscalendar",
+    "canonicalName": "IcsCalendar",
+    "version": "v1",
+    "title": "YakNet RFC 5545 ICS Calendar & Event Links API",
+    "description": "Standart iCalendar (.ics) etkinlik dosyası ve Google/Outlook takvim ekleme bağlantısı üretici.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/calendar-ics/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "IcsGenerateRequest": {
+            "id": "IcsGenerateRequest",
+            "type": "object",
+            "properties": {
+                "summary": {
+                    "type": "string"
+                },
+                "start": {
+                    "type": "string"
+                },
+                "end": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "alarm_minutes": {
+                    "type": "integer"
+                }
+            }
+        },
+        "IcsGenerateResponse": {
+            "id": "IcsGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "uid": {
+                    "type": "string"
+                },
+                "mime_type": {
+                    "type": "string"
+                },
+                "ics_content": {
+                    "type": "string"
+                },
+                "data_uri": {
+                    "type": "string"
+                }
+            }
+        },
+        "CalendarLinksRequest": {
+            "id": "CalendarLinksRequest",
+            "type": "object",
+            "properties": {
+                "summary": {
+                    "type": "string"
+                },
+                "start": {
+                    "type": "string"
+                },
+                "end": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "CalendarLinksResponse": {
+            "id": "CalendarLinksResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "google_calendar_url": {
+                    "type": "string"
+                },
+                "outlook_live_url": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "events": {
+            "methods": {
+                "generate": {
+                    "id": "icscalendar.events.generate",
+                    "path": "generate",
+                    "httpMethod": "POST",
+                    "description": "RFC 5545 uyumlu .ics takvim etkinliği üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "IcsGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "IcsGenerateResponse"
+                    }
+                },
+                "links": {
+                    "id": "icscalendar.events.links",
+                    "path": "links",
+                    "httpMethod": "POST",
+                    "description": "Google Calendar ve Outlook Web için etkinlik ekleme URL'leri üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CalendarLinksRequest"
+                    },
+                    "response": {
+                        "$ref": "CalendarLinksResponse"
+                    }
+                }
+            }
+        }
+    }
+}

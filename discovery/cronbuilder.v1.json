@@ -1,0 +1,137 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "cronbuilder:v1",
+    "name": "cronbuilder",
+    "canonicalName": "CronBuilder",
+    "version": "v1",
+    "title": "YakNet Cron Builder & Turkish Explainer API",
+    "description": "Cron zamanlama ifadelerini Türkçe cümleye çevirme ve parametrik Cron oluşturma servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/cron-builder/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "CronDescribeRequest": {
+            "id": "CronDescribeRequest",
+            "type": "object",
+            "properties": {
+                "expression": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
+                }
+            }
+        },
+        "CronDescribeResponse": {
+            "id": "CronDescribeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "expression": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
+                },
+                "description_tr": {
+                    "type": "string"
+                },
+                "next_runs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "CronGenerateRequest": {
+            "id": "CronGenerateRequest",
+            "type": "object",
+            "properties": {
+                "preset": {
+                    "type": "string"
+                },
+                "interval": {
+                    "type": "integer"
+                },
+                "hour": {
+                    "type": "integer"
+                },
+                "minute": {
+                    "type": "integer"
+                },
+                "day_of_week": {
+                    "type": "integer"
+                },
+                "day_of_month": {
+                    "type": "integer"
+                }
+            }
+        },
+        "CronGenerateResponse": {
+            "id": "CronGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "preset": {
+                    "type": "string"
+                },
+                "expression": {
+                    "type": "string"
+                },
+                "description_tr": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "expressions": {
+            "methods": {
+                "describe": {
+                    "id": "cronbuilder.expressions.describe",
+                    "path": "describe",
+                    "httpMethod": "POST",
+                    "description": "Cron ifadesini Türkçe açıklar ve sonraki 5 çalışma zamanını hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CronDescribeRequest"
+                    },
+                    "response": {
+                        "$ref": "CronDescribeResponse"
+                    }
+                },
+                "generate": {
+                    "id": "cronbuilder.expressions.generate",
+                    "path": "generate",
+                    "httpMethod": "POST",
+                    "description": "Seçilen periyot parametrelerinden geçerli Cron ifadesi oluşturur.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CronGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "CronGenerateResponse"
+                    }
+                }
+            }
+        }
+    }
+}

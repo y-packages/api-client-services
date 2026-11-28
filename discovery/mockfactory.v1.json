@@ -1,0 +1,283 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "mockfactory:v1",
+    "name": "mockfactory",
+    "canonicalName": "MockFactory",
+    "version": "v1",
+    "title": "YakNet Turkish Mock Data Factory API",
+    "description": "Yazılım testleri için deterministik sentetik Türk kişi, şirket ve e-ticaret işlemi üretici servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/mock/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "MockPerson": {
+            "id": "MockPerson",
+            "type": "object",
+            "properties": {
+                "full_name": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "tckn": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "phone_e164": {
+                    "type": "string"
+                },
+                "iban": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "district": {
+                    "type": "string"
+                },
+                "postal_code": {
+                    "type": "string"
+                },
+                "birth_date": {
+                    "type": "string"
+                },
+                "blood_type": {
+                    "type": "string"
+                }
+            }
+        },
+        "MockPersonsResponse": {
+            "id": "MockPersonsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "seed": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "is_synthetic": {
+                    "type": "boolean"
+                },
+                "persons": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "MockPerson"
+                    }
+                }
+            }
+        },
+        "MockCompany": {
+            "id": "MockCompany",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "sector": {
+                    "type": "string"
+                },
+                "vkn": {
+                    "type": "string"
+                },
+                "mersis_no": {
+                    "type": "string"
+                },
+                "tax_office": {
+                    "type": "string"
+                },
+                "iban": {
+                    "type": "string"
+                },
+                "domain": {
+                    "type": "string"
+                }
+            }
+        },
+        "MockCompaniesResponse": {
+            "id": "MockCompaniesResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "seed": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "companies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "MockCompany"
+                    }
+                }
+            }
+        },
+        "MockTransaction": {
+            "id": "MockTransaction",
+            "type": "object",
+            "properties": {
+                "transaction_id": {
+                    "type": "string"
+                },
+                "order_code": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "net_amount": {
+                    "type": "number"
+                },
+                "vat_amount": {
+                    "type": "number"
+                },
+                "total_amount": {
+                    "type": "number"
+                },
+                "installments": {
+                    "type": "integer"
+                },
+                "masked_card": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "MockTransactionsResponse": {
+            "id": "MockTransactionsResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "seed": {
+                    "type": "integer"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "transactions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "MockTransaction"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "generators": {
+            "methods": {
+                "persons": {
+                    "id": "mockfactory.generators.persons",
+                    "path": "persons",
+                    "httpMethod": "GET",
+                    "description": "Sentetik Türk kişi profilleri üretir.",
+                    "parameters": {
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "seed": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "gender": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "MockPersonsResponse"
+                    }
+                },
+                "companies": {
+                    "id": "mockfactory.generators.companies",
+                    "path": "companies",
+                    "httpMethod": "GET",
+                    "description": "Sentetik Türk şirket ve geçerli VKN kayıtları üretir.",
+                    "parameters": {
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "seed": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "MockCompaniesResponse"
+                    }
+                },
+                "transactions": {
+                    "id": "mockfactory.generators.transactions",
+                    "path": "transactions",
+                    "httpMethod": "GET",
+                    "description": "Sentetik ödeme ve sipariş işlemleri üretir.",
+                    "parameters": {
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "seed": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "currency": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "MockTransactionsResponse"
+                    }
+                }
+            }
+        }
+    }
+}

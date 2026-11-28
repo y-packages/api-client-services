@@ -11,7 +11,7 @@ use YakNet\Api\Http\TransportInterface;
 
 class Client
 {
-    public const LIBVER = '1.0.0';
+    public const LIBVER = '1.8.0';
     public const DEFAULT_BASE_URL = 'https://developer-console.yakhub.com.tr';
 
     private string $baseUrl = self::DEFAULT_BASE_URL;

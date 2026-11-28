@@ -1,0 +1,229 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "turkishnlp:v1",
+    "name": "turkishnlp",
+    "canonicalName": "TurkishNlp",
+    "version": "v1",
+    "title": "YakNet Turkish NLP & Morphology API",
+    "description": "TDK heceleme, büyük/küçük ünlü uyumu denetimi, çekim eki üretimi ve Türkçe ASCII karakter düzeltme servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/turkish-nlp/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SyllabifyRequest": {
+            "id": "SyllabifyRequest",
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string"
+                }
+            }
+        },
+        "WordSyllables": {
+            "id": "WordSyllables",
+            "type": "object",
+            "properties": {
+                "word": {
+                    "type": "string"
+                },
+                "syllables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "hyphenated": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                }
+            }
+        },
+        "SyllabifyResponse": {
+            "id": "SyllabifyResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "total_words": {
+                    "type": "integer"
+                },
+                "total_syllables": {
+                    "type": "integer"
+                },
+                "words": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "WordSyllables"
+                    }
+                }
+            }
+        },
+        "VowelHarmonyRequest": {
+            "id": "VowelHarmonyRequest",
+            "type": "object",
+            "properties": {
+                "word": {
+                    "type": "string"
+                }
+            }
+        },
+        "VowelHarmonyResponse": {
+            "id": "VowelHarmonyResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "word": {
+                    "type": "string"
+                },
+                "vowels": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "palatal_harmony_buyuk": {
+                    "type": "boolean"
+                },
+                "labial_harmony_kucuk": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SuffixInflectRequest": {
+            "id": "SuffixInflectRequest",
+            "type": "object",
+            "properties": {
+                "word": {
+                    "type": "string"
+                },
+                "case": {
+                    "type": "string"
+                },
+                "proper_noun": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SuffixInflectResponse": {
+            "id": "SuffixInflectResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "word": {
+                    "type": "string"
+                },
+                "case": {
+                    "type": "string"
+                },
+                "suffix": {
+                    "type": "string"
+                },
+                "result": {
+                    "type": "string"
+                }
+            }
+        },
+        "DeasciifyRequest": {
+            "id": "DeasciifyRequest",
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string"
+                }
+            }
+        },
+        "DeasciifyResponse": {
+            "id": "DeasciifyResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "original": {
+                    "type": "string"
+                },
+                "converted": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "morphology": {
+            "methods": {
+                "syllabify": {
+                    "id": "turkishnlp.morphology.syllabify",
+                    "path": "syllabify",
+                    "httpMethod": "POST",
+                    "description": "Türkçe metindeki kelimeleri TDK kurallarına göre hecelerine ayırır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SyllabifyRequest"
+                    },
+                    "response": {
+                        "$ref": "SyllabifyResponse"
+                    }
+                },
+                "vowelHarmony": {
+                    "id": "turkishnlp.morphology.vowelHarmony",
+                    "path": "vowel-harmony",
+                    "httpMethod": "POST",
+                    "description": "Kelimenin büyük ve küçük ünlü uyumuna uygunluğunu denetler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "VowelHarmonyRequest"
+                    },
+                    "response": {
+                        "$ref": "VowelHarmonyResponse"
+                    }
+                },
+                "inflectSuffix": {
+                    "id": "turkishnlp.morphology.inflectSuffix",
+                    "path": "suffix",
+                    "httpMethod": "POST",
+                    "description": "İsme ses olaylarına uygun hal/çoğul eki (locative, dative, accusative, genitive, ablative, plural) ekler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SuffixInflectRequest"
+                    },
+                    "response": {
+                        "$ref": "SuffixInflectResponse"
+                    }
+                },
+                "deasciify": {
+                    "id": "turkishnlp.morphology.deasciify",
+                    "path": "deasciify",
+                    "httpMethod": "POST",
+                    "description": "ASCII harflerle yazılmış Türkçe kelimeleri doğru Türkçe karakterlere dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DeasciifyRequest"
+                    },
+                    "response": {
+                        "$ref": "DeasciifyResponse"
+                    }
+                }
+            }
+        }
+    }
+}
