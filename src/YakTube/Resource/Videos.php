@@ -12,9 +12,11 @@ namespace YakNet\Api\YakTube\Resource;
 use YakNet\Api\Service\Resource;
 use YakNet\Api\YakTube\Video;
 use YakNet\Api\YakTube\VideoCaptionsResponse;
+use YakNet\Api\YakTube\VideoChaptersResponse;
 use YakNet\Api\YakTube\VideoCommentListResponse;
 use YakNet\Api\YakTube\VideoDescriptionResponse;
 use YakNet\Api\YakTube\VideoListResponse;
+use YakNet\Api\YakTube\VideoOembedResponse;
 use YakNet\Api\YakTube\VideoRateRequest;
 use YakNet\Api\YakTube\VideoRateResponse;
 
@@ -122,5 +124,58 @@ class Videos extends Resource
         $params = array_merge($params, $optParams);
 
         return $this->callTyped('captions', $params, VideoCaptionsResponse::class);
+    }
+
+    /**
+     * Popüler, yükselişte (trending/hot), en çok beğenilen veya en çok izlenen videoları getirir. (videos.trending)
+     *
+     * @opt_param string window
+     * @opt_param int count
+     * @opt_param int start
+     * @opt_param string categoryOneOf
+     * @opt_param string languageOneOf
+     * @param array<string, mixed> $optParams
+     * @return VideoListResponse
+     */
+    public function trending(array $optParams = []): VideoListResponse
+    {
+        $params = [];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('trending', $params, VideoListResponse::class);
+    }
+
+    /**
+     * Videonun zaman damgalı bölümlerini (chapters) ve doğrudan atlama bağlantılarını getirir. (videos.chapters)
+     *
+     * @param string $id
+     * @param array<string, mixed> $optParams
+     * @return VideoChaptersResponse
+     */
+    public function chapters(string $id, array $optParams = []): VideoChaptersResponse
+    {
+        $params = ['id' => $id];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('chapters', $params, VideoChaptersResponse::class);
+    }
+
+    /**
+     * Videonun oEmbed 1.0 meta verisini ve duyarlı (responsive) 16:9 HTML gömme kodunu getirir. (videos.oembed)
+     *
+     * @param string $id
+     * @opt_param int maxwidth
+     * @opt_param int maxheight
+     * @opt_param bool autoplay
+     * @opt_param bool muted
+     * @param array<string, mixed> $optParams
+     * @return VideoOembedResponse
+     */
+    public function oembed(string $id, array $optParams = []): VideoOembedResponse
+    {
+        $params = ['id' => $id];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('oembed', $params, VideoOembedResponse::class);
     }
 }

@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * CommitMeta model
+ * CommitMeta contains meta information of a commit in terms of API.
  */
 class CommitMeta extends Model
 {

@@ -549,6 +549,26 @@ final class ApiClientServicesTest extends TestCase
                 'query' => 'Erişilebilirlik',
                 'history' => ['Erişilebilirlik'],
                 'synced_at' => '2026-11-14T12:00:00Z',
+            ])
+            ->queueJson([
+                'success' => true,
+                'video_id' => '101',
+                'count' => 2,
+                'chapters' => [
+                    ['chapter_index' => 1, 'timecode' => 0, 'formatted_timecode' => '00:00', 'title' => 'Giriş', 'deep_link_url' => 'https://yaktube.yakhub.com.tr/w/101?start=0s'],
+                    ['chapter_index' => 2, 'timecode' => 95, 'formatted_timecode' => '01:35', 'title' => 'Canlı Demo', 'deep_link_url' => 'https://yaktube.yakhub.com.tr/w/101?start=95s'],
+                ],
+            ])
+            ->queueJson([
+                'success' => true,
+                'video_id' => '101',
+                'title' => 'YakNet Tanıtım',
+                'author_name' => 'YakNet',
+                'provider_name' => 'YakTube',
+                'width' => 640,
+                'height' => 360,
+                'embed_url' => 'https://yaktube.yakhub.com.tr/videos/embed/101',
+                'responsive_html' => '<div><iframe src="https://yaktube.yakhub.com.tr/videos/embed/101"></iframe></div>',
             ]);
 
         $client = new Client(['api_key' => 'yk_live_test_key'], $mock);
@@ -581,6 +601,17 @@ final class ApiClientServicesTest extends TestCase
         $this->assertTrue($histRes->getSuccess());
         $this->assertTrue($histRes->getSaved());
         $this->assertSame('Erişilebilirlik', $histRes->getQuery());
+
+        // 5. Video Chapters & oEmbed
+        $chapters = $yaktube->videos->chapters('101');
+        $this->assertInstanceOf(\YakNet\Api\YakTube\VideoChaptersResponse::class, $chapters);
+        $this->assertSame(2, $chapters->getCount());
+        $this->assertSame('01:35', $chapters->getChapters()[1]->getFormattedTimecode());
+
+        $oembed = $yaktube->videos->oembed('101', ['maxwidth' => 640]);
+        $this->assertInstanceOf(\YakNet\Api\YakTube\VideoOembedResponse::class, $oembed);
+        $this->assertSame('YakNet Tanıtım', $oembed->getTitle());
+        $this->assertSame('https://yaktube.yakhub.com.tr/videos/embed/101', $oembed->getEmbedUrl());
     }
 
     public function testCloudFinanceService(): void
@@ -693,6 +724,89 @@ final class ApiClientServicesTest extends TestCase
                 'full_name' => 'yaknet/yaknet-core',
                 'private' => false,
                 'clone_url' => 'https://yakhub.com.tr/yaknet/yaknet-core.git',
+            ])
+            ->queueJson([
+                'platform' => [
+                    'name' => 'YakHub',
+                    'version' => '2.5.0',
+                    'uptime' => '4h12m0s',
+                    'uptime_seconds' => 15120,
+                ],
+                'runtime' => [
+                    'go_version' => 'go1.24.1',
+                    'os' => 'windows',
+                    'arch' => 'amd64',
+                    'num_cpu' => 16,
+                    'num_goroutine' => 48,
+                ],
+                'perf_guard' => [
+                    'status' => 'healthy',
+                    'heap_alloc_mb' => 64.5,
+                    'num_goroutine' => 48,
+                    'num_cpu' => 16,
+                    'num_gc' => 12,
+                    'warnings' => [],
+                ],
+                'services' => [
+                    'database' => ['status' => 'operational', 'latency_ms' => 1],
+                    'cache' => ['status' => 'operational', 'latency_ms' => 0],
+                ],
+                'security' => [
+                    'csrf_protection' => true,
+                    'install_locked' => true,
+                ],
+            ])
+            ->queueJson([
+                'platform' => ['name' => 'YakHub', 'version' => '2.5.0'],
+                'status' => [
+                    'database' => ['status' => 'operational', 'latency_ms' => 1],
+                ],
+            ])
+            ->queueJson([
+                'status' => 'healthy',
+                'heap_alloc_mb' => 62.1,
+                'num_goroutine' => 44,
+                'num_cpu' => 16,
+                'num_gc' => 13,
+                'warnings' => [],
+            ])
+            ->queueJson([
+                'repo' => 'yaknet/yaknet-core',
+                'commit_sha' => '3282390abcdef',
+                'empty' => false,
+                'code_metrics' => [
+                    'commit_sha' => '3282390abcdef',
+                    'total_files' => 42,
+                    'total_lines' => 5400,
+                    'code_lines' => 4200,
+                    'comment_lines' => 600,
+                    'blank_lines' => 600,
+                    'formatted_total' => '5.4k',
+                ],
+                'health' => [
+                    'score' => 95,
+                    'grade' => 'A',
+                ],
+            ])
+            ->queueJson([
+                'repo' => 'yaknet/yaknet-core',
+                'commit_count' => 8,
+                'markdown' => "## Features\n- Add 6 YakHub platform modules",
+            ])
+            ->queueJson([
+                'repo' => 'yaknet/yaknet-core',
+                'empty' => false,
+                'files_scanned' => 42,
+                'secrets_found' => [
+                    [
+                        'file' => '.env.example',
+                        'rule_id' => 'generic-api-key',
+                        'rule_name' => 'Generic API Key',
+                        'severity' => 'low',
+                        'line_number' => 12,
+                        'masked_value' => 'yk_l****99',
+                    ],
+                ],
             ]);
 
         $client = new Client(['api_key' => 'yk_live_test_key'], $mock);
@@ -718,6 +832,39 @@ final class ApiClientServicesTest extends TestCase
         $this->assertInstanceOf(\YakNet\Api\YakHub\Repository::class, $repo);
         $this->assertSame('yaknet-core', $repo->getName());
         $this->assertSame('https://yakhub.com.tr/yaknet/yaknet-core.git', $repo->getCloneUrl());
+
+        // 4. New YakHub System Telemetry & PerfGuard endpoints
+        $status = $yakhub->miscellaneous->getYakHubStatus();
+        $this->assertInstanceOf(\YakNet\Api\YakHub\StatusReport::class, $status);
+        $this->assertSame('YakHub', $status->getPlatform()?->getName());
+        $this->assertSame('healthy', $status->getPerfGuard()?->getStatus());
+        $this->assertSame(48, $status->getRuntime()?->getNumGoroutine());
+
+        $health = $yakhub->miscellaneous->getYakHubHealth();
+        $this->assertInstanceOf(\YakNet\Api\YakHub\YakHubHealthResponse::class, $health);
+        $this->assertSame('2.5.0', $health->getPlatform()?->getVersion());
+
+        $perf = $yakhub->miscellaneous->getYakHubPerf();
+        $this->assertInstanceOf(\YakNet\Api\YakHub\Report::class, $perf);
+        $this->assertSame('healthy', $perf->getStatus());
+        $this->assertSame(16, $perf->getNumCpu());
+
+        // 5. New YakHub Repository Insights, Changelog & Security Scan endpoints
+        $insights = $yakhub->repository->repoGetYakHubInsights('yaknet', 'yaknet-core', ['ref' => 'main']);
+        $this->assertInstanceOf(\YakNet\Api\YakHub\YakHubRepoInsights::class, $insights);
+        $this->assertSame(4200, $insights->getCodeMetrics()?->getCodeLines());
+        $this->assertSame(95, $insights->getHealth()?->getScore());
+
+        $changelog = $yakhub->repository->repoGetYakHubChangelog('yaknet', 'yaknet-core', ['limit' => 10]);
+        $this->assertInstanceOf(\YakNet\Api\YakHub\YakHubRepoChangelog::class, $changelog);
+        $this->assertSame(8, $changelog->getCommitCount());
+
+        $secScan = $yakhub->repository->repoGetYakHubSecurityScan('yaknet', 'yaknet-core');
+        $this->assertInstanceOf(\YakNet\Api\YakHub\YakHubRepoSecurityScan::class, $secScan);
+        $this->assertSame(42, $secScan->getFilesScanned());
+        $secrets = $secScan->getSecretsFound();
+        $this->assertNotNull($secrets);
+        $this->assertSame('generic-api-key', $secrets[0]->getRuleId());
     }
 
     public function testPoetryService(): void
@@ -964,9 +1111,10 @@ final class ApiClientServicesTest extends TestCase
         $generator = new DiscoveryGenerator();
         $stats = $generator->generateFromDirectory($discoveryDir, $tempOut);
 
-        $this->assertSame(60, $stats['services']);
+        $this->assertSame(61, $stats['services']);
         $this->assertGreaterThan(800, $stats['files']);
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Storage.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Whois.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudDns.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudKms.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Dlp.php');
@@ -1032,7 +1180,85 @@ final class ApiClientServicesTest extends TestCase
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\IpCalc'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\TurkishNlp'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\Chemistry'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\Whois'));
         }
+    }
+
+    public function testWhoisService(): void
+    {
+        $mock = (new MockTransport())
+            ->queueJson([
+                'success' => true,
+                'domain' => 'yakhub.com.tr',
+                'punycode' => 'yakhub.com.tr',
+                'tld' => 'com.tr',
+                'is_tr_domain' => true,
+                'registered' => true,
+                'available' => false,
+                'days_until_expiry' => 528,
+                'domain_age_days' => 933,
+                'parsed' => [
+                    'created_date' => '2024-05-10',
+                    'expiration_date' => '2028-05-10',
+                    'registrar' => 'METUnic Bilişim A.Ş.',
+                    'nameservers' => ['ns1.yakhub.com.tr', 'ns2.yakhub.com.tr'],
+                ],
+                'source' => 'whois.trabis.gov.tr',
+                'protocol' => 'WHOIS/43',
+            ])
+            ->queueJson([
+                'success' => true,
+                'count' => 2,
+                'available_count' => 1,
+                'registered_count' => 1,
+                'results' => [
+                    ['domain' => 'yakhub.com.tr', 'registered' => true, 'available' => false, 'tld' => 'com.tr'],
+                    ['domain' => 'bos-proje-2099.com.tr', 'registered' => false, 'available' => true, 'tld' => 'com.tr'],
+                ],
+            ])
+            ->queueJson([
+                'success' => true,
+                'count' => 1,
+                'iana_fallback_server' => 'whois.iana.org',
+                'servers' => [
+                    ['tld' => 'com.tr', 'whois_server' => 'whois.trabis.gov.tr', 'port' => 43, 'is_trabis' => true, 'registry_type' => 'TRABIS (.tr)'],
+                ],
+            ])
+            ->queueJson([
+                'success' => true,
+                'input' => 'şirket.com.tr',
+                'unicode_domain' => 'şirket.com.tr',
+                'ascii_punycode' => 'xn--irket-idb.com.tr',
+                'tld' => 'com.tr',
+                'is_idn' => true,
+                'is_tr_domain' => true,
+            ]);
+
+        $client = new Client(['api_key' => 'yk_live_whois_test'], $mock);
+        $whois = new \YakNet\Api\Whois($client);
+
+        $lookup = $whois->domains->lookup(new \YakNet\Api\Whois\WhoisLookupRequest(['domain' => 'yakhub.com.tr']));
+        $this->assertInstanceOf(\YakNet\Api\Whois\WhoisLookupResponse::class, $lookup);
+        $this->assertTrue($lookup->getRegistered());
+        $this->assertTrue($lookup->getIsTrDomain());
+        $this->assertSame('whois.trabis.gov.tr', $lookup->getSource());
+        $this->assertSame('METUnic Bilişim A.Ş.', $lookup->getParsed()?->getRegistrar());
+
+        $avail = $whois->domains->checkAvailability(new \YakNet\Api\Whois\BulkAvailabilityRequest([
+            'domains' => ['yakhub.com.tr', 'bos-proje-2099.com.tr'],
+        ]));
+        $this->assertInstanceOf(\YakNet\Api\Whois\BulkAvailabilityResponse::class, $avail);
+        $this->assertSame(1, $avail->getAvailableCount());
+
+        $servers = $whois->tld->servers(['tld' => 'com.tr']);
+        $this->assertInstanceOf(\YakNet\Api\Whois\WhoisServersResponse::class, $servers);
+        $srvList = $servers->getServers();
+        $this->assertNotNull($srvList);
+        $this->assertSame('whois.trabis.gov.tr', $srvList[0]->getWhoisServer());
+
+        $idn = $whois->idn->convert(new \YakNet\Api\Whois\IdnConvertRequest(['domain' => 'şirket.com.tr']));
+        $this->assertInstanceOf(\YakNet\Api\Whois\IdnConvertResponse::class, $idn);
+        $this->assertSame('xn--irket-idb.com.tr', $idn->getAsciiPunycode());
     }
 
     public function testMegaExpansionTwentyNineNewSdkServicesInstantiateAndHydrateTypedModels(): void

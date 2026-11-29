@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * UserMeta model
+ * UserMeta represents minimal user information for the token owner.
  */
 class UserMeta extends Model
 {

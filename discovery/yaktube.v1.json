@@ -760,6 +760,90 @@
                     "type": "string"
                 }
             }
+        },
+        "VideoChapter": {
+            "id": "VideoChapter",
+            "type": "object",
+            "description": "YakTube video zaman çizelgesi bölümü (chapter) ve doğrudan atlama bağlantısı.",
+            "properties": {
+                "chapter_index": {
+                    "type": "integer"
+                },
+                "timecode": {
+                    "type": "integer"
+                },
+                "formatted_timecode": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "deep_link_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "VideoChaptersResponse": {
+            "id": "VideoChaptersResponse",
+            "type": "object",
+            "description": "Videoya ait tüm zaman damgalı bölümlerin listesi.",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "video_id": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "chapters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "VideoChapter"
+                    }
+                }
+            }
+        },
+        "VideoOembedResponse": {
+            "id": "VideoOembedResponse",
+            "type": "object",
+            "description": "RFC oEmbed 1.0 meta verisi, duyarlı (responsive) 16:9 iframe kodu ve küçük resim bilgileri.",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "video_id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "author_name": {
+                    "type": "string"
+                },
+                "provider_name": {
+                    "type": "string"
+                },
+                "width": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "html": {
+                    "type": "string"
+                },
+                "responsive_html": {
+                    "type": "string"
+                },
+                "embed_url": {
+                    "type": "string"
+                },
+                "thumbnail_url": {
+                    "type": "string"
+                }
+            }
         }
     },
     "resources": {
@@ -912,6 +996,94 @@
                     },
                     "response": {
                         "$ref": "VideoCaptionsResponse"
+                    }
+                },
+                "trending": {
+                    "id": "yaktube.videos.trending",
+                    "path": "videos/trending",
+                    "httpMethod": "GET",
+                    "description": "Popüler, yükselişte (trending/hot), en çok beğenilen veya en çok izlenen videoları getirir.",
+                    "parameters": {
+                        "window": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "count": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "start": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "categoryOneOf": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "languageOneOf": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "VideoListResponse"
+                    }
+                },
+                "chapters": {
+                    "id": "yaktube.videos.chapters",
+                    "path": "videos/{id}/chapters",
+                    "httpMethod": "GET",
+                    "description": "Videonun zaman damgalı bölümlerini (chapters) ve doğrudan atlama bağlantılarını getirir.",
+                    "parameters": {
+                        "id": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true
+                        }
+                    },
+                    "response": {
+                        "$ref": "VideoChaptersResponse"
+                    }
+                },
+                "oembed": {
+                    "id": "yaktube.videos.oembed",
+                    "path": "videos/{id}/oembed",
+                    "httpMethod": "GET",
+                    "description": "Videonun oEmbed 1.0 meta verisini ve duyarlı (responsive) 16:9 HTML gömme kodunu getirir.",
+                    "parameters": {
+                        "id": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true
+                        },
+                        "maxwidth": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "maxheight": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "autoplay": {
+                            "type": "boolean",
+                            "location": "query",
+                            "required": false
+                        },
+                        "muted": {
+                            "type": "boolean",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "VideoOembedResponse"
                     }
                 }
             }

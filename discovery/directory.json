@@ -321,7 +321,7 @@
             "version": "v1",
             "className": "YakHub",
             "title": "YakHub Git DevOps & Code Repositories API",
-            "description": "YakHub (Gitea) Git kod depoları, commitler, sürümler, sorunlar (issues), organizasyonlar ve DevOps API servisi.",
+            "description": "YakHub (Gitea) Git kod depoları, commitler, sürümler, sorunlar (issues), organizasyonlar, kod içgörüleri, güvenlik taraması ve DevOps API servisi.",
             "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/yakhub/v1/rest",
             "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
             "preferred": true
@@ -539,6 +539,18 @@
             "title": "YakNet Color Studio & Palette Engine API",
             "description": "Renk uzayı dönüşümü (HEX, RGB, HSL, HSV, CMYK, CIE LAB), renk uyumu ve 50–950 tasarım skalası servisi.",
             "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/colorstudio/v1/rest",
+            "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
+            "preferred": true
+        },
+        {
+            "kind": "discovery#directoryItem",
+            "id": "whois:v1",
+            "name": "whois",
+            "version": "v1",
+            "className": "Whois",
+            "title": "YakNet Cloud WHOIS & TRABIS (.tr) Intelligence API",
+            "description": "TRABIS (.tr) ve 100+ küresel TLD için gerçek zamanlı WHOIS sorgulama, toplu alan adı müsaitlik kontrolü, sunucu rehberi ve IDN Punycode dönüştürücü servisi.",
+            "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/whois/v1/rest",
             "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
             "preferred": true
         },

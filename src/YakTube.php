@@ -101,6 +101,35 @@ class YakTube extends Service
                         'id' => ['location' => 'path', 'type' => 'string', 'required' => true],
                     ],
                 ],
+                'trending' => [
+                    'path' => 'videos/trending',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'window' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                        'count' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                        'start' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                        'categoryOneOf' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                        'languageOneOf' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                    ],
+                ],
+                'chapters' => [
+                    'path' => 'videos/{id}/chapters',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'id' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                    ],
+                ],
+                'oembed' => [
+                    'path' => 'videos/{id}/oembed',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'id' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'maxwidth' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                        'maxheight' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                        'autoplay' => ['location' => 'query', 'type' => 'boolean', 'required' => false],
+                        'muted' => ['location' => 'query', 'type' => 'boolean', 'required' => false],
+                    ],
+                ],
             ]
         );
 

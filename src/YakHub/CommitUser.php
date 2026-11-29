@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * CommitUser model
+ * CommitUser contains information of a user in the context of a commit.
  */
 class CommitUser extends Model
 {

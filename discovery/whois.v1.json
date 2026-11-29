@@ -1,0 +1,358 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "whois:v1",
+    "name": "whois",
+    "canonicalName": "Whois",
+    "version": "v1",
+    "title": "YakNet Cloud WHOIS & TRABIS (.tr) Intelligence API",
+    "description": "TRABIS (.tr) ve 100+ küresel TLD için gerçek zamanlı WHOIS sorgulama, toplu alan adı müsaitlik kontrolü, sunucu rehberi ve IDN Punycode dönüştürücü servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/whois/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "WhoisLookupRequest": {
+            "id": "WhoisLookupRequest",
+            "type": "object",
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "Sorgulanacak alan adı (ör. yakhub.com.tr)"
+                }
+            }
+        },
+        "WhoisParsedInfo": {
+            "id": "WhoisParsedInfo",
+            "type": "object",
+            "properties": {
+                "created_date": {
+                    "type": "string"
+                },
+                "expiration_date": {
+                    "type": "string"
+                },
+                "updated_date": {
+                    "type": "string"
+                },
+                "registrar": {
+                    "type": "string"
+                },
+                "nameservers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "dnssec": {
+                    "type": "string"
+                }
+            }
+        },
+        "WhoisLookupResponse": {
+            "id": "WhoisLookupResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "domain": {
+                    "type": "string"
+                },
+                "punycode": {
+                    "type": "string"
+                },
+                "tld": {
+                    "type": "string"
+                },
+                "is_tr_domain": {
+                    "type": "boolean"
+                },
+                "registered": {
+                    "type": "boolean"
+                },
+                "available": {
+                    "type": "boolean"
+                },
+                "days_until_expiry": {
+                    "type": "integer"
+                },
+                "domain_age_days": {
+                    "type": "integer"
+                },
+                "parsed": {
+                    "$ref": "WhoisParsedInfo"
+                },
+                "raw": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "protocol": {
+                    "type": "string"
+                },
+                "cached": {
+                    "type": "boolean"
+                },
+                "query_time_s": {
+                    "type": "number"
+                }
+            }
+        },
+        "BulkAvailabilityRequest": {
+            "id": "BulkAvailabilityRequest",
+            "type": "object",
+            "properties": {
+                "domains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "WhoisAvailabilityItem": {
+            "id": "WhoisAvailabilityItem",
+            "type": "object",
+            "properties": {
+                "domain": {
+                    "type": "string"
+                },
+                "punycode": {
+                    "type": "string"
+                },
+                "tld": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "registered": {
+                    "type": "boolean"
+                },
+                "available": {
+                    "type": "boolean"
+                },
+                "registrar": {
+                    "type": "string"
+                },
+                "expiration_date": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "cached": {
+                    "type": "boolean"
+                },
+                "error": {
+                    "type": "string"
+                }
+            }
+        },
+        "BulkAvailabilityResponse": {
+            "id": "BulkAvailabilityResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "available_count": {
+                    "type": "integer"
+                },
+                "registered_count": {
+                    "type": "integer"
+                },
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "WhoisAvailabilityItem"
+                    }
+                }
+            }
+        },
+        "WhoisServerEntry": {
+            "id": "WhoisServerEntry",
+            "type": "object",
+            "properties": {
+                "tld": {
+                    "type": "string"
+                },
+                "whois_server": {
+                    "type": "string"
+                },
+                "port": {
+                    "type": "integer"
+                },
+                "is_trabis": {
+                    "type": "boolean"
+                },
+                "registry_type": {
+                    "type": "string"
+                }
+            }
+        },
+        "WhoisServersResponse": {
+            "id": "WhoisServersResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "iana_fallback_server": {
+                    "type": "string"
+                },
+                "servers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "WhoisServerEntry"
+                    }
+                }
+            }
+        },
+        "IdnConvertRequest": {
+            "id": "IdnConvertRequest",
+            "type": "object",
+            "properties": {
+                "domain": {
+                    "type": "string"
+                }
+            }
+        },
+        "IdnConvertResponse": {
+            "id": "IdnConvertResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "input": {
+                    "type": "string"
+                },
+                "unicode_domain": {
+                    "type": "string"
+                },
+                "ascii_punycode": {
+                    "type": "string"
+                },
+                "tld": {
+                    "type": "string"
+                },
+                "is_idn": {
+                    "type": "boolean"
+                },
+                "is_tr_domain": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "resources": {
+        "domains": {
+            "methods": {
+                "lookup": {
+                    "id": "whois.domains.lookup",
+                    "path": "lookup",
+                    "httpMethod": "POST",
+                    "description": "TRABIS (.tr) veya küresel WHOIS sunucuları üzerinden alan adı tescil, kayıt kuruluşu, tarih ve nameserver bilgilerini sorgular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "WhoisLookupRequest"
+                    },
+                    "response": {
+                        "$ref": "WhoisLookupResponse"
+                    }
+                },
+                "get": {
+                    "id": "whois.domains.get",
+                    "path": "lookup",
+                    "httpMethod": "GET",
+                    "description": "GET sorgu parametresi ile hızlı WHOIS alan adı sorgulaması yapar.",
+                    "parameters": {
+                        "domain": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true
+                        }
+                    },
+                    "response": {
+                        "$ref": "WhoisLookupResponse"
+                    }
+                },
+                "checkAvailability": {
+                    "id": "whois.domains.checkAvailability",
+                    "path": "availability",
+                    "httpMethod": "POST",
+                    "description": "Birden fazla alan adının (en fazla 10) tescil ve müsaitlik durumunu toplu olarak denetler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "BulkAvailabilityRequest"
+                    },
+                    "response": {
+                        "$ref": "BulkAvailabilityResponse"
+                    }
+                }
+            }
+        },
+        "tld": {
+            "methods": {
+                "servers": {
+                    "id": "whois.tld.servers",
+                    "path": "servers",
+                    "httpMethod": "GET",
+                    "description": "Desteklenen .tr (TRABIS) ve küresel TLD yetkili WHOIS sunucularını listeler.",
+                    "parameters": {
+                        "tld": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        },
+                        "q": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "WhoisServersResponse"
+                    }
+                }
+            }
+        },
+        "idn": {
+            "methods": {
+                "convert": {
+                    "id": "whois.idn.convert",
+                    "path": "punycode",
+                    "httpMethod": "POST",
+                    "description": "Uluslararası/Türkçe karakterli alan adlarını (IDN) Punycode (xn--) ve UTF-8 arasında çift yönlü dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "IdnConvertRequest"
+                    },
+                    "response": {
+                        "$ref": "IdnConvertResponse"
+                    }
+                }
+            }
+        }
+    }
+}

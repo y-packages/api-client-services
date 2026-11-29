@@ -6,7 +6,7 @@
     "canonicalName": "YakHub",
     "version": "v1",
     "title": "YakHub Git DevOps & Code Repositories API",
-    "description": "YakHub (Gitea) Git kod depoları, commitler, sürümler, sorunlar (issues), organizasyonlar ve DevOps API servisi.",
+    "description": "YakHub (Gitea) Git kod depoları, commitler, sürümler, sorunlar (issues), organizasyonlar, kod içgörüleri, güvenlik taraması ve DevOps API servisi.",
     "ownerDomain": "yakhub.com.tr",
     "ownerName": "YakNet",
     "protocol": "rest",
@@ -41,7 +41,7 @@
         "AccessToken": {
             "id": "AccessToken",
             "type": "object",
-            "description": "AccessToken model",
+            "description": "AccessToken represents an API access token.",
             "properties": {
                 "created_at": {
                     "type": "string",
@@ -783,6 +783,34 @@
                 }
             }
         },
+        "AuditReport": {
+            "id": "AuditReport",
+            "type": "object",
+            "description": "AuditReport summarizes parsed dependencies and flagged supply-chain risks.",
+            "properties": {
+                "dependencies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "Dependency"
+                    }
+                },
+                "direct_count": {
+                    "type": "integer"
+                },
+                "ecosystems": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "flagged_count": {
+                    "type": "integer"
+                },
+                "total_count": {
+                    "type": "integer"
+                }
+            }
+        },
         "Badge": {
             "id": "Badge",
             "type": "object",
@@ -1000,6 +1028,12 @@
                 }
             }
         },
+        "Category": {
+            "id": "Category",
+            "type": "object",
+            "description": "Category describes the legal permissiveness of a license.",
+            "properties": []
+        },
         "ChangeFileOperation": {
             "id": "ChangeFileOperation",
             "type": "object",
@@ -1204,7 +1238,7 @@
         "Commit": {
             "id": "Commit",
             "type": "object",
-            "description": "Commit model",
+            "description": "Commit contains information generated from a Git commit.",
             "properties": {
                 "author": {
                     "$ref": "User"
@@ -1283,7 +1317,7 @@
         "CommitMeta": {
             "id": "CommitMeta",
             "type": "object",
-            "description": "CommitMeta model",
+            "description": "CommitMeta contains meta information of a commit in terms of API.",
             "properties": {
                 "created": {
                     "type": "string",
@@ -1296,6 +1330,43 @@
                 "url": {
                     "type": "string",
                     "description": "URL is the API URL for the commit"
+                }
+            }
+        },
+        "CommitResult": {
+            "id": "CommitResult",
+            "type": "object",
+            "description": "CommitResult holds validation results for a single commit message.",
+            "properties": {
+                "breaking": {
+                    "type": "boolean"
+                },
+                "hash": {
+                    "type": "string"
+                },
+                "header": {
+                    "type": "string"
+                },
+                "scope": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "violations": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -1361,7 +1432,7 @@
         "CommitUser": {
             "id": "CommitUser",
             "type": "object",
-            "description": "CommitUser model",
+            "description": "CommitUser contains information of a user in the context of a commit.",
             "properties": {
                 "date": {
                     "type": "string",
@@ -1380,7 +1451,7 @@
         "Compare": {
             "id": "Compare",
             "type": "object",
-            "description": "Compare model",
+            "description": "Compare represents a comparison between two commits.",
             "properties": {
                 "commits": {
                     "type": "array",
@@ -1495,6 +1566,22 @@
                 "url": {
                     "type": "string",
                     "description": "URL is the API URL for this file or directory"
+                }
+            }
+        },
+        "ContributorStat": {
+            "id": "ContributorStat",
+            "type": "object",
+            "description": "ContributorStat summarizes commit share for an individual author.",
+            "properties": {
+                "author": {
+                    "type": "string"
+                },
+                "commits": {
+                    "type": "integer"
+                },
+                "share_percent": {
+                    "type": "number"
                 }
             }
         },
@@ -2183,7 +2270,7 @@
         "CreatePushMirrorOption": {
             "id": "CreatePushMirrorOption",
             "type": "object",
-            "description": "CreatePushMirrorOption model",
+            "description": "CreatePushMirrorOption represents need information to create a push mirror of a repository.",
             "properties": {
                 "interval": {
                     "type": "string",
@@ -2516,7 +2603,7 @@
         "CurrentAccessToken": {
             "id": "CurrentAccessToken",
             "type": "object",
-            "description": "CurrentAccessToken model",
+            "description": "CurrentAccessToken represents the metadata of the currently authenticated token.",
             "properties": {
                 "created_at": {
                     "type": "string",
@@ -2600,6 +2687,31 @@
                 }
             }
         },
+        "Dependency": {
+            "id": "Dependency",
+            "type": "object",
+            "description": "Dependency represents a single declared package dependency.",
+            "properties": {
+                "direct": {
+                    "type": "boolean"
+                },
+                "ecosystem": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "note": {
+                    "type": "string"
+                },
+                "risk": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
         "DeployKey": {
             "id": "DeployKey",
             "type": "object",
@@ -2658,7 +2770,7 @@
         "EditActionRunnerOption": {
             "id": "EditActionRunnerOption",
             "type": "object",
-            "description": "EditActionRunnerOption model",
+            "description": "EditActionRunnerOption represents the editable fields for a runner.",
             "properties": {
                 "disabled": {
                     "type": "boolean"
@@ -3478,6 +3590,31 @@
                 }
             }
         },
+        "Event": {
+            "id": "Event",
+            "type": "object",
+            "description": "Event represents one structured security or agent audit record.",
+            "properties": {
+                "action": {
+                    "type": "string"
+                },
+                "actor": {
+                    "type": "string"
+                },
+                "outcome": {
+                    "type": "string"
+                },
+                "summary": {
+                    "type": "string"
+                },
+                "target": {
+                    "type": "string"
+                },
+                "timestamp": {
+                    "type": "string"
+                }
+            }
+        },
         "ExternalTracker": {
             "id": "ExternalTracker",
             "type": "object",
@@ -3515,7 +3652,7 @@
         "FileCommitResponse": {
             "id": "FileCommitResponse",
             "type": "object",
-            "description": "FileCommitResponse model",
+            "description": "FileCommitResponse contains information generated from a Git commit for a repo's file.",
             "properties": {
                 "author": {
                     "$ref": "CommitUser"
@@ -3569,6 +3706,19 @@
                 },
                 "verification": {
                     "$ref": "PayloadCommitVerification"
+                }
+            }
+        },
+        "FileHotspot": {
+            "id": "FileHotspot",
+            "type": "object",
+            "description": "FileHotspot ranks frequently modified files.",
+            "properties": {
+                "path": {
+                    "type": "string"
+                },
+                "touches": {
+                    "type": "integer"
                 }
             }
         },
@@ -3969,7 +4119,7 @@
         "GitObject": {
             "id": "GitObject",
             "type": "object",
-            "description": "GitObject model",
+            "description": "GitObject represents a Git object.",
             "properties": {
                 "sha": {
                     "type": "string",
@@ -4031,6 +4181,81 @@
                 "source": {
                     "type": "string",
                     "description": "Source contains the content of the gitignore template"
+                }
+            }
+        },
+        "GraphReport": {
+            "id": "GraphReport",
+            "type": "object",
+            "description": "GraphReport holds contributor distribution, bus factor, and code hotspots.",
+            "properties": {
+                "bus_factor": {
+                    "type": "integer"
+                },
+                "hotspots": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "FileHotspot"
+                    }
+                },
+                "top_contributors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "ContributorStat"
+                    }
+                },
+                "total_commits": {
+                    "type": "integer"
+                },
+                "unique_authors": {
+                    "type": "integer"
+                }
+            }
+        },
+        "HealthItem": {
+            "id": "HealthItem",
+            "type": "object",
+            "description": "HealthItem model",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "file_path": {
+                    "type": "string"
+                },
+                "found": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "weight": {
+                    "type": "integer"
+                }
+            }
+        },
+        "HealthReport": {
+            "id": "HealthReport",
+            "type": "object",
+            "description": "HealthReport model",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "HealthItem"
+                    }
+                },
+                "passed_count": {
+                    "type": "integer"
+                },
+                "score": {
+                    "type": "integer"
+                },
+                "total_count": {
+                    "type": "integer"
                 }
             }
         },
@@ -4488,6 +4713,28 @@
                 }
             }
         },
+        "LintSummary": {
+            "id": "LintSummary",
+            "type": "object",
+            "description": "LintSummary aggregates commit lint checks across multiple commits.",
+            "properties": {
+                "pass_rate": {
+                    "type": "number"
+                },
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "CommitResult"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "valid_count": {
+                    "type": "integer"
+                }
+            }
+        },
         "LockIssueOption": {
             "id": "LockIssueOption",
             "type": "object",
@@ -4858,7 +5105,7 @@
         "OAuth2Application": {
             "id": "OAuth2Application",
             "type": "object",
-            "description": "OAuth2Application model",
+            "description": "OAuth2Application represents an OAuth2 application.",
             "properties": {
                 "client_id": {
                     "type": "string",
@@ -5186,6 +5433,31 @@
                 },
                 "push": {
                     "type": "boolean"
+                }
+            }
+        },
+        "PlatformInfo": {
+            "id": "PlatformInfo",
+            "type": "object",
+            "description": "PlatformInfo holds branding and release metadata",
+            "properties": {
+                "build_tags": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "start_time": {
+                    "type": "string"
+                },
+                "uptime": {
+                    "type": "string"
+                },
+                "uptime_seconds": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "string"
                 }
             }
         },
@@ -5544,7 +5816,7 @@
         "PullRequestMinimalHead": {
             "id": "PullRequestMinimalHead",
             "type": "object",
-            "description": "PullRequestMinimalHead model",
+            "description": "PullRequestMinimalHead is a minimal description of one side of a pull request.",
             "properties": {
                 "ref": {
                     "type": "string"
@@ -5560,7 +5832,7 @@
         "PullRequestMinimalHeadRepo": {
             "id": "PullRequestMinimalHeadRepo",
             "type": "object",
-            "description": "PullRequestMinimalHeadRepo model",
+            "description": "PullRequestMinimalHeadRepo is a minimal description of the repository on one side of a pull request.",
             "properties": {
                 "id": {
                     "type": "integer"
@@ -5753,7 +6025,7 @@
         "Reference": {
             "id": "Reference",
             "type": "object",
-            "description": "Reference model",
+            "description": "Reference represents a Git reference.",
             "properties": {
                 "object": {
                     "$ref": "GitObject"
@@ -5893,7 +6165,7 @@
         "RepoCommit": {
             "id": "RepoCommit",
             "type": "object",
-            "description": "RepoCommit model",
+            "description": "RepoCommit contains information of a commit in the context of a repository.",
             "properties": {
                 "author": {
                     "$ref": "CommitUser"
@@ -5946,6 +6218,34 @@
                     "type": "array",
                     "items": {
                         "$ref": "Team"
+                    }
+                }
+            }
+        },
+        "Report": {
+            "id": "Report",
+            "type": "object",
+            "description": "Report summarizes Go runtime resource usage and health status against SLA thresholds.",
+            "properties": {
+                "heap_alloc_mb": {
+                    "type": "number"
+                },
+                "num_cpu": {
+                    "type": "integer"
+                },
+                "num_gc": {
+                    "type": "integer"
+                },
+                "num_goroutine": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
                     }
                 }
             }
@@ -6193,6 +6493,25 @@
                 }
             }
         },
+        "Result": {
+            "id": "Result",
+            "type": "object",
+            "description": "Result holds license detection metadata for a repository LICENSE file.",
+            "properties": {
+                "category": {
+                    "$ref": "Category"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "notice": {
+                    "type": "string"
+                },
+                "spdx": {
+                    "type": "string"
+                }
+            }
+        },
         "RunDetails": {
             "id": "RunDetails",
             "type": "object",
@@ -6206,6 +6525,46 @@
                 },
                 "workflow_run_id": {
                     "type": "integer"
+                }
+            }
+        },
+        "RuntimeInfo": {
+            "id": "RuntimeInfo",
+            "type": "object",
+            "description": "RuntimeInfo holds Go runtime resource consumption",
+            "properties": {
+                "alloc_bytes": {
+                    "type": "integer"
+                },
+                "alloc_human": {
+                    "type": "string"
+                },
+                "arch": {
+                    "type": "string"
+                },
+                "go_version": {
+                    "type": "string"
+                },
+                "heap_alloc": {
+                    "type": "string"
+                },
+                "num_cpu": {
+                    "type": "integer"
+                },
+                "num_gc": {
+                    "type": "integer"
+                },
+                "num_goroutine": {
+                    "type": "integer"
+                },
+                "os": {
+                    "type": "string"
+                },
+                "sys_bytes": {
+                    "type": "integer"
+                },
+                "sys_human": {
+                    "type": "string"
                 }
             }
         },
@@ -6256,6 +6615,31 @@
                 }
             }
         },
+        "StatusReport": {
+            "id": "StatusReport",
+            "type": "object",
+            "description": "StatusReport represents complete system telemetry",
+            "properties": {
+                "git": {
+                    "type": "object"
+                },
+                "perf_guard": {
+                    "$ref": "Report"
+                },
+                "platform": {
+                    "$ref": "PlatformInfo"
+                },
+                "runtime": {
+                    "$ref": "RuntimeInfo"
+                },
+                "security": {
+                    "type": "object"
+                },
+                "services": {
+                    "type": "object"
+                }
+            }
+        },
         "StopWatch": {
             "id": "StopWatch",
             "type": "object",
@@ -6300,6 +6684,22 @@
                     "type": "string"
                 },
                 "event": {
+                    "type": "string"
+                }
+            }
+        },
+        "SubsystemHealth": {
+            "id": "SubsystemHealth",
+            "type": "object",
+            "description": "SubsystemHealth represents health status of a single component",
+            "properties": {
+                "latency_ms": {
+                    "type": "integer"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
                     "type": "string"
                 }
             }
@@ -6870,7 +7270,7 @@
         "UserMeta": {
             "id": "UserMeta",
             "type": "object",
-            "description": "UserMeta model",
+            "description": "UserMeta represents minimal user information for the token owner.",
             "properties": {
                 "id": {
                     "type": "integer",
@@ -7079,6 +7479,191 @@
                 "title": {
                     "type": "string",
                     "description": "The title of the wiki page"
+                }
+            }
+        },
+        "YakHubAuditFeed": {
+            "id": "YakHubAuditFeed",
+            "type": "object",
+            "description": "YakHubAuditFeed represents recent YakHub security and agent audit events.",
+            "properties": {
+                "events": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "Event"
+                    }
+                }
+            }
+        },
+        "YakHubCodeMetrics": {
+            "id": "YakHubCodeMetrics",
+            "type": "object",
+            "description": "YakHubCodeMetrics holds aggregated line metrics for a repository commit.",
+            "properties": {
+                "blank_lines": {
+                    "type": "integer"
+                },
+                "code_lines": {
+                    "type": "integer"
+                },
+                "comment_lines": {
+                    "type": "integer"
+                },
+                "commit_sha": {
+                    "type": "string"
+                },
+                "formatted_total": {
+                    "type": "string"
+                },
+                "languages": {
+                    "type": "object"
+                },
+                "total_files": {
+                    "type": "integer"
+                },
+                "total_lines": {
+                    "type": "integer"
+                }
+            }
+        },
+        "YakHubHealthResponse": {
+            "id": "YakHubHealthResponse",
+            "type": "object",
+            "description": "YakHubHealthResponse represents high-level service health status.",
+            "properties": {
+                "platform": {
+                    "$ref": "PlatformInfo"
+                },
+                "status": {
+                    "type": "object"
+                }
+            }
+        },
+        "YakHubLangStats": {
+            "id": "YakHubLangStats",
+            "type": "object",
+            "description": "YakHubLangStats holds line metrics for a single programming or markup language.",
+            "properties": {
+                "blank_lines": {
+                    "type": "integer"
+                },
+                "code_lines": {
+                    "type": "integer"
+                },
+                "color": {
+                    "type": "string"
+                },
+                "comment_lines": {
+                    "type": "integer"
+                },
+                "files_count": {
+                    "type": "integer"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "total_lines": {
+                    "type": "integer"
+                }
+            }
+        },
+        "YakHubRepoChangelog": {
+            "id": "YakHubRepoChangelog",
+            "type": "object",
+            "description": "YakHubRepoChangelog holds categorized Markdown release notes for a commit window.",
+            "properties": {
+                "commit_count": {
+                    "type": "integer"
+                },
+                "markdown": {
+                    "type": "string"
+                },
+                "repo": {
+                    "type": "string"
+                }
+            }
+        },
+        "YakHubRepoInsights": {
+            "id": "YakHubRepoInsights",
+            "type": "object",
+            "description": "YakHubRepoInsights aggregates code metrics, community health, SPDX license detection, and contributor graph data.",
+            "properties": {
+                "code_metrics": {
+                    "$ref": "YakHubCodeMetrics"
+                },
+                "commit_sha": {
+                    "type": "string"
+                },
+                "contributor_graph": {
+                    "$ref": "GraphReport"
+                },
+                "empty": {
+                    "type": "boolean"
+                },
+                "health": {
+                    "$ref": "HealthReport"
+                },
+                "license": {
+                    "$ref": "Result"
+                },
+                "repo": {
+                    "type": "string"
+                }
+            }
+        },
+        "YakHubRepoSecurityScan": {
+            "id": "YakHubRepoSecurityScan",
+            "type": "object",
+            "description": "YakHubRepoSecurityScan combines secret scanning, dependency audit, and commit lint analysis.",
+            "properties": {
+                "commit_lint": {
+                    "$ref": "LintSummary"
+                },
+                "dependencies": {
+                    "$ref": "AuditReport"
+                },
+                "empty": {
+                    "type": "boolean"
+                },
+                "files_scanned": {
+                    "type": "integer"
+                },
+                "repo": {
+                    "type": "string"
+                },
+                "secrets_found": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "YakHubSecretHit"
+                    }
+                }
+            }
+        },
+        "YakHubSecretHit": {
+            "id": "YakHubSecretHit",
+            "type": "object",
+            "description": "YakHubSecretHit holds a redacted secret finding without exposing the full plaintext secret.",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "file": {
+                    "type": "string"
+                },
+                "line_number": {
+                    "type": "integer"
+                },
+                "masked_value": {
+                    "type": "string"
+                },
+                "rule_id": {
+                    "type": "string"
+                },
+                "rule_name": {
+                    "type": "string"
+                },
+                "severity": {
+                    "type": "string"
                 }
             }
         }
@@ -7934,6 +8519,53 @@
                     "parameters": [],
                     "response": {
                         "$ref": "ServerVersion"
+                    }
+                },
+                "getYakHubAudit": {
+                    "id": "yakhub.miscellaneous.getYakHubAudit",
+                    "path": "yakhub/audit",
+                    "httpMethod": "GET",
+                    "description": "Returns recent YakHub security and agent audit events (site admin only)",
+                    "parameters": {
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": "maximum number of audit events to return"
+                        }
+                    },
+                    "response": {
+                        "$ref": "YakHubAuditFeed"
+                    }
+                },
+                "getYakHubHealth": {
+                    "id": "yakhub.miscellaneous.getYakHubHealth",
+                    "path": "yakhub/health",
+                    "httpMethod": "GET",
+                    "description": "Returns high-level YakHub subsystem health",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "YakHubHealthResponse"
+                    }
+                },
+                "getYakHubPerf": {
+                    "id": "yakhub.miscellaneous.getYakHubPerf",
+                    "path": "yakhub/perf",
+                    "httpMethod": "GET",
+                    "description": "Returns live YakHub runtime performance and threshold report",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "Report"
+                    }
+                },
+                "getYakHubStatus": {
+                    "id": "yakhub.miscellaneous.getYakHubStatus",
+                    "path": "yakhub/status",
+                    "httpMethod": "GET",
+                    "description": "Returns detailed YakHub system telemetry and subsystem status",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "StatusReport"
                     }
                 }
             }
@@ -19691,6 +20323,99 @@
                     },
                     "response": {
                         "$ref": "WikiCommitList"
+                    }
+                },
+                "repoGetYakHubChangelog": {
+                    "id": "yakhub.repository.repoGetYakHubChangelog",
+                    "path": "repos/{owner}/{repo}/yakhub/changelog",
+                    "httpMethod": "GET",
+                    "description": "Generate categorized Markdown release notes from recent repository commits",
+                    "parameters": {
+                        "owner": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "owner of the repo"
+                        },
+                        "repo": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "name of the repo"
+                        },
+                        "ref": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false,
+                            "description": "optional branch, tag, or commit SHA"
+                        },
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": "maximum commits to include (1-50)"
+                        }
+                    },
+                    "response": {
+                        "$ref": "YakHubRepoChangelog"
+                    }
+                },
+                "repoGetYakHubInsights": {
+                    "id": "yakhub.repository.repoGetYakHubInsights",
+                    "path": "repos/{owner}/{repo}/yakhub/insights",
+                    "httpMethod": "GET",
+                    "description": "Get YakHub code metrics, health score, license, and contributor graph insights",
+                    "parameters": {
+                        "owner": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "owner of the repo"
+                        },
+                        "repo": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "name of the repo"
+                        },
+                        "ref": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false,
+                            "description": "optional branch, tag, or commit SHA"
+                        }
+                    },
+                    "response": {
+                        "$ref": "YakHubRepoInsights"
+                    }
+                },
+                "repoGetYakHubSecurityScan": {
+                    "id": "yakhub.repository.repoGetYakHubSecurityScan",
+                    "path": "repos/{owner}/{repo}/yakhub/security-scan",
+                    "httpMethod": "GET",
+                    "description": "Scan repository files for leaked secrets (masked), dependency risks, and commit lint compliance",
+                    "parameters": {
+                        "owner": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "owner of the repo"
+                        },
+                        "repo": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "name of the repo"
+                        },
+                        "ref": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false,
+                            "description": "optional branch, tag, or commit SHA"
+                        }
+                    },
+                    "response": {
+                        "$ref": "YakHubRepoSecurityScan"
                     }
                 },
                 "generateRepo": {

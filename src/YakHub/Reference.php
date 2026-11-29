@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * Reference model
+ * Reference represents a Git reference.
  */
 class Reference extends Model
 {

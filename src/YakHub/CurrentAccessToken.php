@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * CurrentAccessToken model
+ * CurrentAccessToken represents the metadata of the currently authenticated token.
  */
 class CurrentAccessToken extends Model
 {

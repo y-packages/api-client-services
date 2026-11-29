@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Collection;
 
 /**
- * FileCommitResponse model
+ * FileCommitResponse contains information generated from a Git commit for a repo's file.
  */
 class FileCommitResponse extends Collection
 {

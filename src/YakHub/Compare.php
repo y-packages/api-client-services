@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Collection;
 
 /**
- * Compare model
+ * Compare represents a comparison between two commits.
  */
 class Compare extends Collection
 {

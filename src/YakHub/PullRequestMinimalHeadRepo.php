@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * PullRequestMinimalHeadRepo model
+ * PullRequestMinimalHeadRepo is a minimal description of the repository on one side of a pull request.
  */
 class PullRequestMinimalHeadRepo extends Model
 {

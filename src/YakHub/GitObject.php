@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * GitObject model
+ * GitObject represents a Git object.
  */
 class GitObject extends Model
 {

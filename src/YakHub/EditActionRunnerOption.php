@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * EditActionRunnerOption model
+ * EditActionRunnerOption represents the editable fields for a runner.
  */
 class EditActionRunnerOption extends Model
 {

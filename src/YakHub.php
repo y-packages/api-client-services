@@ -24,7 +24,7 @@ use YakNet\Api\YakHub\Resource\User;
 /**
  * YakHub Git DevOps & Code Repositories API (yakhub:v1).
  *
- * YakHub (Gitea) Git kod depoları, commitler, sürümler, sorunlar (issues), organizasyonlar ve DevOps API servisi.
+ * YakHub (Gitea) Git kod depoları, commitler, sürümler, sorunlar (issues), organizasyonlar, kod içgörüleri, güvenlik taraması ve DevOps API servisi.
  */
 class YakHub extends Service
 {
@@ -374,6 +374,25 @@ class YakHub extends Service
                 ],
                 'getVersion' => [
                     'path' => 'version',
+                    'httpMethod' => 'GET',
+                ],
+                'getYakHubAudit' => [
+                    'path' => 'yakhub/audit',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'limit' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                    ],
+                ],
+                'getYakHubHealth' => [
+                    'path' => 'yakhub/health',
+                    'httpMethod' => 'GET',
+                ],
+                'getYakHubPerf' => [
+                    'path' => 'yakhub/perf',
+                    'httpMethod' => 'GET',
+                ],
+                'getYakHubStatus' => [
+                    'path' => 'yakhub/status',
                     'httpMethod' => 'GET',
                 ],
             ]
@@ -4046,6 +4065,34 @@ class YakHub extends Service
                         'repo' => ['location' => 'path', 'type' => 'string', 'required' => true],
                         'pageName' => ['location' => 'path', 'type' => 'string', 'required' => true],
                         'page' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                    ],
+                ],
+                'repoGetYakHubChangelog' => [
+                    'path' => 'repos/{owner}/{repo}/yakhub/changelog',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'owner' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'repo' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'ref' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                        'limit' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                    ],
+                ],
+                'repoGetYakHubInsights' => [
+                    'path' => 'repos/{owner}/{repo}/yakhub/insights',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'owner' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'repo' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'ref' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                    ],
+                ],
+                'repoGetYakHubSecurityScan' => [
+                    'path' => 'repos/{owner}/{repo}/yakhub/security-scan',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'owner' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'repo' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'ref' => ['location' => 'query', 'type' => 'string', 'required' => false],
                     ],
                 ],
                 'generateRepo' => [

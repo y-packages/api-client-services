@@ -117,6 +117,9 @@ use YakNet\Api\YakHub\UpdateVariableOption;
 use YakNet\Api\YakHub\WatchInfo;
 use YakNet\Api\YakHub\WikiCommitList;
 use YakNet\Api\YakHub\WikiPage;
+use YakNet\Api\YakHub\YakHubRepoChangelog;
+use YakNet\Api\YakHub\YakHubRepoInsights;
+use YakNet\Api\YakHub\YakHubRepoSecurityScan;
 
 /**
  * The "repository" collection of methods for YakHub.
@@ -3991,6 +3994,58 @@ class Repository extends Resource
         $params = array_merge($params, $optParams);
 
         return $this->callTyped('repoGetWikiPageRevisions', $params, WikiCommitList::class);
+    }
+
+    /**
+     * Generate categorized Markdown release notes from recent repository commits (repository.repoGetYakHubChangelog)
+     *
+     * @param string $owner
+     * @param string $repo
+     * @opt_param string ref
+     * @opt_param int limit
+     * @param array<string, mixed> $optParams
+     * @return YakHubRepoChangelog
+     */
+    public function repoGetYakHubChangelog(string $owner, string $repo, array $optParams = []): YakHubRepoChangelog
+    {
+        $params = ['owner' => $owner, 'repo' => $repo];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('repoGetYakHubChangelog', $params, YakHubRepoChangelog::class);
+    }
+
+    /**
+     * Get YakHub code metrics, health score, license, and contributor graph insights (repository.repoGetYakHubInsights)
+     *
+     * @param string $owner
+     * @param string $repo
+     * @opt_param string ref
+     * @param array<string, mixed> $optParams
+     * @return YakHubRepoInsights
+     */
+    public function repoGetYakHubInsights(string $owner, string $repo, array $optParams = []): YakHubRepoInsights
+    {
+        $params = ['owner' => $owner, 'repo' => $repo];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('repoGetYakHubInsights', $params, YakHubRepoInsights::class);
+    }
+
+    /**
+     * Scan repository files for leaked secrets (masked), dependency risks, and commit lint compliance (repository.repoGetYakHubSecurityScan)
+     *
+     * @param string $owner
+     * @param string $repo
+     * @opt_param string ref
+     * @param array<string, mixed> $optParams
+     * @return YakHubRepoSecurityScan
+     */
+    public function repoGetYakHubSecurityScan(string $owner, string $repo, array $optParams = []): YakHubRepoSecurityScan
+    {
+        $params = ['owner' => $owner, 'repo' => $repo];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('repoGetYakHubSecurityScan', $params, YakHubRepoSecurityScan::class);
     }
 
     /**

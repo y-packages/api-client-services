@@ -6,7 +6,7 @@ declare(strict_types=1);
 /*
  * YakNet API Client Services — Dynamic Link Library (.ydl) Compiler
  *
- * Compiles all 858+ SDK classes into a single high-performance binary (.ydl)
+ * Compiles all 900 SDK classes into a single high-performance binary (.ydl)
  * and generates IDE autocomplete stubs.
  */
 
@@ -71,7 +71,7 @@ echo "⚙  Paketleme ayarları: GZIP sıkıştırma, VFS dinamik yükleme (fusio
 
 $startTime = microtime(true);
 
-$sdkVersion = '1.8.0';
+$sdkVersion = '1.9.0';
 $clientPhp = $rootDir . '/src/Client.php';
 if (is_file($clientPhp) && preg_match("/LIBVER\s*=\s*'([^']+)'/", (string) file_get_contents($clientPhp), $verMatch)) {
     $sdkVersion = $verMatch[1];
@@ -132,7 +132,7 @@ try {
     echo "  ✔ Model Çözümleme:  YakNet\\Api\\Accessibility -> " . $a11y->serviceName . "\n";
     echo "  ✔ NLP Çözümleme:    YakNet\\Api\\TurkishNlp -> " . $nlp->serviceName . "\n";
 
-    echo "\n\033[1;32m🎉 BAŞARILI! 858 dosya yerine tek bir {$sizeKb} KB .ydl dosyası ile sıfır disk I/O sağlandı.\033[0m\n\n";
+    echo "\n\033[1;32m🎉 BAŞARILI! 900 dosya yerine tek bir {$sizeKb} KB .ydl dosyası ile sıfır disk I/O sağlandı.\033[0m\n\n";
 } catch (\Throwable $e) {
     fwrite(STDERR, "\n\033[1;31m❌ DERLEME HATASI: " . $e->getMessage() . "\033[0m\n");
     fwrite(STDERR, $e->getTraceAsString() . "\n");

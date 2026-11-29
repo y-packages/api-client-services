@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * AccessToken model
+ * AccessToken represents an API access token.
  */
 class AccessToken extends Model
 {

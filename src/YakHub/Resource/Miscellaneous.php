@@ -15,7 +15,11 @@ use YakNet\Api\YakHub\GitignoreTemplateInfo;
 use YakNet\Api\YakHub\LicenseTemplateInfo;
 use YakNet\Api\YakHub\MarkdownOption;
 use YakNet\Api\YakHub\MarkupOption;
+use YakNet\Api\YakHub\Report;
 use YakNet\Api\YakHub\ServerVersion;
+use YakNet\Api\YakHub\StatusReport;
+use YakNet\Api\YakHub\YakHubAuditFeed;
+use YakNet\Api\YakHub\YakHubHealthResponse;
 
 /**
  * The "miscellaneous" collection of methods for YakHub.
@@ -221,5 +225,62 @@ class Miscellaneous extends Resource
         $params = array_merge($params, $optParams);
 
         return $this->callTyped('getVersion', $params, ServerVersion::class);
+    }
+
+    /**
+     * Returns recent YakHub security and agent audit events (site admin only) (miscellaneous.getYakHubAudit)
+     *
+     * @opt_param int limit
+     * @param array<string, mixed> $optParams
+     * @return YakHubAuditFeed
+     */
+    public function getYakHubAudit(array $optParams = []): YakHubAuditFeed
+    {
+        $params = [];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('getYakHubAudit', $params, YakHubAuditFeed::class);
+    }
+
+    /**
+     * Returns high-level YakHub subsystem health (miscellaneous.getYakHubHealth)
+     *
+     * @param array<string, mixed> $optParams
+     * @return YakHubHealthResponse
+     */
+    public function getYakHubHealth(array $optParams = []): YakHubHealthResponse
+    {
+        $params = [];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('getYakHubHealth', $params, YakHubHealthResponse::class);
+    }
+
+    /**
+     * Returns live YakHub runtime performance and threshold report (miscellaneous.getYakHubPerf)
+     *
+     * @param array<string, mixed> $optParams
+     * @return Report
+     */
+    public function getYakHubPerf(array $optParams = []): Report
+    {
+        $params = [];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('getYakHubPerf', $params, Report::class);
+    }
+
+    /**
+     * Returns detailed YakHub system telemetry and subsystem status (miscellaneous.getYakHubStatus)
+     *
+     * @param array<string, mixed> $optParams
+     * @return StatusReport
+     */
+    public function getYakHubStatus(array $optParams = []): StatusReport
+    {
+        $params = [];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('getYakHubStatus', $params, StatusReport::class);
     }
 }

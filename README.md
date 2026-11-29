@@ -10,7 +10,7 @@
 
 ---
 
-## Desteklenen Bulut Servisleri (60 Servis, 850+ Üretilmiş Sınıf)
+## Desteklenen Bulut Servisleri (61 Servis, Tam 900 PHP Sınıfı, `src/` Altında 130 Öğe)
 
 | Servis Sınıfı | Açıklama | Kaynaklar (Resources) |
 | :--- | :--- | :--- |
@@ -74,20 +74,21 @@
 | `YakNet\Api\Astronomy` | Koordinat bazlı gün doğumu/batımı, alacakaranlık, sinodik Ay evresi ve mevsim dönümleri | `$astronomy->celestial` |
 | `YakNet\Api\TurkishNlp` | TDK Türkçe heceleme, büyük/küçük ünlü uyumu, ses olaylı çekim eki ekleme ve ASCII düzeltici | `$nlp->morphology` |
 | `YakNet\Api\Chemistry` | Periyodik tablo element bilgi bankası ve kimyasal formülden (`C6H12O6`) molekül kütlesi hesabı | `$chem->elements` |
+| `YakNet\Api\Whois` | TRABIS (`.tr`) ve 100+ küresel uzantı için canlı WHOIS sorgulama, toplu müsaitlik kontrolü, sunucu rehberi ve IDN Punycode | `$whois->domains`, `$whois->tld`, `$whois->idn` |
 
 ---
 
 ## Kurulum
 
 ### Standart Kurulum (Önerilen — Tek İkili Dosya, 0 Disk Yükü)
-Composer varsayılan olarak 858 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~411 KB) ve IDE stubs tanımlarını indirir:
+Composer varsayılan olarak 900 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~430 KB) ve IDE stubs tanımlarını indirir:
 
 ```bash
 composer require yaknet/api-client-services
 ```
 
 ### Ham Kaynak Kod Kurulumu (Geliştirici Modu)
-Eğer ham PHP kaynak kodlarını (`src/` altındaki 858 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
+Eğer ham PHP kaynak kodlarını (`src/` altındaki 130 ana öğeyi / 900 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
 
 ```bash
 composer require yaknet/api-client-services --prefer-source
@@ -99,7 +100,7 @@ composer require yaknet/api-client-services --prefer-source
 
 Bu SDK, **Google API Client Services** gibi kütüphanelerin binlerce küçük PHP dosyasından dolayı neden olduğu disk darboğazını (özellikle Windows NTFS ve yavaş HDD disklerdeki kopyalama gecikmelerini) çözmek amacıyla **YakNet DynLink** motoru ile donatılmıştır:
 
-1. **Ultra Hızlı Dağıtım:** 858 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~411 KB) bulunur.
+1. **Ultra Hızlı Dağıtım:** 900 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~430 KB) bulunur.
 2. **Sıfır Disk I/O & Bellek Akışı:** `bootstrap.php` başlatıcısı ile sınıflar doğrudan bellek sanal dosya sistemi (`ydl://`) üzerinden talep anında (on-demand) yüklenir.
 3. **Eksiksiz IDE Desteği:** `stubs/api-client-services.stub.php` sayesinde PhpStorm, VS Code (Intelephense) ve PHPStan kod tamamlama ve tip güvenliğinden %100 faydalanır.
 4. **Yeniden Derleme:** Kaynak kodda değişiklik yapıldığında tek komutla ikili dosya güncellenir:
@@ -277,9 +278,19 @@ foreach ($searchResults->getData() ?? [] as $repo) {
 $repo = $yakhub->repository->repoGet('yaknet', 'api-client-services');
 echo "Klonlama URL'i: {$repo->getCloneUrl()}\n";
 
-// 3. YakHub sunucu versiyonunu sorgulama
+// 3. YakHub sunucu versiyonunu ve canlı sistem telemetrisini sorgulama
 $version = $yakhub->miscellaneous->getVersion();
 echo "YakHub Motor Sürümü: " . $version->getVersion() . "\n";
+
+$telemetry = $yakhub->miscellaneous->getYakHubStatus();
+echo "Çalışma Süresi: " . $telemetry->getPlatform()?->getUptime() . " | PerfGuard: " . $telemetry->getPerfGuard()?->getStatus() . "\n";
+
+// 4. Depo Kod İçgörüleri, Sürüm Notları ve Güvenlik Taraması (Secret Scan & Dependency Audit)
+$insights = $yakhub->repository->repoGetYakHubInsights('yaknet', 'api-client-services');
+echo "Toplam Kod Satırı: " . $insights->getCodeMetrics()?->getCodeLines() . " | Sağlık Puanı: " . $insights->getHealth()?->getScore() . "\n";
+
+$scan = $yakhub->repository->repoGetYakHubSecurityScan('yaknet', 'api-client-services');
+echo "Taranan Dosya: " . $scan->getFilesScanned() . "\n";
 ```
 
 ### 8. Enes Yakıştır Şiir Merkezi API Kullanımı

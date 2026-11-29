@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * CreatePushMirrorOption model
+ * CreatePushMirrorOption represents need information to create a push mirror of a repository.
  */
 class CreatePushMirrorOption extends Model
 {

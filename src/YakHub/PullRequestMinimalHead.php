@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * PullRequestMinimalHead model
+ * PullRequestMinimalHead is a minimal description of one side of a pull request.
  */
 class PullRequestMinimalHead extends Model
 {

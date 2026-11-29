@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * RepoCommit model
+ * RepoCommit contains information of a commit in the context of a repository.
  */
 class RepoCommit extends Model
 {

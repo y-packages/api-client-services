@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * OAuth2Application model
+ * OAuth2Application represents an OAuth2 application.
  */
 class OAuth2Application extends Model
 {

@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Collection;
 
 /**
- * Commit model
+ * Commit contains information generated from a Git commit.
  */
 class Commit extends Collection
 {

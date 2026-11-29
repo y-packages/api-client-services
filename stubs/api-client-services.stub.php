@@ -2040,7 +2040,7 @@ use YakNet\Api\Http\HttpResponse;
 use YakNet\Api\Http\TransportInterface;
 class Client
 {
-public const LIBVER = '1.8.0';
+public const LIBVER = '1.9.0';
 public const DEFAULT_BASE_URL = 'https://developer-console.yakhub.com.tr';
 private string $baseUrl = self::DEFAULT_BASE_URL;
 private ?string $apiKey = null;
@@ -20956,6 +20956,590 @@ public static function sign(string $rawPayload, string $signingSecret): string
 }
 
 // ========================================================
+// File: src/Whois/BulkAvailabilityRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class BulkAvailabilityRequest extends Model
+{
+public ?array $domains = null;
+public function setDomains(?array $domains): self
+ { /* @ydl-stub */ }
+
+public function getDomains(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/BulkAvailabilityResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Collection;
+class BulkAvailabilityResponse extends Collection
+{
+protected string $collectionKey = 'results';
+public ?bool $success = null;
+public ?int $count = null;
+public ?int $available_count = null;
+public ?int $registered_count = null;
+public ?array $results = null;
+protected array $propertyModelMap = [
+'results' => WhoisAvailabilityItem::class,
+];
+protected array $propertyDataTypes = [
+'results' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setAvailableCount(?int $availableCount): self
+ { /* @ydl-stub */ }
+
+public function getAvailableCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setRegisteredCount(?int $registeredCount): self
+ { /* @ydl-stub */ }
+
+public function getRegisteredCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setResults(?array $results): self
+ { /* @ydl-stub */ }
+
+public function getResults(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/IdnConvertRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class IdnConvertRequest extends Model
+{
+public ?string $domain = null;
+public function setDomain(?string $domain): self
+ { /* @ydl-stub */ }
+
+public function getDomain(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/IdnConvertResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class IdnConvertResponse extends Model
+{
+public ?bool $success = null;
+public ?string $input = null;
+public ?string $unicode_domain = null;
+public ?string $ascii_punycode = null;
+public ?string $tld = null;
+public ?bool $is_idn = null;
+public ?bool $is_tr_domain = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setInput(?string $input): self
+ { /* @ydl-stub */ }
+
+public function getInput(): ?string
+ { /* @ydl-stub */ }
+
+public function setUnicodeDomain(?string $unicodeDomain): self
+ { /* @ydl-stub */ }
+
+public function getUnicodeDomain(): ?string
+ { /* @ydl-stub */ }
+
+public function setAsciiPunycode(?string $asciiPunycode): self
+ { /* @ydl-stub */ }
+
+public function getAsciiPunycode(): ?string
+ { /* @ydl-stub */ }
+
+public function setTld(?string $tld): self
+ { /* @ydl-stub */ }
+
+public function getTld(): ?string
+ { /* @ydl-stub */ }
+
+public function setIsIdn(?bool $isIdn): self
+ { /* @ydl-stub */ }
+
+public function getIsIdn(): ?bool
+ { /* @ydl-stub */ }
+
+public function setIsTrDomain(?bool $isTrDomain): self
+ { /* @ydl-stub */ }
+
+public function getIsTrDomain(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/Resource/Domains.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\Whois\BulkAvailabilityRequest;
+use YakNet\Api\Whois\BulkAvailabilityResponse;
+use YakNet\Api\Whois\WhoisLookupRequest;
+use YakNet\Api\Whois\WhoisLookupResponse;
+class Domains extends Resource
+{
+public function lookup(WhoisLookupRequest|array $postBody = [], array $optParams = []): WhoisLookupResponse
+ { /* @ydl-stub */ }
+
+public function get(array $optParams = []): WhoisLookupResponse
+ { /* @ydl-stub */ }
+
+public function checkAvailability(BulkAvailabilityRequest|array $postBody = [], array $optParams = []): BulkAvailabilityResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/Resource/Idn.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\Whois\IdnConvertRequest;
+use YakNet\Api\Whois\IdnConvertResponse;
+class Idn extends Resource
+{
+public function convert(IdnConvertRequest|array $postBody = [], array $optParams = []): IdnConvertResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/Resource/Tld.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois\Resource;
+use YakNet\Api\Service\Resource;
+use YakNet\Api\Whois\WhoisServersResponse;
+class Tld extends Resource
+{
+public function servers(array $optParams = []): WhoisServersResponse
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/WhoisAvailabilityItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class WhoisAvailabilityItem extends Model
+{
+public ?string $domain = null;
+public ?string $punycode = null;
+public ?string $tld = null;
+public ?bool $valid = null;
+public ?bool $registered = null;
+public ?bool $available = null;
+public ?string $registrar = null;
+public ?string $expiration_date = null;
+public ?string $source = null;
+public ?bool $cached = null;
+public ?string $error = null;
+public function setDomain(?string $domain): self
+ { /* @ydl-stub */ }
+
+public function getDomain(): ?string
+ { /* @ydl-stub */ }
+
+public function setPunycode(?string $punycode): self
+ { /* @ydl-stub */ }
+
+public function getPunycode(): ?string
+ { /* @ydl-stub */ }
+
+public function setTld(?string $tld): self
+ { /* @ydl-stub */ }
+
+public function getTld(): ?string
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRegistered(?bool $registered): self
+ { /* @ydl-stub */ }
+
+public function getRegistered(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAvailable(?bool $available): self
+ { /* @ydl-stub */ }
+
+public function getAvailable(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRegistrar(?string $registrar): self
+ { /* @ydl-stub */ }
+
+public function getRegistrar(): ?string
+ { /* @ydl-stub */ }
+
+public function setExpirationDate(?string $expirationDate): self
+ { /* @ydl-stub */ }
+
+public function getExpirationDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setSource(?string $source): self
+ { /* @ydl-stub */ }
+
+public function getSource(): ?string
+ { /* @ydl-stub */ }
+
+public function setCached(?bool $cached): self
+ { /* @ydl-stub */ }
+
+public function getCached(): ?bool
+ { /* @ydl-stub */ }
+
+public function setError(?string $error): self
+ { /* @ydl-stub */ }
+
+public function getError(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/WhoisLookupRequest.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class WhoisLookupRequest extends Model
+{
+public ?string $domain = null;
+public function setDomain(?string $domain): self
+ { /* @ydl-stub */ }
+
+public function getDomain(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/WhoisLookupResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class WhoisLookupResponse extends Model
+{
+public ?bool $success = null;
+public ?string $domain = null;
+public ?string $punycode = null;
+public ?string $tld = null;
+public ?bool $is_tr_domain = null;
+public ?bool $registered = null;
+public ?bool $available = null;
+public ?int $days_until_expiry = null;
+public ?int $domain_age_days = null;
+public ?WhoisParsedInfo $parsed = null;
+public ?string $raw = null;
+public ?string $source = null;
+public ?string $protocol = null;
+public ?bool $cached = null;
+public ?float $query_time_s = null;
+protected array $propertyModelMap = [
+'parsed' => WhoisParsedInfo::class,
+];
+protected array $propertyDataTypes = [
+'parsed' => 'object',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDomain(?string $domain): self
+ { /* @ydl-stub */ }
+
+public function getDomain(): ?string
+ { /* @ydl-stub */ }
+
+public function setPunycode(?string $punycode): self
+ { /* @ydl-stub */ }
+
+public function getPunycode(): ?string
+ { /* @ydl-stub */ }
+
+public function setTld(?string $tld): self
+ { /* @ydl-stub */ }
+
+public function getTld(): ?string
+ { /* @ydl-stub */ }
+
+public function setIsTrDomain(?bool $isTrDomain): self
+ { /* @ydl-stub */ }
+
+public function getIsTrDomain(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRegistered(?bool $registered): self
+ { /* @ydl-stub */ }
+
+public function getRegistered(): ?bool
+ { /* @ydl-stub */ }
+
+public function setAvailable(?bool $available): self
+ { /* @ydl-stub */ }
+
+public function getAvailable(): ?bool
+ { /* @ydl-stub */ }
+
+public function setDaysUntilExpiry(?int $daysUntilExpiry): self
+ { /* @ydl-stub */ }
+
+public function getDaysUntilExpiry(): ?int
+ { /* @ydl-stub */ }
+
+public function setDomainAgeDays(?int $domainAgeDays): self
+ { /* @ydl-stub */ }
+
+public function getDomainAgeDays(): ?int
+ { /* @ydl-stub */ }
+
+public function setParsed(?WhoisParsedInfo $parsed): self
+ { /* @ydl-stub */ }
+
+public function getParsed(): ?WhoisParsedInfo
+ { /* @ydl-stub */ }
+
+public function setRaw(?string $raw): self
+ { /* @ydl-stub */ }
+
+public function getRaw(): ?string
+ { /* @ydl-stub */ }
+
+public function setSource(?string $source): self
+ { /* @ydl-stub */ }
+
+public function getSource(): ?string
+ { /* @ydl-stub */ }
+
+public function setProtocol(?string $protocol): self
+ { /* @ydl-stub */ }
+
+public function getProtocol(): ?string
+ { /* @ydl-stub */ }
+
+public function setCached(?bool $cached): self
+ { /* @ydl-stub */ }
+
+public function getCached(): ?bool
+ { /* @ydl-stub */ }
+
+public function setQueryTimeS(?float $queryTimeS): self
+ { /* @ydl-stub */ }
+
+public function getQueryTimeS(): ?float
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/WhoisParsedInfo.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class WhoisParsedInfo extends Model
+{
+public ?string $created_date = null;
+public ?string $expiration_date = null;
+public ?string $updated_date = null;
+public ?string $registrar = null;
+public ?array $nameservers = null;
+public ?string $dnssec = null;
+public function setCreatedDate(?string $createdDate): self
+ { /* @ydl-stub */ }
+
+public function getCreatedDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setExpirationDate(?string $expirationDate): self
+ { /* @ydl-stub */ }
+
+public function getExpirationDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setUpdatedDate(?string $updatedDate): self
+ { /* @ydl-stub */ }
+
+public function getUpdatedDate(): ?string
+ { /* @ydl-stub */ }
+
+public function setRegistrar(?string $registrar): self
+ { /* @ydl-stub */ }
+
+public function getRegistrar(): ?string
+ { /* @ydl-stub */ }
+
+public function setNameservers(?array $nameservers): self
+ { /* @ydl-stub */ }
+
+public function getNameservers(): ?array
+ { /* @ydl-stub */ }
+
+public function setDnssec(?string $dnssec): self
+ { /* @ydl-stub */ }
+
+public function getDnssec(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/WhoisServerEntry.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Model;
+class WhoisServerEntry extends Model
+{
+public ?string $tld = null;
+public ?string $whois_server = null;
+public ?int $port = null;
+public ?bool $is_trabis = null;
+public ?string $registry_type = null;
+public function setTld(?string $tld): self
+ { /* @ydl-stub */ }
+
+public function getTld(): ?string
+ { /* @ydl-stub */ }
+
+public function setWhoisServer(?string $whoisServer): self
+ { /* @ydl-stub */ }
+
+public function getWhoisServer(): ?string
+ { /* @ydl-stub */ }
+
+public function setPort(?int $port): self
+ { /* @ydl-stub */ }
+
+public function getPort(): ?int
+ { /* @ydl-stub */ }
+
+public function setIsTrabis(?bool $isTrabis): self
+ { /* @ydl-stub */ }
+
+public function getIsTrabis(): ?bool
+ { /* @ydl-stub */ }
+
+public function setRegistryType(?string $registryType): self
+ { /* @ydl-stub */ }
+
+public function getRegistryType(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois/WhoisServersResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\Whois;
+use YakNet\Api\Collection;
+class WhoisServersResponse extends Collection
+{
+protected string $collectionKey = 'servers';
+public ?bool $success = null;
+public ?int $count = null;
+public ?string $iana_fallback_server = null;
+public ?array $servers = null;
+protected array $propertyModelMap = [
+'servers' => WhoisServerEntry::class,
+];
+protected array $propertyDataTypes = [
+'servers' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setIanaFallbackServer(?string $ianaFallbackServer): self
+ { /* @ydl-stub */ }
+
+public function getIanaFallbackServer(): ?string
+ { /* @ydl-stub */ }
+
+public function setServers(?array $servers): self
+ { /* @ydl-stub */ }
+
+public function getServers(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/Whois.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api;
+use YakNet\Api\Client;
+use YakNet\Api\Service;
+use YakNet\Api\Whois\Resource\Domains;
+use YakNet\Api\Whois\Resource\Idn;
+use YakNet\Api\Whois\Resource\Tld;
+class Whois extends Service
+{
+public Domains $domains;
+public Tld $tld;
+public Idn $idn;
+public function __construct(Client|array $clientOrConfig = [])
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/AccessToken.php
 // ========================================================
 declare(strict_types=1);
@@ -22451,6 +23035,58 @@ public function getUuid(): ?string
 }
 
 // ========================================================
+// File: src/YakHub/AuditReport.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Collection;
+class AuditReport extends Collection
+{
+protected string $collectionKey = 'dependencies';
+public ?array $dependencies = null;
+public ?int $direct_count = null;
+public ?array $ecosystems = null;
+public ?int $flagged_count = null;
+public ?int $total_count = null;
+protected array $propertyModelMap = [
+'dependencies' => Dependency::class,
+];
+protected array $propertyDataTypes = [
+'dependencies' => 'array',
+];
+public function setDependencies(?array $dependencies): self
+ { /* @ydl-stub */ }
+
+public function getDependencies(): ?array
+ { /* @ydl-stub */ }
+
+public function setDirectCount(?int $directCount): self
+ { /* @ydl-stub */ }
+
+public function getDirectCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setEcosystems(?array $ecosystems): self
+ { /* @ydl-stub */ }
+
+public function getEcosystems(): ?array
+ { /* @ydl-stub */ }
+
+public function setFlaggedCount(?int $flaggedCount): self
+ { /* @ydl-stub */ }
+
+public function getFlaggedCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setTotalCount(?int $totalCount): self
+ { /* @ydl-stub */ }
+
+public function getTotalCount(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/Badge.php
 // ========================================================
 declare(strict_types=1);
@@ -22834,6 +23470,16 @@ public function setUpdatedAt(?string $updatedAt): self
 public function getUpdatedAt(): ?string
  { /* @ydl-stub */ }
 
+}
+
+// ========================================================
+// File: src/YakHub/Category.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class Category extends Model
+{
 }
 
 // ========================================================
@@ -23381,6 +24027,72 @@ public function getUrl(): ?string
 }
 
 // ========================================================
+// File: src/YakHub/CommitResult.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class CommitResult extends Model
+{
+public ?bool $breaking = null;
+public ?string $hash = null;
+public ?string $header = null;
+public ?string $scope = null;
+public ?string $type = null;
+public ?bool $valid = null;
+public ?array $violations = null;
+public ?array $warnings = null;
+public function setBreaking(?bool $breaking): self
+ { /* @ydl-stub */ }
+
+public function getBreaking(): ?bool
+ { /* @ydl-stub */ }
+
+public function setHash(?string $hash): self
+ { /* @ydl-stub */ }
+
+public function getHash(): ?string
+ { /* @ydl-stub */ }
+
+public function setHeader(?string $header): self
+ { /* @ydl-stub */ }
+
+public function getHeader(): ?string
+ { /* @ydl-stub */ }
+
+public function setScope(?string $scope): self
+ { /* @ydl-stub */ }
+
+public function getScope(): ?string
+ { /* @ydl-stub */ }
+
+public function setType(?string $type): self
+ { /* @ydl-stub */ }
+
+public function getType(): ?string
+ { /* @ydl-stub */ }
+
+public function setValid(?bool $valid): self
+ { /* @ydl-stub */ }
+
+public function getValid(): ?bool
+ { /* @ydl-stub */ }
+
+public function setViolations(?array $violations): self
+ { /* @ydl-stub */ }
+
+public function getViolations(): ?array
+ { /* @ydl-stub */ }
+
+public function setWarnings(?array $warnings): self
+ { /* @ydl-stub */ }
+
+public function getWarnings(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/CommitStats.php
 // ========================================================
 declare(strict_types=1);
@@ -23744,6 +24456,37 @@ public function setUrl(?string $url): self
  { /* @ydl-stub */ }
 
 public function getUrl(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/ContributorStat.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class ContributorStat extends Model
+{
+public ?string $author = null;
+public ?int $commits = null;
+public ?float $share_percent = null;
+public function setAuthor(?string $author): self
+ { /* @ydl-stub */ }
+
+public function getAuthor(): ?string
+ { /* @ydl-stub */ }
+
+public function setCommits(?int $commits): self
+ { /* @ydl-stub */ }
+
+public function getCommits(): ?int
+ { /* @ydl-stub */ }
+
+public function setSharePercent(?float $sharePercent): self
+ { /* @ydl-stub */ }
+
+public function getSharePercent(): ?float
  { /* @ydl-stub */ }
 
 }
@@ -25610,6 +26353,58 @@ public function getSignoff(): ?bool
 }
 
 // ========================================================
+// File: src/YakHub/Dependency.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class Dependency extends Model
+{
+public ?bool $direct = null;
+public ?string $ecosystem = null;
+public ?string $name = null;
+public ?string $note = null;
+public ?string $risk = null;
+public ?string $version = null;
+public function setDirect(?bool $direct): self
+ { /* @ydl-stub */ }
+
+public function getDirect(): ?bool
+ { /* @ydl-stub */ }
+
+public function setEcosystem(?string $ecosystem): self
+ { /* @ydl-stub */ }
+
+public function getEcosystem(): ?string
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setNote(?string $note): self
+ { /* @ydl-stub */ }
+
+public function getNote(): ?string
+ { /* @ydl-stub */ }
+
+public function setRisk(?string $risk): self
+ { /* @ydl-stub */ }
+
+public function getRisk(): ?string
+ { /* @ydl-stub */ }
+
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/DeployKey.php
 // ========================================================
 declare(strict_types=1);
@@ -27116,6 +27911,58 @@ public function getVerified(): ?bool
 }
 
 // ========================================================
+// File: src/YakHub/Event.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class Event extends Model
+{
+public ?string $action = null;
+public ?string $actor = null;
+public ?string $outcome = null;
+public ?string $summary = null;
+public ?string $target = null;
+public ?string $timestamp = null;
+public function setAction(?string $action): self
+ { /* @ydl-stub */ }
+
+public function getAction(): ?string
+ { /* @ydl-stub */ }
+
+public function setActor(?string $actor): self
+ { /* @ydl-stub */ }
+
+public function getActor(): ?string
+ { /* @ydl-stub */ }
+
+public function setOutcome(?string $outcome): self
+ { /* @ydl-stub */ }
+
+public function getOutcome(): ?string
+ { /* @ydl-stub */ }
+
+public function setSummary(?string $summary): self
+ { /* @ydl-stub */ }
+
+public function getSummary(): ?string
+ { /* @ydl-stub */ }
+
+public function setTarget(?string $target): self
+ { /* @ydl-stub */ }
+
+public function getTarget(): ?string
+ { /* @ydl-stub */ }
+
+public function setTimestamp(?string $timestamp): self
+ { /* @ydl-stub */ }
+
+public function getTimestamp(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/ExternalTracker.php
 // ========================================================
 declare(strict_types=1);
@@ -27291,6 +28138,30 @@ public function setVerification(?PayloadCommitVerification $verification): self
  { /* @ydl-stub */ }
 
 public function getVerification(): ?PayloadCommitVerification
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/FileHotspot.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class FileHotspot extends Model
+{
+public ?string $path = null;
+public ?int $touches = null;
+public function setPath(?string $path): self
+ { /* @ydl-stub */ }
+
+public function getPath(): ?string
+ { /* @ydl-stub */ }
+
+public function setTouches(?int $touches): self
+ { /* @ydl-stub */ }
+
+public function getTouches(): ?int
  { /* @ydl-stub */ }
 
 }
@@ -28072,6 +28943,157 @@ public function setVerified(?bool $verified): self
  { /* @ydl-stub */ }
 
 public function getVerified(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/GraphReport.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Collection;
+class GraphReport extends Collection
+{
+protected string $collectionKey = 'hotspots';
+public ?int $bus_factor = null;
+public ?array $hotspots = null;
+public ?array $top_contributors = null;
+public ?int $total_commits = null;
+public ?int $unique_authors = null;
+protected array $propertyModelMap = [
+'hotspots' => FileHotspot::class,
+'top_contributors' => ContributorStat::class,
+];
+protected array $propertyDataTypes = [
+'hotspots' => 'array',
+'top_contributors' => 'array',
+];
+public function setBusFactor(?int $busFactor): self
+ { /* @ydl-stub */ }
+
+public function getBusFactor(): ?int
+ { /* @ydl-stub */ }
+
+public function setHotspots(?array $hotspots): self
+ { /* @ydl-stub */ }
+
+public function getHotspots(): ?array
+ { /* @ydl-stub */ }
+
+public function setTopContributors(?array $topContributors): self
+ { /* @ydl-stub */ }
+
+public function getTopContributors(): ?array
+ { /* @ydl-stub */ }
+
+public function setTotalCommits(?int $totalCommits): self
+ { /* @ydl-stub */ }
+
+public function getTotalCommits(): ?int
+ { /* @ydl-stub */ }
+
+public function setUniqueAuthors(?int $uniqueAuthors): self
+ { /* @ydl-stub */ }
+
+public function getUniqueAuthors(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/HealthItem.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class HealthItem extends Model
+{
+public ?string $description = null;
+public ?string $file_path = null;
+public ?bool $found = null;
+public ?string $id = null;
+public ?string $name = null;
+public ?int $weight = null;
+public function setDescription(?string $description): self
+ { /* @ydl-stub */ }
+
+public function getDescription(): ?string
+ { /* @ydl-stub */ }
+
+public function setFilePath(?string $filePath): self
+ { /* @ydl-stub */ }
+
+public function getFilePath(): ?string
+ { /* @ydl-stub */ }
+
+public function setFound(?bool $found): self
+ { /* @ydl-stub */ }
+
+public function getFound(): ?bool
+ { /* @ydl-stub */ }
+
+public function setId(?string $id): self
+ { /* @ydl-stub */ }
+
+public function getId(): ?string
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setWeight(?int $weight): self
+ { /* @ydl-stub */ }
+
+public function getWeight(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/HealthReport.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Collection;
+class HealthReport extends Collection
+{
+protected string $collectionKey = 'items';
+public ?array $items = null;
+public ?int $passed_count = null;
+public ?int $score = null;
+public ?int $total_count = null;
+protected array $propertyModelMap = [
+'items' => HealthItem::class,
+];
+protected array $propertyDataTypes = [
+'items' => 'array',
+];
+public function setItems(?array $items): self
+ { /* @ydl-stub */ }
+
+public function getItems(): ?array
+ { /* @ydl-stub */ }
+
+public function setPassedCount(?int $passedCount): self
+ { /* @ydl-stub */ }
+
+public function getPassedCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setScore(?int $score): self
+ { /* @ydl-stub */ }
+
+public function getScore(): ?int
+ { /* @ydl-stub */ }
+
+public function setTotalCount(?int $totalCount): self
+ { /* @ydl-stub */ }
+
+public function getTotalCount(): ?int
  { /* @ydl-stub */ }
 
 }
@@ -28916,6 +29938,51 @@ public function setUrl(?string $url): self
  { /* @ydl-stub */ }
 
 public function getUrl(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/LintSummary.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Collection;
+class LintSummary extends Collection
+{
+protected string $collectionKey = 'results';
+public ?float $pass_rate = null;
+public ?array $results = null;
+public ?int $total = null;
+public ?int $valid_count = null;
+protected array $propertyModelMap = [
+'results' => CommitResult::class,
+];
+protected array $propertyDataTypes = [
+'results' => 'array',
+];
+public function setPassRate(?float $passRate): self
+ { /* @ydl-stub */ }
+
+public function getPassRate(): ?float
+ { /* @ydl-stub */ }
+
+public function setResults(?array $results): self
+ { /* @ydl-stub */ }
+
+public function getResults(): ?array
+ { /* @ydl-stub */ }
+
+public function setTotal(?int $total): self
+ { /* @ydl-stub */ }
+
+public function getTotal(): ?int
+ { /* @ydl-stub */ }
+
+public function setValidCount(?int $validCount): self
+ { /* @ydl-stub */ }
+
+public function getValidCount(): ?int
  { /* @ydl-stub */ }
 
 }
@@ -30148,6 +31215,58 @@ public function setPush(?bool $push): self
  { /* @ydl-stub */ }
 
 public function getPush(): ?bool
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/PlatformInfo.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class PlatformInfo extends Model
+{
+public ?string $build_tags = null;
+public ?string $name = null;
+public ?string $start_time = null;
+public ?string $uptime = null;
+public ?int $uptime_seconds = null;
+public ?string $version = null;
+public function setBuildTags(?string $buildTags): self
+ { /* @ydl-stub */ }
+
+public function getBuildTags(): ?string
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setStartTime(?string $startTime): self
+ { /* @ydl-stub */ }
+
+public function getStartTime(): ?string
+ { /* @ydl-stub */ }
+
+public function setUptime(?string $uptime): self
+ { /* @ydl-stub */ }
+
+public function getUptime(): ?string
+ { /* @ydl-stub */ }
+
+public function setUptimeSeconds(?int $uptimeSeconds): self
+ { /* @ydl-stub */ }
+
+public function getUptimeSeconds(): ?int
+ { /* @ydl-stub */ }
+
+public function setVersion(?string $version): self
+ { /* @ydl-stub */ }
+
+public function getVersion(): ?string
  { /* @ydl-stub */ }
 
 }
@@ -31664,6 +32783,58 @@ public function getVerification(): ?PayloadCommitVerification
 }
 
 // ========================================================
+// File: src/YakHub/Report.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class Report extends Model
+{
+public ?float $heap_alloc_mb = null;
+public ?int $num_cpu = null;
+public ?int $num_gc = null;
+public ?int $num_goroutine = null;
+public ?string $status = null;
+public ?array $warnings = null;
+public function setHeapAllocMb(?float $heapAllocMb): self
+ { /* @ydl-stub */ }
+
+public function getHeapAllocMb(): ?float
+ { /* @ydl-stub */ }
+
+public function setNumCpu(?int $numCpu): self
+ { /* @ydl-stub */ }
+
+public function getNumCpu(): ?int
+ { /* @ydl-stub */ }
+
+public function setNumGc(?int $numGc): self
+ { /* @ydl-stub */ }
+
+public function getNumGc(): ?int
+ { /* @ydl-stub */ }
+
+public function setNumGoroutine(?int $numGoroutine): self
+ { /* @ydl-stub */ }
+
+public function getNumGoroutine(): ?int
+ { /* @ydl-stub */ }
+
+public function setStatus(?string $status): self
+ { /* @ydl-stub */ }
+
+public function getStatus(): ?string
+ { /* @ydl-stub */ }
+
+public function setWarnings(?array $warnings): self
+ { /* @ydl-stub */ }
+
+public function getWarnings(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/Repository.php
 // ========================================================
 declare(strict_types=1);
@@ -32665,7 +33836,11 @@ use YakNet\Api\YakHub\GitignoreTemplateInfo;
 use YakNet\Api\YakHub\LicenseTemplateInfo;
 use YakNet\Api\YakHub\MarkdownOption;
 use YakNet\Api\YakHub\MarkupOption;
+use YakNet\Api\YakHub\Report;
 use YakNet\Api\YakHub\ServerVersion;
+use YakNet\Api\YakHub\StatusReport;
+use YakNet\Api\YakHub\YakHubAuditFeed;
+use YakNet\Api\YakHub\YakHubHealthResponse;
 class Miscellaneous extends Resource
 {
 public function listGitignoresTemplates(array $optParams = []): array
@@ -32708,6 +33883,18 @@ public function deleteCurrentToken(array $optParams = []): array
  { /* @ydl-stub */ }
 
 public function getVersion(array $optParams = []): ServerVersion
+ { /* @ydl-stub */ }
+
+public function getYakHubAudit(array $optParams = []): YakHubAuditFeed
+ { /* @ydl-stub */ }
+
+public function getYakHubHealth(array $optParams = []): YakHubHealthResponse
+ { /* @ydl-stub */ }
+
+public function getYakHubPerf(array $optParams = []): Report
+ { /* @ydl-stub */ }
+
+public function getYakHubStatus(array $optParams = []): StatusReport
  { /* @ydl-stub */ }
 
 }
@@ -33190,6 +34377,9 @@ use YakNet\Api\YakHub\UpdateVariableOption;
 use YakNet\Api\YakHub\WatchInfo;
 use YakNet\Api\YakHub\WikiCommitList;
 use YakNet\Api\YakHub\WikiPage;
+use YakNet\Api\YakHub\YakHubRepoChangelog;
+use YakNet\Api\YakHub\YakHubRepoInsights;
+use YakNet\Api\YakHub\YakHubRepoSecurityScan;
 class Repository extends Resource
 {
 public function repoMigrate(MigrateRepoOptions|array $postBody = [], array $optParams = []): RepositoryModel
@@ -33846,6 +35036,15 @@ public function repoGetWikiPages(string $owner, string $repo, array $optParams =
 public function repoGetWikiPageRevisions(string $owner, string $repo, string $pageName, array $optParams = []): WikiCommitList
  { /* @ydl-stub */ }
 
+public function repoGetYakHubChangelog(string $owner, string $repo, array $optParams = []): YakHubRepoChangelog
+ { /* @ydl-stub */ }
+
+public function repoGetYakHubInsights(string $owner, string $repo, array $optParams = []): YakHubRepoInsights
+ { /* @ydl-stub */ }
+
+public function repoGetYakHubSecurityScan(string $owner, string $repo, array $optParams = []): YakHubRepoSecurityScan
+ { /* @ydl-stub */ }
+
 public function generateRepo(string $template_owner, string $template_repo, GenerateRepoOption|array $postBody = [], array $optParams = []): RepositoryModel
  { /* @ydl-stub */ }
 
@@ -34210,6 +35409,50 @@ public function userDeleteAccessToken(string $username, string $token, array $op
 }
 
 // ========================================================
+// File: src/YakHub/Result.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class Result extends Model
+{
+public ?Category $category = null;
+public ?string $name = null;
+public ?string $notice = null;
+public ?string $spdx = null;
+protected array $propertyModelMap = [
+'category' => Category::class,
+];
+protected array $propertyDataTypes = [
+'category' => 'object',
+];
+public function setCategory(?Category $category): self
+ { /* @ydl-stub */ }
+
+public function getCategory(): ?Category
+ { /* @ydl-stub */ }
+
+public function setName(?string $name): self
+ { /* @ydl-stub */ }
+
+public function getName(): ?string
+ { /* @ydl-stub */ }
+
+public function setNotice(?string $notice): self
+ { /* @ydl-stub */ }
+
+public function getNotice(): ?string
+ { /* @ydl-stub */ }
+
+public function setSpdx(?string $spdx): self
+ { /* @ydl-stub */ }
+
+public function getSpdx(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/RunDetails.php
 // ========================================================
 declare(strict_types=1);
@@ -34236,6 +35479,93 @@ public function setWorkflowRunId(?int $workflowRunId): self
  { /* @ydl-stub */ }
 
 public function getWorkflowRunId(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/RuntimeInfo.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class RuntimeInfo extends Model
+{
+public ?int $alloc_bytes = null;
+public ?string $alloc_human = null;
+public ?string $arch = null;
+public ?string $go_version = null;
+public ?string $heap_alloc = null;
+public ?int $num_cpu = null;
+public ?int $num_gc = null;
+public ?int $num_goroutine = null;
+public ?string $os = null;
+public ?int $sys_bytes = null;
+public ?string $sys_human = null;
+public function setAllocBytes(?int $allocBytes): self
+ { /* @ydl-stub */ }
+
+public function getAllocBytes(): ?int
+ { /* @ydl-stub */ }
+
+public function setAllocHuman(?string $allocHuman): self
+ { /* @ydl-stub */ }
+
+public function getAllocHuman(): ?string
+ { /* @ydl-stub */ }
+
+public function setArch(?string $arch): self
+ { /* @ydl-stub */ }
+
+public function getArch(): ?string
+ { /* @ydl-stub */ }
+
+public function setGoVersion(?string $goVersion): self
+ { /* @ydl-stub */ }
+
+public function getGoVersion(): ?string
+ { /* @ydl-stub */ }
+
+public function setHeapAlloc(?string $heapAlloc): self
+ { /* @ydl-stub */ }
+
+public function getHeapAlloc(): ?string
+ { /* @ydl-stub */ }
+
+public function setNumCpu(?int $numCpu): self
+ { /* @ydl-stub */ }
+
+public function getNumCpu(): ?int
+ { /* @ydl-stub */ }
+
+public function setNumGc(?int $numGc): self
+ { /* @ydl-stub */ }
+
+public function getNumGc(): ?int
+ { /* @ydl-stub */ }
+
+public function setNumGoroutine(?int $numGoroutine): self
+ { /* @ydl-stub */ }
+
+public function getNumGoroutine(): ?int
+ { /* @ydl-stub */ }
+
+public function setOs(?string $os): self
+ { /* @ydl-stub */ }
+
+public function getOs(): ?string
+ { /* @ydl-stub */ }
+
+public function setSysBytes(?int $sysBytes): self
+ { /* @ydl-stub */ }
+
+public function getSysBytes(): ?int
+ { /* @ydl-stub */ }
+
+public function setSysHuman(?string $sysHuman): self
+ { /* @ydl-stub */ }
+
+public function getSysHuman(): ?string
  { /* @ydl-stub */ }
 
 }
@@ -34320,6 +35650,68 @@ public function getVersion(): ?string
 }
 
 // ========================================================
+// File: src/YakHub/StatusReport.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class StatusReport extends Model
+{
+public ?array $git = null;
+public ?Report $perf_guard = null;
+public ?PlatformInfo $platform = null;
+public ?RuntimeInfo $runtime = null;
+public ?array $security = null;
+public ?array $services = null;
+protected array $propertyModelMap = [
+'perf_guard' => Report::class,
+'platform' => PlatformInfo::class,
+'runtime' => RuntimeInfo::class,
+];
+protected array $propertyDataTypes = [
+'perf_guard' => 'object',
+'platform' => 'object',
+'runtime' => 'object',
+];
+public function setGit(?array $git): self
+ { /* @ydl-stub */ }
+
+public function getGit(): ?array
+ { /* @ydl-stub */ }
+
+public function setPerfGuard(?Report $perfGuard): self
+ { /* @ydl-stub */ }
+
+public function getPerfGuard(): ?Report
+ { /* @ydl-stub */ }
+
+public function setPlatform(?PlatformInfo $platform): self
+ { /* @ydl-stub */ }
+
+public function getPlatform(): ?PlatformInfo
+ { /* @ydl-stub */ }
+
+public function setRuntime(?RuntimeInfo $runtime): self
+ { /* @ydl-stub */ }
+
+public function getRuntime(): ?RuntimeInfo
+ { /* @ydl-stub */ }
+
+public function setSecurity(?array $security): self
+ { /* @ydl-stub */ }
+
+public function getSecurity(): ?array
+ { /* @ydl-stub */ }
+
+public function setServices(?array $services): self
+ { /* @ydl-stub */ }
+
+public function getServices(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub/StopWatch.php
 // ========================================================
 declare(strict_types=1);
@@ -34398,6 +35790,37 @@ public function setEvent(?string $event): self
  { /* @ydl-stub */ }
 
 public function getEvent(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/SubsystemHealth.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class SubsystemHealth extends Model
+{
+public ?int $latency_ms = null;
+public ?string $message = null;
+public ?string $status = null;
+public function setLatencyMs(?int $latencyMs): self
+ { /* @ydl-stub */ }
+
+public function getLatencyMs(): ?int
+ { /* @ydl-stub */ }
+
+public function setMessage(?string $message): self
+ { /* @ydl-stub */ }
+
+public function getMessage(): ?string
+ { /* @ydl-stub */ }
+
+public function setStatus(?string $status): self
+ { /* @ydl-stub */ }
+
+public function getStatus(): ?string
  { /* @ydl-stub */ }
 
 }
@@ -35859,6 +37282,409 @@ public function getTitle(): ?string
 }
 
 // ========================================================
+// File: src/YakHub/YakHubAuditFeed.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Collection;
+class YakHubAuditFeed extends Collection
+{
+protected string $collectionKey = 'events';
+public ?array $events = null;
+protected array $propertyModelMap = [
+'events' => Event::class,
+];
+protected array $propertyDataTypes = [
+'events' => 'array',
+];
+public function setEvents(?array $events): self
+ { /* @ydl-stub */ }
+
+public function getEvents(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubCodeMetrics.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class YakHubCodeMetrics extends Model
+{
+public ?int $blank_lines = null;
+public ?int $code_lines = null;
+public ?int $comment_lines = null;
+public ?string $commit_sha = null;
+public ?string $formatted_total = null;
+public ?array $languages = null;
+public ?int $total_files = null;
+public ?int $total_lines = null;
+public function setBlankLines(?int $blankLines): self
+ { /* @ydl-stub */ }
+
+public function getBlankLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setCodeLines(?int $codeLines): self
+ { /* @ydl-stub */ }
+
+public function getCodeLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setCommentLines(?int $commentLines): self
+ { /* @ydl-stub */ }
+
+public function getCommentLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setCommitSha(?string $commitSha): self
+ { /* @ydl-stub */ }
+
+public function getCommitSha(): ?string
+ { /* @ydl-stub */ }
+
+public function setFormattedTotal(?string $formattedTotal): self
+ { /* @ydl-stub */ }
+
+public function getFormattedTotal(): ?string
+ { /* @ydl-stub */ }
+
+public function setLanguages(?array $languages): self
+ { /* @ydl-stub */ }
+
+public function getLanguages(): ?array
+ { /* @ydl-stub */ }
+
+public function setTotalFiles(?int $totalFiles): self
+ { /* @ydl-stub */ }
+
+public function getTotalFiles(): ?int
+ { /* @ydl-stub */ }
+
+public function setTotalLines(?int $totalLines): self
+ { /* @ydl-stub */ }
+
+public function getTotalLines(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubHealthResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class YakHubHealthResponse extends Model
+{
+public ?PlatformInfo $platform = null;
+public ?array $status = null;
+protected array $propertyModelMap = [
+'platform' => PlatformInfo::class,
+];
+protected array $propertyDataTypes = [
+'platform' => 'object',
+];
+public function setPlatform(?PlatformInfo $platform): self
+ { /* @ydl-stub */ }
+
+public function getPlatform(): ?PlatformInfo
+ { /* @ydl-stub */ }
+
+public function setStatus(?array $status): self
+ { /* @ydl-stub */ }
+
+public function getStatus(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubLangStats.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class YakHubLangStats extends Model
+{
+public ?int $blank_lines = null;
+public ?int $code_lines = null;
+public ?string $color = null;
+public ?int $comment_lines = null;
+public ?int $files_count = null;
+public ?string $language = null;
+public ?int $total_lines = null;
+public function setBlankLines(?int $blankLines): self
+ { /* @ydl-stub */ }
+
+public function getBlankLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setCodeLines(?int $codeLines): self
+ { /* @ydl-stub */ }
+
+public function getCodeLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setColor(?string $color): self
+ { /* @ydl-stub */ }
+
+public function getColor(): ?string
+ { /* @ydl-stub */ }
+
+public function setCommentLines(?int $commentLines): self
+ { /* @ydl-stub */ }
+
+public function getCommentLines(): ?int
+ { /* @ydl-stub */ }
+
+public function setFilesCount(?int $filesCount): self
+ { /* @ydl-stub */ }
+
+public function getFilesCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setLanguage(?string $language): self
+ { /* @ydl-stub */ }
+
+public function getLanguage(): ?string
+ { /* @ydl-stub */ }
+
+public function setTotalLines(?int $totalLines): self
+ { /* @ydl-stub */ }
+
+public function getTotalLines(): ?int
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubRepoChangelog.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class YakHubRepoChangelog extends Model
+{
+public ?int $commit_count = null;
+public ?string $markdown = null;
+public ?string $repo = null;
+public function setCommitCount(?int $commitCount): self
+ { /* @ydl-stub */ }
+
+public function getCommitCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setMarkdown(?string $markdown): self
+ { /* @ydl-stub */ }
+
+public function getMarkdown(): ?string
+ { /* @ydl-stub */ }
+
+public function setRepo(?string $repo): self
+ { /* @ydl-stub */ }
+
+public function getRepo(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubRepoInsights.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class YakHubRepoInsights extends Model
+{
+public ?YakHubCodeMetrics $code_metrics = null;
+public ?string $commit_sha = null;
+public ?GraphReport $contributor_graph = null;
+public ?bool $empty = null;
+public ?HealthReport $health = null;
+public ?Result $license = null;
+public ?string $repo = null;
+protected array $propertyModelMap = [
+'code_metrics' => YakHubCodeMetrics::class,
+'contributor_graph' => GraphReport::class,
+'health' => HealthReport::class,
+'license' => Result::class,
+];
+protected array $propertyDataTypes = [
+'code_metrics' => 'object',
+'contributor_graph' => 'object',
+'health' => 'object',
+'license' => 'object',
+];
+public function setCodeMetrics(?YakHubCodeMetrics $codeMetrics): self
+ { /* @ydl-stub */ }
+
+public function getCodeMetrics(): ?YakHubCodeMetrics
+ { /* @ydl-stub */ }
+
+public function setCommitSha(?string $commitSha): self
+ { /* @ydl-stub */ }
+
+public function getCommitSha(): ?string
+ { /* @ydl-stub */ }
+
+public function setContributorGraph(?GraphReport $contributorGraph): self
+ { /* @ydl-stub */ }
+
+public function getContributorGraph(): ?GraphReport
+ { /* @ydl-stub */ }
+
+public function setEmpty(?bool $empty): self
+ { /* @ydl-stub */ }
+
+public function getEmpty(): ?bool
+ { /* @ydl-stub */ }
+
+public function setHealth(?HealthReport $health): self
+ { /* @ydl-stub */ }
+
+public function getHealth(): ?HealthReport
+ { /* @ydl-stub */ }
+
+public function setLicense(?Result $license): self
+ { /* @ydl-stub */ }
+
+public function getLicense(): ?Result
+ { /* @ydl-stub */ }
+
+public function setRepo(?string $repo): self
+ { /* @ydl-stub */ }
+
+public function getRepo(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubRepoSecurityScan.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Collection;
+class YakHubRepoSecurityScan extends Collection
+{
+protected string $collectionKey = 'secrets_found';
+public ?LintSummary $commit_lint = null;
+public ?AuditReport $dependencies = null;
+public ?bool $empty = null;
+public ?int $files_scanned = null;
+public ?string $repo = null;
+public ?array $secrets_found = null;
+protected array $propertyModelMap = [
+'commit_lint' => LintSummary::class,
+'dependencies' => AuditReport::class,
+'secrets_found' => YakHubSecretHit::class,
+];
+protected array $propertyDataTypes = [
+'commit_lint' => 'object',
+'dependencies' => 'object',
+'secrets_found' => 'array',
+];
+public function setCommitLint(?LintSummary $commitLint): self
+ { /* @ydl-stub */ }
+
+public function getCommitLint(): ?LintSummary
+ { /* @ydl-stub */ }
+
+public function setDependencies(?AuditReport $dependencies): self
+ { /* @ydl-stub */ }
+
+public function getDependencies(): ?AuditReport
+ { /* @ydl-stub */ }
+
+public function setEmpty(?bool $empty): self
+ { /* @ydl-stub */ }
+
+public function getEmpty(): ?bool
+ { /* @ydl-stub */ }
+
+public function setFilesScanned(?int $filesScanned): self
+ { /* @ydl-stub */ }
+
+public function getFilesScanned(): ?int
+ { /* @ydl-stub */ }
+
+public function setRepo(?string $repo): self
+ { /* @ydl-stub */ }
+
+public function getRepo(): ?string
+ { /* @ydl-stub */ }
+
+public function setSecretsFound(?array $secretsFound): self
+ { /* @ydl-stub */ }
+
+public function getSecretsFound(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakHub/YakHubSecretHit.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakHub;
+use YakNet\Api\Model;
+class YakHubSecretHit extends Model
+{
+public ?string $description = null;
+public ?string $file = null;
+public ?int $line_number = null;
+public ?string $masked_value = null;
+public ?string $rule_id = null;
+public ?string $rule_name = null;
+public ?string $severity = null;
+public function setDescription(?string $description): self
+ { /* @ydl-stub */ }
+
+public function getDescription(): ?string
+ { /* @ydl-stub */ }
+
+public function setFile(?string $file): self
+ { /* @ydl-stub */ }
+
+public function getFile(): ?string
+ { /* @ydl-stub */ }
+
+public function setLineNumber(?int $lineNumber): self
+ { /* @ydl-stub */ }
+
+public function getLineNumber(): ?int
+ { /* @ydl-stub */ }
+
+public function setMaskedValue(?string $maskedValue): self
+ { /* @ydl-stub */ }
+
+public function getMaskedValue(): ?string
+ { /* @ydl-stub */ }
+
+public function setRuleId(?string $ruleId): self
+ { /* @ydl-stub */ }
+
+public function getRuleId(): ?string
+ { /* @ydl-stub */ }
+
+public function setRuleName(?string $ruleName): self
+ { /* @ydl-stub */ }
+
+public function getRuleName(): ?string
+ { /* @ydl-stub */ }
+
+public function setSeverity(?string $severity): self
+ { /* @ydl-stub */ }
+
+public function getSeverity(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakHub.php
 // ========================================================
 declare(strict_types=1);
@@ -36896,9 +38722,11 @@ namespace YakNet\Api\YakTube\Resource;
 use YakNet\Api\Service\Resource;
 use YakNet\Api\YakTube\Video;
 use YakNet\Api\YakTube\VideoCaptionsResponse;
+use YakNet\Api\YakTube\VideoChaptersResponse;
 use YakNet\Api\YakTube\VideoCommentListResponse;
 use YakNet\Api\YakTube\VideoDescriptionResponse;
 use YakNet\Api\YakTube\VideoListResponse;
+use YakNet\Api\YakTube\VideoOembedResponse;
 use YakNet\Api\YakTube\VideoRateRequest;
 use YakNet\Api\YakTube\VideoRateResponse;
 class Videos extends Resource
@@ -36919,6 +38747,15 @@ public function rate(string $id, VideoRateRequest|array $postBody = [], array $o
  { /* @ydl-stub */ }
 
 public function captions(string $id, array $optParams = []): VideoCaptionsResponse
+ { /* @ydl-stub */ }
+
+public function trending(array $optParams = []): VideoListResponse
+ { /* @ydl-stub */ }
+
+public function chapters(string $id, array $optParams = []): VideoChaptersResponse
+ { /* @ydl-stub */ }
+
+public function oembed(string $id, array $optParams = []): VideoOembedResponse
  { /* @ydl-stub */ }
 
 }
@@ -37560,6 +39397,96 @@ public function getAvatars(): ?array
 }
 
 // ========================================================
+// File: src/YakTube/VideoChapter.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakTube;
+use YakNet\Api\Model;
+class VideoChapter extends Model
+{
+public ?int $chapter_index = null;
+public ?int $timecode = null;
+public ?string $formatted_timecode = null;
+public ?string $title = null;
+public ?string $deep_link_url = null;
+public function setChapterIndex(?int $chapterIndex): self
+ { /* @ydl-stub */ }
+
+public function getChapterIndex(): ?int
+ { /* @ydl-stub */ }
+
+public function setTimecode(?int $timecode): self
+ { /* @ydl-stub */ }
+
+public function getTimecode(): ?int
+ { /* @ydl-stub */ }
+
+public function setFormattedTimecode(?string $formattedTimecode): self
+ { /* @ydl-stub */ }
+
+public function getFormattedTimecode(): ?string
+ { /* @ydl-stub */ }
+
+public function setTitle(?string $title): self
+ { /* @ydl-stub */ }
+
+public function getTitle(): ?string
+ { /* @ydl-stub */ }
+
+public function setDeepLinkUrl(?string $deepLinkUrl): self
+ { /* @ydl-stub */ }
+
+public function getDeepLinkUrl(): ?string
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakTube/VideoChaptersResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakTube;
+use YakNet\Api\Collection;
+class VideoChaptersResponse extends Collection
+{
+protected string $collectionKey = 'chapters';
+public ?bool $success = null;
+public ?string $video_id = null;
+public ?int $count = null;
+public ?array $chapters = null;
+protected array $propertyModelMap = [
+'chapters' => VideoChapter::class,
+];
+protected array $propertyDataTypes = [
+'chapters' => 'array',
+];
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVideoId(?string $videoId): self
+ { /* @ydl-stub */ }
+
+public function getVideoId(): ?string
+ { /* @ydl-stub */ }
+
+public function setCount(?int $count): self
+ { /* @ydl-stub */ }
+
+public function getCount(): ?int
+ { /* @ydl-stub */ }
+
+public function setChapters(?array $chapters): self
+ { /* @ydl-stub */ }
+
+public function getChapters(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
 // File: src/YakTube/VideoCommentListResponse.php
 // ========================================================
 declare(strict_types=1);
@@ -37807,6 +39734,93 @@ public function setData(?array $data): self
  { /* @ydl-stub */ }
 
 public function getData(): ?array
+ { /* @ydl-stub */ }
+
+}
+
+// ========================================================
+// File: src/YakTube/VideoOembedResponse.php
+// ========================================================
+declare(strict_types=1);
+namespace YakNet\Api\YakTube;
+use YakNet\Api\Model;
+class VideoOembedResponse extends Model
+{
+public ?bool $success = null;
+public ?string $video_id = null;
+public ?string $title = null;
+public ?string $author_name = null;
+public ?string $provider_name = null;
+public ?int $width = null;
+public ?int $height = null;
+public ?string $html = null;
+public ?string $responsive_html = null;
+public ?string $embed_url = null;
+public ?string $thumbnail_url = null;
+public function setSuccess(?bool $success): self
+ { /* @ydl-stub */ }
+
+public function getSuccess(): ?bool
+ { /* @ydl-stub */ }
+
+public function setVideoId(?string $videoId): self
+ { /* @ydl-stub */ }
+
+public function getVideoId(): ?string
+ { /* @ydl-stub */ }
+
+public function setTitle(?string $title): self
+ { /* @ydl-stub */ }
+
+public function getTitle(): ?string
+ { /* @ydl-stub */ }
+
+public function setAuthorName(?string $authorName): self
+ { /* @ydl-stub */ }
+
+public function getAuthorName(): ?string
+ { /* @ydl-stub */ }
+
+public function setProviderName(?string $providerName): self
+ { /* @ydl-stub */ }
+
+public function getProviderName(): ?string
+ { /* @ydl-stub */ }
+
+public function setWidth(?int $width): self
+ { /* @ydl-stub */ }
+
+public function getWidth(): ?int
+ { /* @ydl-stub */ }
+
+public function setHeight(?int $height): self
+ { /* @ydl-stub */ }
+
+public function getHeight(): ?int
+ { /* @ydl-stub */ }
+
+public function setHtml(?string $html): self
+ { /* @ydl-stub */ }
+
+public function getHtml(): ?string
+ { /* @ydl-stub */ }
+
+public function setResponsiveHtml(?string $responsiveHtml): self
+ { /* @ydl-stub */ }
+
+public function getResponsiveHtml(): ?string
+ { /* @ydl-stub */ }
+
+public function setEmbedUrl(?string $embedUrl): self
+ { /* @ydl-stub */ }
+
+public function getEmbedUrl(): ?string
+ { /* @ydl-stub */ }
+
+public function setThumbnailUrl(?string $thumbnailUrl): self
+ { /* @ydl-stub */ }
+
+public function getThumbnailUrl(): ?string
  { /* @ydl-stub */ }
 
 }
