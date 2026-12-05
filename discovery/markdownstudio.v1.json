@@ -1,0 +1,112 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "markdownstudio:v1",
+    "name": "markdownstudio",
+    "canonicalName": "MarkdownStudio",
+    "version": "v1",
+    "title": "YakNet Markdown AST, Frontmatter & TOC Studio API",
+    "description": "YAML Frontmatter ayıklama, İçindekiler (TOC) ağacı oluşturma ve güvenli bağlantı taraması.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/markdown/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "MarkdownParseRequest": {
+            "id": "MarkdownParseRequest",
+            "type": "object",
+            "properties": {
+                "markdown": {
+                    "type": "string"
+                }
+            }
+        },
+        "MarkdownHeading": {
+            "id": "MarkdownHeading",
+            "type": "object",
+            "properties": {
+                "level": {
+                    "type": "integer"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                }
+            }
+        },
+        "MarkdownParseResponse": {
+            "id": "MarkdownParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "frontmatter": {
+                    "type": "object"
+                },
+                "headings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "MarkdownHeading"
+                    }
+                },
+                "toc_markdown": {
+                    "type": "string"
+                },
+                "links": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "unsafe_links": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "code_blocks_count": {
+                    "type": "integer"
+                },
+                "word_count": {
+                    "type": "integer"
+                },
+                "reading_time_minutes": {
+                    "type": "integer"
+                }
+            }
+        }
+    },
+    "resources": {
+        "documents": {
+            "methods": {
+                "parse": {
+                    "id": "markdownstudio.documents.parse",
+                    "path": "parse",
+                    "httpMethod": "POST",
+                    "description": "Markdown belgesinden Frontmatter, TOC, bağlantılar ve okuma istatistiklerini çıkarır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MarkdownParseRequest"
+                    },
+                    "response": {
+                        "$ref": "MarkdownParseResponse"
+                    }
+                }
+            }
+        }
+    }
+}

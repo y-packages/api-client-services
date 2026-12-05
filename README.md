@@ -10,7 +10,7 @@
 
 ---
 
-## Desteklenen Bulut Servisleri (61 Servis, Tam 900 PHP Sınıfı, `src/` Altında 130 Öğe)
+## Desteklenen Bulut Servisleri (76 Servis, 1.041 PHP Sınıfı, `src/` Altında 160 Öğe)
 
 | Servis Sınıfı | Açıklama | Kaynaklar (Resources) |
 | :--- | :--- | :--- |
@@ -41,6 +41,7 @@
 | `YakNet\Api\YakTube` | YakTube video platformu: Arama, HLS/MP4 akışları, kanal, oynatma listesi ve bulut arama geçmişi | `$yaktube->videos`, `$yaktube->channels`, `$yaktube->playlists`, `$yaktube->search`, `$yaktube->categories`, `$yaktube->instance`, `$yaktube->searchHistory` |
 | `YakNet\Api\CloudFinance` | TCMB döviz kurları, para birimi dönüştürücü, TR/Uluslararası IBAN doğrulama, VKN ve KDV hesaplama | `$finance->rates`, `$finance->iban`, `$finance->tax`, `$finance->vkn` |
 | `YakNet\Api\YakHub` | YakHub Git depoları, commitler, sürümler (releases), sorunlar (issues), organizasyonlar, admin ve DevOps | `$yakhub->repository`, `$yakhub->issue`, `$yakhub->organization`, `$yakhub->user`, `$yakhub->package`, `$yakhub->notification`, `$yakhub->settings`, `$yakhub->admin`, `$yakhub->miscellaneous` |
+| `YakNet\Api\YakSocial` | YakSocial topluluk, blog/makale, etkileşim, arama ve ActivityPub / WebFinger / NodeInfo 2.0 / JSON Feed protokolleri | `$yaksocial->instance`, `$yaksocial->timelines`, `$yaksocial->posts`, `$yaksocial->articles`, `$yaksocial->accounts`, `$yaksocial->announcements`, `$yaksocial->gallery`, `$yaksocial->search`, `$yaksocial->federation` |
 | `YakNet\Api\Poetry` | Enes Yakıştır Şiir Merkezi: Şiir arşivi, günün şiiri/beyti, rastgele mısra, edebi lügat, kafiye bulucu ve yapay zekâ duygu analizi | `$poetry->poems`, `$poetry->daily`, `$poetry->random`, `$poetry->dictionary`, `$poetry->rhyme`, `$poetry->sentiment` |
 | `YakNet\Api\Turkiye` | Türkiye Açık Veri & Mülki İdare: 81 İl, 972 ilçe, posta kodları, plaka/alan kodları, resmi tatiller ve TCKN doğrulama | `$turkiye->provinces`, `$turkiye->districts`, `$turkiye->postalCodes`, `$turkiye->holidays`, `$turkiye->identity` |
 | `YakNet\Api\Accessibility` | YakNet Accessibility & WCAG Studio: WCAG 2.1 renk kontrast oranı, renk körlüğü simülasyonu, HTML a11y ve okunabilirlik | `$a11y->contrast`, `$a11y->colorblind`, `$a11y->audit`, `$a11y->readability` |
@@ -75,20 +76,34 @@
 | `YakNet\Api\TurkishNlp` | TDK Türkçe heceleme, büyük/küçük ünlü uyumu, ses olaylı çekim eki ekleme ve ASCII düzeltici | `$nlp->morphology` |
 | `YakNet\Api\Chemistry` | Periyodik tablo element bilgi bankası ve kimyasal formülden (`C6H12O6`) molekül kütlesi hesabı | `$chem->elements` |
 | `YakNet\Api\Whois` | TRABIS (`.tr`) ve 100+ küresel uzantı için canlı WHOIS sorgulama, toplu müsaitlik kontrolü, sunucu rehberi ve IDN Punycode | `$whois->domains`, `$whois->tld`, `$whois->idn` |
+| `YakNet\Api\SqlStudio` | SQL biçimlendirme, güvenlik/performans denetimi ve parametreli SELECT sorgu oluşturucu | `$sql->queries` |
+| `YakNet\Api\JsonSchema` | Draft 2020-12 JSON Schema doğrulama, örnek veriden şema çıkarımı ve örnek veri üretimi | `$jsonschema->schemas` |
+| `YakNet\Api\EnvConfig` | `.env` ayrıştırma, gizli anahtar maskeleme, `.env.example` fark analizi ve oluşturucu | `$env->files` |
+| `YakNet\Api\SitemapRobots` | XML Sitemap oluşturma, `robots.txt` bot kural simülatörü ve HTML SEO denetleyicisi | `$seocrawl->crawler` |
+| `YakNet\Api\RateLimit` | Proje izoleli atomik hız sınırlama (`consume`, `status`, `reset`) ve HTTP başlık üreticisi | `$ratelimit->buckets` |
+| `YakNet\Api\FeatureFlags` | SHA-256 yüzdelik açılım, kural hedefleme ve A/B testi Z-testi anlamlılık hesaplayıcısı | `$flags->flags` |
+| `YakNet\Api\PaymentTools` | Maskeli Luhn/BIN & Troy banka tespiti ve EMVCo TCMB TR Karekod (FAST) üretici/çözücü | `$payments->cards`, `$payments->trQr` |
+| `YakNet\Api\SshKeys` | OpenSSH parmak izi/güç denetimi, Ed25519/RSA2048 anahtar çifti ve `authorized_keys` | `$ssh->keys` |
+| `YakNet\Api\X509Studio` | PEM X.509 SSL sertifika çözücü, self-signed sertifika ve PKCS#10 CSR üreticisi | `$x509->certificates` |
+| `YakNet\Api\TrCompliance` | Türkiye araç plaka analizi, YKN/MERSİS/KEP/Pasaport doğrulama ve 6698 KVKK denetimi | `$trcompliance->compliance` |
+| `YakNet\Api\ImageStudio` | Özelleştirilebilir SVG yer tutucular ve 1200x630 OpenGraph paylaşım kartı üreticisi | `$imagestudio->svg` |
+| `YakNet\Api\Localization` | Çok dilli i18n çeviri kapsaması, değişken tutarlılığı denetimi ve noktalı sözlük düzleştirici | `$localization->translations` |
+| `YakNet\Api\MarkdownStudio` | YAML Frontmatter ayıklama, Türkçe slug TOC ağacı üretimi ve bağlantı güvenlik denetimi | `$markdownstudio->documents` |
+| `YakNet\Api\SearchStudio` | Türkçe katlamalı tam metin arama, Levenshtein yazım hatası toleransı ve öneri motoru | `$searchstudio->engine` |
 
 ---
 
 ## Kurulum
 
 ### Standart Kurulum (Önerilen — Tek İkili Dosya, 0 Disk Yükü)
-Composer varsayılan olarak 900 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~430 KB) ve IDE stubs tanımlarını indirir:
+Composer varsayılan olarak 1.041 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~494 KB) ve IDE stubs tanımlarını indirir:
 
 ```bash
 composer require yaknet/api-client-services
 ```
 
 ### Ham Kaynak Kod Kurulumu (Geliştirici Modu)
-Eğer ham PHP kaynak kodlarını (`src/` altındaki 130 ana öğeyi / 900 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
+Eğer ham PHP kaynak kodlarını (`src/` altındaki 160 ana öğeyi / 1.041 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
 
 ```bash
 composer require yaknet/api-client-services --prefer-source
@@ -100,7 +115,7 @@ composer require yaknet/api-client-services --prefer-source
 
 Bu SDK, **Google API Client Services** gibi kütüphanelerin binlerce küçük PHP dosyasından dolayı neden olduğu disk darboğazını (özellikle Windows NTFS ve yavaş HDD disklerdeki kopyalama gecikmelerini) çözmek amacıyla **YakNet DynLink** motoru ile donatılmıştır:
 
-1. **Ultra Hızlı Dağıtım:** 900 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~430 KB) bulunur.
+1. **Ultra Hızlı Dağıtım:** 1.041 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~494 KB) bulunur.
 2. **Sıfır Disk I/O & Bellek Akışı:** `bootstrap.php` başlatıcısı ile sınıflar doğrudan bellek sanal dosya sistemi (`ydl://`) üzerinden talep anında (on-demand) yüklenir.
 3. **Eksiksiz IDE Desteği:** `stubs/api-client-services.stub.php` sayesinde PhpStorm, VS Code (Intelephense) ve PHPStan kod tamamlama ve tip güvenliğinden %100 faydalanır.
 4. **Yeniden Derleme:** Kaynak kodda değişiklik yapıldığında tek komutla ikili dosya güncellenir:

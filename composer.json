@@ -1,6 +1,6 @@
 {
     "name": "yaknet/api-client-services",
-    "description": "Official PHP API Client & 61-Service Cloud SDK for YakNet Developer Console (Storage, Datastore, Secret Manager, Pub/Sub, DNS, WHOIS/TRABIS, KMS, DLP, Finance, Turkiye, Turkish NLP, Payroll, Barcode, GeoSpatial & 47+ more Cloud APIs).",
+    "description": "Official PHP API Client & 76-Service Cloud SDK for YakNet Developer Console (Storage, Datastore, Secret Manager, Pub/Sub, DNS, WHOIS/TRABIS, YakSocial Fediverse/ActivityPub, SQL/JSON-Schema Studio, Rate Limiter, Feature Flags, TR Karekod, SSH/X.509, TR Compliance, Turkish NLP, Fuzzy Search & 61+ more Cloud APIs).",
     "homepage": "https://developer-console.yakhub.com.tr",
     "type": "library",
     "license": "MIT",

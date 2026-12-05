@@ -1,0 +1,176 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "searchstudio:v1",
+    "name": "searchstudio",
+    "canonicalName": "SearchStudio",
+    "version": "v1",
+    "title": "YakNet Turkish Fuzzy Search & Suggest Engine API",
+    "description": "Türkçe karakter duyarlı ağırlıklı tam metin arama, yazım hatası toleransı ve öneri motoru.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/search-engine/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SearchQueryRequest": {
+            "id": "SearchQueryRequest",
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string"
+                },
+                "documents": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "fuzzy": {
+                    "type": "boolean"
+                },
+                "limit": {
+                    "type": "integer"
+                }
+            }
+        },
+        "SearchHit": {
+            "id": "SearchHit",
+            "type": "object",
+            "properties": {
+                "index": {
+                    "type": "integer"
+                },
+                "score": {
+                    "type": "number"
+                },
+                "matched_fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "document": {
+                    "type": "object"
+                }
+            }
+        },
+        "SearchQueryResponse": {
+            "id": "SearchQueryResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "query": {
+                    "type": "string"
+                },
+                "tokens": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "total_hits": {
+                    "type": "integer"
+                },
+                "returned_count": {
+                    "type": "integer"
+                },
+                "hits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SearchHit"
+                    }
+                }
+            }
+        },
+        "SearchSuggestRequest": {
+            "id": "SearchSuggestRequest",
+            "type": "object",
+            "properties": {
+                "prefix": {
+                    "type": "string"
+                },
+                "terms": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "limit": {
+                    "type": "integer"
+                }
+            }
+        },
+        "SearchSuggestResponse": {
+            "id": "SearchSuggestResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "prefix": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "suggestions": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "engine": {
+            "methods": {
+                "query": {
+                    "id": "searchstudio.engine.query",
+                    "path": "query",
+                    "httpMethod": "POST",
+                    "description": "Belge listesi içinde Türkçe katlamalı ve bulanık (fuzzy) arama yapar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SearchQueryRequest"
+                    },
+                    "response": {
+                        "$ref": "SearchQueryResponse"
+                    }
+                },
+                "suggest": {
+                    "id": "searchstudio.engine.suggest",
+                    "path": "suggest",
+                    "httpMethod": "POST",
+                    "description": "Ön ek ve yazım hatası toleranslı otomatik tamamlama önerileri döndürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SearchSuggestRequest"
+                    },
+                    "response": {
+                        "$ref": "SearchSuggestResponse"
+                    }
+                }
+            }
+        }
+    }
+}

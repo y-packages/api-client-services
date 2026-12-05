@@ -1,0 +1,226 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "paymenttools:v1",
+    "name": "paymenttools",
+    "canonicalName": "PaymentTools",
+    "version": "v1",
+    "title": "YakNet Payment BIN & TCMB TR Karekod API",
+    "description": "Maskeli Luhn/BIN & Troy kart doğrulama ve EMVCo uyumlu TCMB TR Karekod (FAST) üretici/çözücü.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/payments/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "CardInspectRequest": {
+            "id": "CardInspectRequest",
+            "type": "object",
+            "properties": {
+                "card_number": {
+                    "type": "string"
+                },
+                "expiry": {
+                    "type": "string"
+                }
+            }
+        },
+        "CardInspectResponse": {
+            "id": "CardInspectResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "masked_pan": {
+                    "type": "string"
+                },
+                "bin": {
+                    "type": "string"
+                },
+                "last4": {
+                    "type": "string"
+                },
+                "length": {
+                    "type": "integer"
+                },
+                "network": {
+                    "type": "string"
+                },
+                "is_troy": {
+                    "type": "boolean"
+                },
+                "turkish_issuer": {
+                    "type": "string"
+                },
+                "expiry_valid": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "TrQrGenerateRequest": {
+            "id": "TrQrGenerateRequest",
+            "type": "object",
+            "properties": {
+                "iban": {
+                    "type": "string"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "reference": {
+                    "type": "string"
+                },
+                "dynamic": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "TrQrGenerateResponse": {
+            "id": "TrQrGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "standard": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "iban": {
+                    "type": "string"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "crc16": {
+                    "type": "string"
+                },
+                "payload": {
+                    "type": "string"
+                },
+                "payload_length": {
+                    "type": "integer"
+                }
+            }
+        },
+        "TrQrParseRequest": {
+            "id": "TrQrParseRequest",
+            "type": "object",
+            "properties": {
+                "payload": {
+                    "type": "string"
+                }
+            }
+        },
+        "TrQrParseResponse": {
+            "id": "TrQrParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "crc_valid": {
+                    "type": "boolean"
+                },
+                "provided_crc": {
+                    "type": "string"
+                },
+                "expected_crc": {
+                    "type": "string"
+                },
+                "currency_numeric": {
+                    "type": "string"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "iban": {
+                    "type": "string"
+                },
+                "scheme": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "cards": {
+            "methods": {
+                "inspect": {
+                    "id": "paymenttools.cards.inspect",
+                    "path": "card-inspect",
+                    "httpMethod": "POST",
+                    "description": "Kart numarasını maskeli şekilde Luhn/BIN & Troy ağ kurallarıyla inceler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CardInspectRequest"
+                    },
+                    "response": {
+                        "$ref": "CardInspectResponse"
+                    }
+                }
+            }
+        },
+        "trQr": {
+            "methods": {
+                "generate": {
+                    "id": "paymenttools.trQr.generate",
+                    "path": "tr-qr",
+                    "httpMethod": "POST",
+                    "description": "TCMB TR Karekod (FAST) EMVCo ödeme dizgesi ve CRC16 üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "TrQrGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "TrQrGenerateResponse"
+                    }
+                },
+                "parse": {
+                    "id": "paymenttools.trQr.parse",
+                    "path": "tr-qr/parse",
+                    "httpMethod": "POST",
+                    "description": "TCMB TR Karekod yükünü ayrıştırıp CRC16 bütünlüğünü doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "TrQrParseRequest"
+                    },
+                    "response": {
+                        "$ref": "TrQrParseResponse"
+                    }
+                }
+            }
+        }
+    }
+}

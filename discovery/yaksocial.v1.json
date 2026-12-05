@@ -1,0 +1,1187 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "yaksocial:v1",
+    "name": "yaksocial",
+    "canonicalName": "YakSocial",
+    "version": "v1",
+    "title": "YakSocial Community, Blog & Fediverse API",
+    "description": "YakSocial (social.yakhub.com.tr) topluluk gönderileri, uzun form makaleler, etkileşimler, arama ve ActivityPub / WebFinger / NodeInfo 2.0 / JSON Feed / RSS 2.0 açık web protokolleri REST API servisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/yaksocial/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "AccountListResponse": {
+            "id": "AccountListResponse",
+            "type": "object",
+            "description": "AccountListResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "username": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "accounts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SocialAccount"
+                    }
+                }
+            }
+        },
+        "AccountResponse": {
+            "id": "AccountResponse",
+            "type": "object",
+            "description": "AccountResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "account": {
+                    "$ref": "SocialAccount"
+                }
+            }
+        },
+        "AnnouncementItem": {
+            "id": "AnnouncementItem",
+            "type": "object",
+            "description": "AnnouncementItem model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "author_name": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "AnnouncementListResponse": {
+            "id": "AnnouncementListResponse",
+            "type": "object",
+            "description": "AnnouncementListResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "announcements": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "AnnouncementItem"
+                    }
+                }
+            }
+        },
+        "ArticleListResponse": {
+            "id": "ArticleListResponse",
+            "type": "object",
+            "description": "ArticleListResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "articles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SocialArticle"
+                    }
+                }
+            }
+        },
+        "ArticleResponse": {
+            "id": "ArticleResponse",
+            "type": "object",
+            "description": "ArticleResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "article": {
+                    "$ref": "SocialArticle"
+                }
+            }
+        },
+        "CreateArticleRequest": {
+            "id": "CreateArticleRequest",
+            "type": "object",
+            "description": "CreateArticleRequest model",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                }
+            }
+        },
+        "CreateCommentRequest": {
+            "id": "CreateCommentRequest",
+            "type": "object",
+            "description": "CreateCommentRequest model",
+            "properties": {
+                "comment": {
+                    "type": "string"
+                }
+            }
+        },
+        "CreatePostRequest": {
+            "id": "CreatePostRequest",
+            "type": "object",
+            "description": "CreatePostRequest model",
+            "properties": {
+                "content": {
+                    "type": "string"
+                }
+            }
+        },
+        "FollowActionResponse": {
+            "id": "FollowActionResponse",
+            "type": "object",
+            "description": "FollowActionResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "target_username": {
+                    "type": "string"
+                },
+                "following": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "GalleryItem": {
+            "id": "GalleryItem",
+            "type": "object",
+            "description": "GalleryItem model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uploader": {
+                    "type": "string"
+                },
+                "image_url": {
+                    "type": "string"
+                },
+                "alt_text": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "GalleryListResponse": {
+            "id": "GalleryListResponse",
+            "type": "object",
+            "description": "GalleryListResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "GalleryItem"
+                    }
+                }
+            }
+        },
+        "InstanceInfo": {
+            "id": "InstanceInfo",
+            "type": "object",
+            "description": "InstanceInfo model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "slogan": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                },
+                "uri": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "protocols": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "accessibility_standard": {
+                    "type": "string"
+                },
+                "stats": {
+                    "$ref": "InstanceStats"
+                }
+            }
+        },
+        "InstanceStats": {
+            "id": "InstanceStats",
+            "type": "object",
+            "description": "InstanceStats model",
+            "properties": {
+                "users_count": {
+                    "type": "integer"
+                },
+                "posts_count": {
+                    "type": "integer"
+                },
+                "articles_count": {
+                    "type": "integer"
+                },
+                "announcements_count": {
+                    "type": "integer"
+                }
+            }
+        },
+        "LikePostResponse": {
+            "id": "LikePostResponse",
+            "type": "object",
+            "description": "LikePostResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "post_id": {
+                    "type": "integer"
+                },
+                "liked": {
+                    "type": "boolean"
+                },
+                "likes_count": {
+                    "type": "integer"
+                }
+            }
+        },
+        "PostComment": {
+            "id": "PostComment",
+            "type": "object",
+            "description": "PostComment model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "post_id": {
+                    "type": "integer"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "author": {
+                    "$ref": "SocialAuthor"
+                }
+            }
+        },
+        "PostCommentListResponse": {
+            "id": "PostCommentListResponse",
+            "type": "object",
+            "description": "PostCommentListResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "post_id": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "comments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "PostComment"
+                    }
+                }
+            }
+        },
+        "PostCommentResponse": {
+            "id": "PostCommentResponse",
+            "type": "object",
+            "description": "PostCommentResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "comment": {
+                    "$ref": "PostComment"
+                }
+            }
+        },
+        "PostResponse": {
+            "id": "PostResponse",
+            "type": "object",
+            "description": "PostResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "post": {
+                    "$ref": "SocialPost"
+                }
+            }
+        },
+        "SearchResultsResponse": {
+            "id": "SearchResultsResponse",
+            "type": "object",
+            "description": "SearchResultsResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "query": {
+                    "type": "string"
+                },
+                "accounts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SocialAccount"
+                    }
+                },
+                "posts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SocialPost"
+                    }
+                },
+                "articles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SocialArticle"
+                    }
+                }
+            }
+        },
+        "SocialAccount": {
+            "id": "SocialAccount",
+            "type": "object",
+            "description": "SocialAccount model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "username": {
+                    "type": "string"
+                },
+                "acct": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "bio": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "avatar_url": {
+                    "type": "string"
+                },
+                "header_url": {
+                    "type": "string"
+                },
+                "profile_url": {
+                    "type": "string"
+                },
+                "activitypub_actor_url": {
+                    "type": "string"
+                },
+                "webfinger": {
+                    "type": "string"
+                },
+                "statuses_count": {
+                    "type": "integer"
+                },
+                "followers_count": {
+                    "type": "integer"
+                },
+                "following_count": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "yaknet_linked": {
+                    "type": "boolean"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "SocialArticle": {
+            "id": "SocialArticle",
+            "type": "object",
+            "description": "SocialArticle model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                },
+                "excerpt": {
+                    "type": "string"
+                },
+                "content_html": {
+                    "type": "string"
+                },
+                "content_text": {
+                    "type": "string"
+                },
+                "author_name": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "comments_count": {
+                    "type": "integer"
+                },
+                "word_count": {
+                    "type": "integer"
+                },
+                "reading_time_minutes": {
+                    "type": "integer"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "SocialAuthor": {
+            "id": "SocialAuthor",
+            "type": "object",
+            "description": "SocialAuthor model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "username": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "avatar_url": {
+                    "type": "string"
+                },
+                "profile_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "SocialPost": {
+            "id": "SocialPost",
+            "type": "object",
+            "description": "SocialPost model",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uri": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "content_html": {
+                    "type": "string"
+                },
+                "content_text": {
+                    "type": "string"
+                },
+                "summary_accessible": {
+                    "type": "string"
+                },
+                "has_media": {
+                    "type": "boolean"
+                },
+                "media_url": {
+                    "type": "string"
+                },
+                "media_alt": {
+                    "type": "string"
+                },
+                "hashtags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "likes_count": {
+                    "type": "integer"
+                },
+                "comments_count": {
+                    "type": "integer"
+                },
+                "liked_by_me": {
+                    "type": "boolean"
+                },
+                "word_count": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "author": {
+                    "$ref": "SocialAuthor"
+                }
+            }
+        },
+        "TimelineResponse": {
+            "id": "TimelineResponse",
+            "type": "object",
+            "description": "TimelineResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "timeline": {
+                    "type": "string"
+                },
+                "tag": {
+                    "type": "string"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "posts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SocialPost"
+                    }
+                }
+            }
+        },
+        "TrendingTag": {
+            "id": "TrendingTag",
+            "type": "object",
+            "description": "TrendingTag model",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "uses": {
+                    "type": "integer"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "TrendingTagsResponse": {
+            "id": "TrendingTagsResponse",
+            "type": "object",
+            "description": "TrendingTagsResponse model",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "TrendingTag"
+                    }
+                }
+            }
+        },
+        "UpdateCredentialsRequest": {
+            "id": "UpdateCredentialsRequest",
+            "type": "object",
+            "description": "UpdateCredentialsRequest model",
+            "properties": {
+                "display_name": {
+                    "type": "string"
+                },
+                "bio": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "instance": {
+            "methods": {
+                "getInfo": {
+                    "id": "yaksocial.instance.getInfo",
+                    "path": "instance",
+                    "httpMethod": "GET",
+                    "description": "YakSocial sunucu bilgileri, protokol desteği ve canlı istatistikleri döndürür.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "InstanceInfo"
+                    }
+                },
+                "getNodeInfo": {
+                    "id": "yaksocial.instance.getNodeInfo",
+                    "path": "instance/nodeinfo",
+                    "httpMethod": "GET",
+                    "description": "Standart Fediverse NodeInfo 2.0 metadata belgesini döndürür.",
+                    "parameters": []
+                },
+                "getTrends": {
+                    "id": "yaksocial.instance.getTrends",
+                    "path": "instance/trends",
+                    "httpMethod": "GET",
+                    "description": "Son gönderilerdeki popüler hashtag etiketlerini listeler.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "TrendingTagsResponse"
+                    }
+                }
+            }
+        },
+        "timelines": {
+            "methods": {
+                "getPublic": {
+                    "id": "yaksocial.timelines.getPublic",
+                    "path": "timelines/public",
+                    "httpMethod": "GET",
+                    "description": "Herkese açık sosyal akışı (timeline) getirir.",
+                    "parameters": {
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        },
+                        "offset": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "TimelineResponse"
+                    }
+                },
+                "getHome": {
+                    "id": "yaksocial.timelines.getHome",
+                    "path": "timelines/home",
+                    "httpMethod": "GET",
+                    "description": "Kimliği doğrulanmış kullanıcının takip ettiği hesapların akışını getirir.",
+                    "parameters": {
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "TimelineResponse"
+                    }
+                },
+                "getTag": {
+                    "id": "yaksocial.timelines.getTag",
+                    "path": "timelines/tag/{tag}",
+                    "httpMethod": "GET",
+                    "description": "Belirli bir #etiket içeren gönderileri listeler.",
+                    "parameters": {
+                        "tag": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        },
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "TimelineResponse"
+                    }
+                },
+                "getJsonFeed": {
+                    "id": "yaksocial.timelines.getJsonFeed",
+                    "path": "timelines/feed",
+                    "httpMethod": "GET",
+                    "description": "JSON Feed 1.1 biçiminde herkese açık sendikasyon akışını döndürür.",
+                    "parameters": []
+                }
+            }
+        },
+        "posts": {
+            "methods": {
+                "list": {
+                    "id": "yaksocial.posts.list",
+                    "path": "posts",
+                    "httpMethod": "GET",
+                    "description": "Gönderileri sayfalı olarak listeler.",
+                    "parameters": {
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        },
+                        "offset": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "TimelineResponse"
+                    }
+                },
+                "create": {
+                    "id": "yaksocial.posts.create",
+                    "path": "posts",
+                    "httpMethod": "POST",
+                    "description": "Doğrulanmış YakNet kullanıcısı adına yeni bir sosyal gönderi paylaşır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CreatePostRequest"
+                    },
+                    "response": {
+                        "$ref": "PostResponse"
+                    }
+                },
+                "get": {
+                    "id": "yaksocial.posts.get",
+                    "path": "posts/{id}",
+                    "httpMethod": "GET",
+                    "description": "Tek bir gönderinin ayrıntılarını ve erişilebilirlik özetini getirir.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "PostResponse"
+                    }
+                },
+                "delete": {
+                    "id": "yaksocial.posts.delete",
+                    "path": "posts/{id}",
+                    "httpMethod": "DELETE",
+                    "description": "Kullanıcının kendisine ait gönderisini siler.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    }
+                },
+                "like": {
+                    "id": "yaksocial.posts.like",
+                    "path": "posts/{id}/like",
+                    "httpMethod": "POST",
+                    "description": "Gönderi beğenisini açar veya geri alır (toggle).",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "LikePostResponse"
+                    }
+                },
+                "getComments": {
+                    "id": "yaksocial.posts.getComments",
+                    "path": "posts/{id}/comments",
+                    "httpMethod": "GET",
+                    "description": "Gönderiye yapılan yorumları listeler.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "PostCommentListResponse"
+                    }
+                },
+                "addComment": {
+                    "id": "yaksocial.posts.addComment",
+                    "path": "posts/{id}/comments",
+                    "httpMethod": "POST",
+                    "description": "Gönderiye yeni bir yorum ekler.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "request": {
+                        "$ref": "CreateCommentRequest"
+                    },
+                    "response": {
+                        "$ref": "PostCommentResponse"
+                    }
+                }
+            }
+        },
+        "articles": {
+            "methods": {
+                "list": {
+                    "id": "yaksocial.articles.list",
+                    "path": "articles",
+                    "httpMethod": "GET",
+                    "description": "Uzun biçimli topluluk makalelerini listeler.",
+                    "parameters": {
+                        "category": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        },
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "ArticleListResponse"
+                    }
+                },
+                "create": {
+                    "id": "yaksocial.articles.create",
+                    "path": "articles",
+                    "httpMethod": "POST",
+                    "description": "Yeni bir topluluk makalesi yayınlar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CreateArticleRequest"
+                    },
+                    "response": {
+                        "$ref": "ArticleResponse"
+                    }
+                },
+                "categories": {
+                    "id": "yaksocial.articles.categories",
+                    "path": "articles/categories",
+                    "httpMethod": "GET",
+                    "description": "Makale kategorilerini listeler.",
+                    "parameters": []
+                },
+                "get": {
+                    "id": "yaksocial.articles.get",
+                    "path": "articles/{id}",
+                    "httpMethod": "GET",
+                    "description": "Tek bir makalenin tam içeriğini ve okuma metriklerini döndürür.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "ArticleResponse"
+                    }
+                },
+                "getComments": {
+                    "id": "yaksocial.articles.getComments",
+                    "path": "articles/{id}/comments",
+                    "httpMethod": "GET",
+                    "description": "Makale yorumlarını listeler.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    }
+                },
+                "addComment": {
+                    "id": "yaksocial.articles.addComment",
+                    "path": "articles/{id}/comments",
+                    "httpMethod": "POST",
+                    "description": "Makaleye yeni yorum ekler.",
+                    "parameters": {
+                        "id": {
+                            "type": "integer",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "request": {
+                        "$ref": "CreateCommentRequest"
+                    }
+                }
+            }
+        },
+        "accounts": {
+            "methods": {
+                "verifyCredentials": {
+                    "id": "yaksocial.accounts.verifyCredentials",
+                    "path": "accounts/verify_credentials",
+                    "httpMethod": "GET",
+                    "description": "Kimliği doğrulanmış mevcut YakSocial hesabını döndürür.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "AccountResponse"
+                    }
+                },
+                "updateCredentials": {
+                    "id": "yaksocial.accounts.updateCredentials",
+                    "path": "accounts/update_credentials",
+                    "httpMethod": "PATCH",
+                    "description": "Mevcut kullanıcının görünen adını ve biyografisini günceller.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "UpdateCredentialsRequest"
+                    },
+                    "response": {
+                        "$ref": "AccountResponse"
+                    }
+                },
+                "lookup": {
+                    "id": "yaksocial.accounts.lookup",
+                    "path": "accounts/lookup",
+                    "httpMethod": "GET",
+                    "description": "Kullanıcı adı veya WebFinger adresiyle hesap arar.",
+                    "parameters": {
+                        "acct": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "AccountResponse"
+                    }
+                },
+                "get": {
+                    "id": "yaksocial.accounts.get",
+                    "path": "accounts/{username}",
+                    "httpMethod": "GET",
+                    "description": "Belirtilen kullanıcının profil ve istatistik bilgilerini getirir.",
+                    "parameters": {
+                        "username": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "AccountResponse"
+                    }
+                },
+                "followers": {
+                    "id": "yaksocial.accounts.followers",
+                    "path": "accounts/{username}/followers",
+                    "httpMethod": "GET",
+                    "description": "Kullanıcının takipçilerini listeler.",
+                    "parameters": {
+                        "username": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "AccountListResponse"
+                    }
+                },
+                "following": {
+                    "id": "yaksocial.accounts.following",
+                    "path": "accounts/{username}/following",
+                    "httpMethod": "GET",
+                    "description": "Kullanıcının takip ettiği hesapları listeler.",
+                    "parameters": {
+                        "username": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "AccountListResponse"
+                    }
+                },
+                "follow": {
+                    "id": "yaksocial.accounts.follow",
+                    "path": "accounts/{username}/follow",
+                    "httpMethod": "POST",
+                    "description": "Belirtilen kullanıcıyı takip eder.",
+                    "parameters": {
+                        "username": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "FollowActionResponse"
+                    }
+                },
+                "unfollow": {
+                    "id": "yaksocial.accounts.unfollow",
+                    "path": "accounts/{username}/unfollow",
+                    "httpMethod": "POST",
+                    "description": "Belirtilen kullanıcıyı takipten çıkarır.",
+                    "parameters": {
+                        "username": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "FollowActionResponse"
+                    }
+                }
+            }
+        },
+        "announcements": {
+            "methods": {
+                "list": {
+                    "id": "yaksocial.announcements.list",
+                    "path": "announcements",
+                    "httpMethod": "GET",
+                    "description": "Resmi platform duyurularını listeler.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "AnnouncementListResponse"
+                    }
+                }
+            }
+        },
+        "gallery": {
+            "methods": {
+                "list": {
+                    "id": "yaksocial.gallery.list",
+                    "path": "gallery",
+                    "httpMethod": "GET",
+                    "description": "Alt metinli (WCAG) erişilebilir medya galerisini listeler.",
+                    "parameters": [],
+                    "response": {
+                        "$ref": "GalleryListResponse"
+                    }
+                }
+            }
+        },
+        "search": {
+            "methods": {
+                "query": {
+                    "id": "yaksocial.search.query",
+                    "path": "search",
+                    "httpMethod": "GET",
+                    "description": "Üyeler, gönderiler ve makaleler arasında birleşik arama yapar.",
+                    "parameters": {
+                        "q": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true,
+                            "description": ""
+                        }
+                    },
+                    "response": {
+                        "$ref": "SearchResultsResponse"
+                    }
+                }
+            }
+        },
+        "federation": {
+            "methods": {
+                "webfinger": {
+                    "id": "yaksocial.federation.webfinger",
+                    "path": "federation/webfinger",
+                    "httpMethod": "GET",
+                    "description": "RFC 7033 WebFinger ile ActivityPub aktör bağlantısını çözümler.",
+                    "parameters": {
+                        "resource": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true,
+                            "description": ""
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

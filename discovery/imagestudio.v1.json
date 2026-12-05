@@ -1,0 +1,119 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "imagestudio:v1",
+    "name": "imagestudio",
+    "canonicalName": "ImageStudio",
+    "version": "v1",
+    "title": "YakNet Vector SVG & OpenGraph Card Studio API",
+    "description": "Özelleştirilebilir SVG yer tutucular ve 1200x630 OpenGraph paylaşım kartları üreticisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/svg-studio/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SvgPlaceholderRequest": {
+            "id": "SvgPlaceholderRequest",
+            "type": "object",
+            "properties": {
+                "width": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "bg_hex": {
+                    "type": "string"
+                },
+                "fg_hex": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                }
+            }
+        },
+        "SvgOgCardRequest": {
+            "id": "SvgOgCardRequest",
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "subtitle": {
+                    "type": "string"
+                },
+                "badge": {
+                    "type": "string"
+                },
+                "accent_hex": {
+                    "type": "string"
+                }
+            }
+        },
+        "SvgImageResponse": {
+            "id": "SvgImageResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "width": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "svg": {
+                    "type": "string"
+                },
+                "data_uri": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "svg": {
+            "methods": {
+                "placeholder": {
+                    "id": "imagestudio.svg.placeholder",
+                    "path": "placeholder",
+                    "httpMethod": "POST",
+                    "description": "Belirtilen boyut ve renklerde vektörel SVG yer tutucu üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SvgPlaceholderRequest"
+                    },
+                    "response": {
+                        "$ref": "SvgImageResponse"
+                    }
+                },
+                "ogCard": {
+                    "id": "imagestudio.svg.ogCard",
+                    "path": "og-card",
+                    "httpMethod": "POST",
+                    "description": "1200x630 boyutunda OpenGraph sosyal medya kartı SVG çıktısı üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SvgOgCardRequest"
+                    },
+                    "response": {
+                        "$ref": "SvgImageResponse"
+                    }
+                }
+            }
+        }
+    }
+}

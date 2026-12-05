@@ -1,0 +1,165 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "jsonschema:v1",
+    "name": "jsonschema",
+    "canonicalName": "JsonSchema",
+    "version": "v1",
+    "title": "YakNet JSON Schema Studio API",
+    "description": "JSON Schema doğrulama, örnek JSON verisinden şema çıkarımı ve şemadan örnek veri üretimi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/json-schema/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "JsonSchemaValidateRequest": {
+            "id": "JsonSchemaValidateRequest",
+            "type": "object",
+            "properties": {
+                "schema": {
+                    "type": "object"
+                },
+                "data": {
+                    "type": "any"
+                }
+            }
+        },
+        "SchemaValidationError": {
+            "id": "SchemaValidationError",
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string"
+                },
+                "rule": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "JsonSchemaValidateResponse": {
+            "id": "JsonSchemaValidateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "errors_count": {
+                    "type": "integer"
+                },
+                "errors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SchemaValidationError"
+                    }
+                }
+            }
+        },
+        "JsonSchemaInferRequest": {
+            "id": "JsonSchemaInferRequest",
+            "type": "object",
+            "properties": {
+                "sample": {
+                    "type": "any"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "JsonSchemaInferResponse": {
+            "id": "JsonSchemaInferResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "schema": {
+                    "type": "object"
+                }
+            }
+        },
+        "JsonSchemaSampleRequest": {
+            "id": "JsonSchemaSampleRequest",
+            "type": "object",
+            "properties": {
+                "schema": {
+                    "type": "object"
+                }
+            }
+        },
+        "JsonSchemaSampleResponse": {
+            "id": "JsonSchemaSampleResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "sample": {
+                    "type": "any"
+                }
+            }
+        }
+    },
+    "resources": {
+        "schemas": {
+            "methods": {
+                "validate": {
+                    "id": "jsonschema.schemas.validate",
+                    "path": "validate",
+                    "httpMethod": "POST",
+                    "description": "JSON yükünü JSON Schema kurallarına göre doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JsonSchemaValidateRequest"
+                    },
+                    "response": {
+                        "$ref": "JsonSchemaValidateResponse"
+                    }
+                },
+                "infer": {
+                    "id": "jsonschema.schemas.infer",
+                    "path": "infer",
+                    "httpMethod": "POST",
+                    "description": "Örnek JSON verisinden Draft 2020-12 JSON Schema çıkarır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JsonSchemaInferRequest"
+                    },
+                    "response": {
+                        "$ref": "JsonSchemaInferResponse"
+                    }
+                },
+                "sample": {
+                    "id": "jsonschema.schemas.sample",
+                    "path": "sample",
+                    "httpMethod": "POST",
+                    "description": "Verilen JSON Schema tanımına uygun örnek veri üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "JsonSchemaSampleRequest"
+                    },
+                    "response": {
+                        "$ref": "JsonSchemaSampleResponse"
+                    }
+                }
+            }
+        }
+    }
+}

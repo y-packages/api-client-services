@@ -1,0 +1,167 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "featureflags:v1",
+    "name": "featureflags",
+    "canonicalName": "FeatureFlags",
+    "version": "v1",
+    "title": "YakNet Feature Flags & A/B Experiment API",
+    "description": "Tutarlı SHA-256 yüzdelik açılım, özellik kural hedefleme ve A/B testi anlamlılık hesaplayıcısı.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/flags/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "FlagEvaluateRequest": {
+            "id": "FlagEvaluateRequest",
+            "type": "object",
+            "properties": {
+                "flag_key": {
+                    "type": "string"
+                },
+                "subject_id": {
+                    "type": "string"
+                },
+                "rollout_percent": {
+                    "type": "integer"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "attributes": {
+                    "type": "object"
+                },
+                "rules": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "FlagEvaluateResponse": {
+            "id": "FlagEvaluateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "flag_key": {
+                    "type": "string"
+                },
+                "subject_id": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "reason": {
+                    "type": "string"
+                },
+                "bucket": {
+                    "type": "integer"
+                },
+                "rollout_percent": {
+                    "type": "integer"
+                }
+            }
+        },
+        "ExperimentSignificanceRequest": {
+            "id": "ExperimentSignificanceRequest",
+            "type": "object",
+            "properties": {
+                "control_visitors": {
+                    "type": "integer"
+                },
+                "control_conversions": {
+                    "type": "integer"
+                },
+                "variant_visitors": {
+                    "type": "integer"
+                },
+                "variant_conversions": {
+                    "type": "integer"
+                },
+                "confidence_level": {
+                    "type": "integer"
+                }
+            }
+        },
+        "ExperimentSignificanceResponse": {
+            "id": "ExperimentSignificanceResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "control_rate_percent": {
+                    "type": "number"
+                },
+                "variant_rate_percent": {
+                    "type": "number"
+                },
+                "relative_uplift_percent": {
+                    "type": "number"
+                },
+                "z_score": {
+                    "type": "number"
+                },
+                "p_value": {
+                    "type": "number"
+                },
+                "confidence_level": {
+                    "type": "integer"
+                },
+                "is_significant": {
+                    "type": "boolean"
+                },
+                "winner": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "flags": {
+            "methods": {
+                "evaluate": {
+                    "id": "featureflags.flags.evaluate",
+                    "path": "evaluate",
+                    "httpMethod": "POST",
+                    "description": "Kullanıcı kimliği ve kural setine göre özellik bayrağını değerlendirir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "FlagEvaluateRequest"
+                    },
+                    "response": {
+                        "$ref": "FlagEvaluateResponse"
+                    }
+                },
+                "experiment": {
+                    "id": "featureflags.flags.experiment",
+                    "path": "experiment",
+                    "httpMethod": "POST",
+                    "description": "A/B testi dönüşüm oranları için Z-testi ve istatistiksel anlamlılık hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ExperimentSignificanceRequest"
+                    },
+                    "response": {
+                        "$ref": "ExperimentSignificanceResponse"
+                    }
+                }
+            }
+        }
+    }
+}

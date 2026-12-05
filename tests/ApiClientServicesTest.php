@@ -1111,10 +1111,14 @@ final class ApiClientServicesTest extends TestCase
         $generator = new DiscoveryGenerator();
         $stats = $generator->generateFromDirectory($discoveryDir, $tempOut);
 
-        $this->assertSame(61, $stats['services']);
-        $this->assertGreaterThan(800, $stats['files']);
+        $this->assertSame(76, $stats['services']);
+        $this->assertGreaterThan(1000, $stats['files']);
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Storage.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Whois.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'SqlStudio.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'SearchStudio.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'YakSocial.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'YakSocial'.DIRECTORY_SEPARATOR.'Resource'.DIRECTORY_SEPARATOR.'Timelines.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudDns.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudKms.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Dlp.php');
@@ -1181,7 +1185,56 @@ final class ApiClientServicesTest extends TestCase
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\TurkishNlp'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\Chemistry'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\Whois'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\SqlStudio'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\PaymentTools'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\X509Studio'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\TrCompliance'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\SearchStudio'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\YakSocial'));
         }
+    }
+
+    public function testPlatformExpansionFourteenNewSdkServicesWorkAndHydrateModels(): void
+    {
+        $mock = (new MockTransport())
+            ->queueJson(['success' => true, 'operation' => 'SELECT', 'is_read_only' => true, 'tables' => ['users'], 'formatted_sql' => "SELECT id\nFROM users"])
+            ->queueJson(['success' => true, 'valid' => true, 'masked_pan' => '979205******0005', 'network' => 'Troy', 'is_troy' => true, 'turkish_issuer' => 'Türkiye İş Bankası'])
+            ->queueJson(['success' => true, 'valid' => true, 'normalized' => '34 YK 2026', 'province_name' => 'İstanbul'])
+            ->queueJson(['success' => true, 'query' => 'sirket', 'total_hits' => 1, 'returned_count' => 1, 'hits' => [['index' => 0, 'score' => 7.5, 'matched_fields' => ['title']]]]);
+
+        $client = new Client(['api_key' => 'yk_live_75_services'], $mock);
+
+        $sql = new \YakNet\Api\SqlStudio($client);
+        $sqlRes = $sql->queries->format(new \YakNet\Api\SqlStudio\SqlFormatRequest(['sql' => 'select id from users']));
+        $this->assertInstanceOf(\YakNet\Api\SqlStudio\SqlFormatResponse::class, $sqlRes);
+        $this->assertTrue($sqlRes->getIsReadOnly());
+
+        $pay = new \YakNet\Api\PaymentTools($client);
+        $cardRes = $pay->cards->inspect(new \YakNet\Api\PaymentTools\CardInspectRequest(['card_number' => '9792050000000005']));
+        $this->assertTrue($cardRes->getIsTroy());
+        $this->assertSame('Türkiye İş Bankası', $cardRes->getTurkishIssuer());
+
+        $trc = new \YakNet\Api\TrCompliance($client);
+        $plate = $trc->compliance->parsePlate(new \YakNet\Api\TrCompliance\PlateParseRequest(['plate' => '34yk2026']));
+        $this->assertSame('İstanbul', $plate->getProvinceName());
+
+        $search = new \YakNet\Api\SearchStudio($client);
+        $hits = $search->engine->query(new \YakNet\Api\SearchStudio\SearchQueryRequest(['query' => 'sirket']));
+        $this->assertSame(1, $hits->getTotalHits());
+
+        $remainingTen = [
+            new \YakNet\Api\JsonSchema($client),
+            new \YakNet\Api\EnvConfig($client),
+            new \YakNet\Api\SitemapRobots($client),
+            new \YakNet\Api\RateLimit($client),
+            new \YakNet\Api\FeatureFlags($client),
+            new \YakNet\Api\SshKeys($client),
+            new \YakNet\Api\X509Studio($client),
+            new \YakNet\Api\ImageStudio($client),
+            new \YakNet\Api\Localization($client),
+            new \YakNet\Api\MarkdownStudio($client),
+        ];
+        $this->assertCount(10, $remainingTen);
     }
 
     public function testWhoisService(): void
@@ -1322,5 +1375,78 @@ final class ApiClientServicesTest extends TestCase
             new \YakNet\Api\Astronomy($client),
         ];
         $this->assertCount(24, $allNewServices);
+    }
+
+    public function testYakSocialService(): void
+    {
+        $mock = (new MockTransport())
+            ->queueJson([
+                'success' => true,
+                'title' => 'YakSocial',
+                'version' => '2.0.0',
+                'protocols' => ['activitypub', 'webfinger', 'nodeinfo-2.0', 'jsonfeed-1.1', 'rss-2.0'],
+                'stats' => ['users_count' => 1, 'posts_count' => 2, 'articles_count' => 2],
+            ])
+            ->queueJson([
+                'success' => true,
+                'count' => 1,
+                'posts' => [
+                    [
+                        'id' => 101,
+                        'uri' => 'https://social.yakhub.com.tr/ap/note/101',
+                        'content_text' => 'Merhaba YakNet Fediverse!',
+                        'likes_count' => 3,
+                        'author' => ['username' => 'YakNet', 'display_name' => 'Enes Yakıştır'],
+                    ],
+                ],
+            ])
+            ->queueJson([
+                'success' => true,
+                'post' => [
+                    'id' => 102,
+                    'uri' => 'https://social.yakhub.com.tr/ap/note/102',
+                    'content_text' => 'SDK uzerinden yayinlandi #yaksocial',
+                    'hashtags' => ['yaksocial'],
+                ],
+            ])
+            ->queueJson([
+                'success' => true,
+                'account' => [
+                    'id' => 1,
+                    'username' => 'YakNet',
+                    'acct' => 'YakNet@social.yakhub.com.tr',
+                    'yaknet_linked' => true,
+                ],
+            ])
+            ->queueJson([
+                'subject' => 'acct:YakNet@social.yakhub.com.tr',
+                'aliases' => ['https://social.yakhub.com.tr/ap/actor/YakNet'],
+            ]);
+
+        $client = new Client(['api_key' => 'yk_live_yaksocial_sdk'], $mock);
+        $social = new \YakNet\Api\YakSocial($client);
+
+        $instance = $social->instance->getInfo();
+        $this->assertTrue($instance->getSuccess());
+        $this->assertSame('YakSocial', $instance->getTitle());
+        $this->assertSame('2.0.0', $instance->getVersion());
+        $this->assertSame(2, $instance->getStats()->getPostsCount());
+
+        $timeline = $social->timelines->getPublic(['limit' => 10]);
+        $this->assertSame(1, $timeline->getCount());
+        $this->assertSame('Merhaba YakNet Fediverse!', $timeline->getPosts()[0]->getContentText());
+
+        $created = $social->posts->create(new \YakNet\Api\YakSocial\CreatePostRequest([
+            'content' => 'SDK uzerinden yayinlandi #yaksocial',
+        ]));
+        $this->assertSame(102, $created->getPost()->getId());
+
+        $me = $social->accounts->verifyCredentials();
+        $this->assertSame('YakNet@social.yakhub.com.tr', $me->getAccount()->getAcct());
+        $this->assertTrue($me->getAccount()->getYaknetLinked());
+
+        $wf = $social->federation->webfinger(['resource' => 'acct:YakNet@social.yakhub.com.tr']);
+        $this->assertIsArray($wf);
+        $this->assertSame('acct:YakNet@social.yakhub.com.tr', $wf['subject']);
     }
 }

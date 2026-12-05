@@ -1,0 +1,134 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "localization:v1",
+    "name": "localization",
+    "canonicalName": "Localization",
+    "version": "v1",
+    "title": "YakNet i18n Localization Audit API",
+    "description": "Çeviri dosyaları arasında anahtar kapsama oranı ve yer tutucu değişken tutarlılığı denetimi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/i18n/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "I18nAuditRequest": {
+            "id": "I18nAuditRequest",
+            "type": "object",
+            "properties": {
+                "source": {
+                    "type": "object"
+                },
+                "target": {
+                    "type": "object"
+                }
+            }
+        },
+        "I18nAuditResponse": {
+            "id": "I18nAuditResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "source_keys_count": {
+                    "type": "integer"
+                },
+                "target_keys_count": {
+                    "type": "integer"
+                },
+                "coverage_percent": {
+                    "type": "number"
+                },
+                "missing_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "extra_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "placeholder_mismatches": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "I18nFlattenRequest": {
+            "id": "I18nFlattenRequest",
+            "type": "object",
+            "properties": {
+                "messages": {
+                    "type": "object"
+                },
+                "sort_keys": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "I18nFlattenResponse": {
+            "id": "I18nFlattenResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "flattened": {
+                    "type": "object"
+                }
+            }
+        }
+    },
+    "resources": {
+        "translations": {
+            "methods": {
+                "audit": {
+                    "id": "localization.translations.audit",
+                    "path": "audit",
+                    "httpMethod": "POST",
+                    "description": "Kaynak ve hedef dil sözlüklerini eksiklik ve değişken uyuşmazlığına karşı denetler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "I18nAuditRequest"
+                    },
+                    "response": {
+                        "$ref": "I18nAuditResponse"
+                    }
+                },
+                "flatten": {
+                    "id": "localization.translations.flatten",
+                    "path": "flatten",
+                    "httpMethod": "POST",
+                    "description": "İç içe JSON çeviri nesnesini noktalı düz sözlüğe dönüştürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "I18nFlattenRequest"
+                    },
+                    "response": {
+                        "$ref": "I18nFlattenResponse"
+                    }
+                }
+            }
+        }
+    }
+}

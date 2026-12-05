@@ -1,0 +1,225 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "sqlstudio:v1",
+    "name": "sqlstudio",
+    "canonicalName": "SqlStudio",
+    "version": "v1",
+    "title": "YakNet SQL Studio API",
+    "description": "SQL biçimlendirme, güvenlik/performans denetimi ve parametreli SELECT sorgu oluşturucu.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/sql/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SqlFormatRequest": {
+            "id": "SqlFormatRequest",
+            "type": "object",
+            "properties": {
+                "sql": {
+                    "type": "string"
+                },
+                "uppercase_keywords": {
+                    "type": "boolean"
+                },
+                "strip_comments": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SqlFormatResponse": {
+            "id": "SqlFormatResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "operation": {
+                    "type": "string"
+                },
+                "is_read_only": {
+                    "type": "boolean"
+                },
+                "tables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "named_parameters": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "positional_parameters_count": {
+                    "type": "integer"
+                },
+                "formatted_sql": {
+                    "type": "string"
+                }
+            }
+        },
+        "SqlLintRequest": {
+            "id": "SqlLintRequest",
+            "type": "object",
+            "properties": {
+                "sql": {
+                    "type": "string"
+                }
+            }
+        },
+        "SqlLintFinding": {
+            "id": "SqlLintFinding",
+            "type": "object",
+            "properties": {
+                "rule": {
+                    "type": "string"
+                },
+                "severity": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "SqlLintResponse": {
+            "id": "SqlLintResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "score": {
+                    "type": "integer"
+                },
+                "safe": {
+                    "type": "boolean"
+                },
+                "findings_count": {
+                    "type": "integer"
+                },
+                "findings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "SqlLintFinding"
+                    }
+                }
+            }
+        },
+        "SqlBuildRequest": {
+            "id": "SqlBuildRequest",
+            "type": "object",
+            "properties": {
+                "table": {
+                    "type": "string"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "where": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "order_by": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "dialect": {
+                    "type": "string"
+                }
+            }
+        },
+        "SqlBuildResponse": {
+            "id": "SqlBuildResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "dialect": {
+                    "type": "string"
+                },
+                "sql": {
+                    "type": "string"
+                },
+                "bindings": {
+                    "type": "array",
+                    "items": {
+                        "type": "any"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "queries": {
+            "methods": {
+                "format": {
+                    "id": "sqlstudio.queries.format",
+                    "path": "format",
+                    "httpMethod": "POST",
+                    "description": "SQL sorgusunu biçimlendirir, tablo ve parametre listesini çıkarır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SqlFormatRequest"
+                    },
+                    "response": {
+                        "$ref": "SqlFormatResponse"
+                    }
+                },
+                "lint": {
+                    "id": "sqlstudio.queries.lint",
+                    "path": "lint",
+                    "httpMethod": "POST",
+                    "description": "SQL sorgusunu güvenlik ve performans kurallarına göre denetler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SqlLintRequest"
+                    },
+                    "response": {
+                        "$ref": "SqlLintResponse"
+                    }
+                },
+                "build": {
+                    "id": "sqlstudio.queries.build",
+                    "path": "build",
+                    "httpMethod": "POST",
+                    "description": "Güvenli parametreli SELECT SQL sorgusu üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SqlBuildRequest"
+                    },
+                    "response": {
+                        "$ref": "SqlBuildResponse"
+                    }
+                }
+            }
+        }
+    }
+}

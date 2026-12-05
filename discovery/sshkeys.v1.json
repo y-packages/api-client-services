@@ -1,0 +1,189 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "sshkeys:v1",
+    "name": "sshkeys",
+    "canonicalName": "SshKeys",
+    "version": "v1",
+    "title": "YakNet SSH Key Inspector & Keygen API",
+    "description": "OpenSSH anahtar çözümleme, SHA256 parmak izi, Ed25519/RSA2048 anahtar çifti ve authorized_keys üretimi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/ssh/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SshInspectRequest": {
+            "id": "SshInspectRequest",
+            "type": "object",
+            "properties": {
+                "public_key": {
+                    "type": "string"
+                }
+            }
+        },
+        "SshInspectResponse": {
+            "id": "SshInspectResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "bits": {
+                    "type": "integer"
+                },
+                "strength": {
+                    "type": "string"
+                },
+                "fingerprint_sha256": {
+                    "type": "string"
+                },
+                "fingerprint_md5": {
+                    "type": "string"
+                },
+                "comment": {
+                    "type": "string"
+                }
+            }
+        },
+        "SshKeypairRequest": {
+            "id": "SshKeypairRequest",
+            "type": "object",
+            "properties": {
+                "algorithm": {
+                    "type": "string"
+                },
+                "comment": {
+                    "type": "string"
+                }
+            }
+        },
+        "SshKeypairResponse": {
+            "id": "SshKeypairResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "bits": {
+                    "type": "integer"
+                },
+                "public_key": {
+                    "type": "string"
+                },
+                "private_key_pem": {
+                    "type": "string"
+                },
+                "fingerprint_sha256": {
+                    "type": "string"
+                },
+                "stored_on_server": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SshAuthorizedKeysRequest": {
+            "id": "SshAuthorizedKeysRequest",
+            "type": "object",
+            "properties": {
+                "public_key": {
+                    "type": "string"
+                },
+                "from_ips": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "forced_command": {
+                    "type": "string"
+                },
+                "restrict": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "SshAuthorizedKeysResponse": {
+            "id": "SshAuthorizedKeysResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "authorized_keys_line": {
+                    "type": "string"
+                },
+                "options_applied": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "keys": {
+            "methods": {
+                "inspect": {
+                    "id": "sshkeys.keys.inspect",
+                    "path": "inspect",
+                    "httpMethod": "POST",
+                    "description": "OpenSSH ortak anahtarının parmak izini, bit uzunluğunu ve güvenlik gücünü hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SshInspectRequest"
+                    },
+                    "response": {
+                        "$ref": "SshInspectResponse"
+                    }
+                },
+                "generateKeypair": {
+                    "id": "sshkeys.keys.generateKeypair",
+                    "path": "keypair",
+                    "httpMethod": "POST",
+                    "description": "Ed25519 veya RSA2048 OpenSSH anahtar çifti üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SshKeypairRequest"
+                    },
+                    "response": {
+                        "$ref": "SshKeypairResponse"
+                    }
+                },
+                "buildAuthorizedKeys": {
+                    "id": "sshkeys.keys.buildAuthorizedKeys",
+                    "path": "authorized-keys",
+                    "httpMethod": "POST",
+                    "description": "Sıkılaştırılmış .ssh/authorized_keys satırı üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SshAuthorizedKeysRequest"
+                    },
+                    "response": {
+                        "$ref": "SshAuthorizedKeysResponse"
+                    }
+                }
+            }
+        }
+    }
+}

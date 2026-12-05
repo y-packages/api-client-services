@@ -1,0 +1,195 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "trcompliance:v1",
+    "name": "trcompliance",
+    "canonicalName": "TrCompliance",
+    "version": "v1",
+    "title": "YakNet Turkiye Compliance & Official Identifiers API",
+    "description": "TR plaka analizi, YKN/MERSİS/KEP/Pasaport format doğrulama ve 6698 sayılı KVKK metin denetimi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/tr-compliance/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "PlateParseRequest": {
+            "id": "PlateParseRequest",
+            "type": "object",
+            "properties": {
+                "plate": {
+                    "type": "string"
+                }
+            }
+        },
+        "PlateParseResponse": {
+            "id": "PlateParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "normalized": {
+                    "type": "string"
+                },
+                "compact": {
+                    "type": "string"
+                },
+                "province_code": {
+                    "type": "string"
+                },
+                "province_name": {
+                    "type": "string"
+                },
+                "series_letters": {
+                    "type": "string"
+                },
+                "number_part": {
+                    "type": "string"
+                },
+                "series_type": {
+                    "type": "string"
+                }
+            }
+        },
+        "OfficialIdValidateRequest": {
+            "id": "OfficialIdValidateRequest",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "string"
+                }
+            }
+        },
+        "OfficialIdValidateResponse": {
+            "id": "OfficialIdValidateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                },
+                "normalized": {
+                    "type": "string"
+                },
+                "embedded_vkn": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "KvkkAuditRequest": {
+            "id": "KvkkAuditRequest",
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string"
+                },
+                "company_name": {
+                    "type": "string"
+                },
+                "contact_email": {
+                    "type": "string"
+                }
+            }
+        },
+        "KvkkAuditResponse": {
+            "id": "KvkkAuditResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "compliance_score": {
+                    "type": "integer"
+                },
+                "compliant": {
+                    "type": "boolean"
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "missing_clauses": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "recommended_clause_template": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "compliance": {
+            "methods": {
+                "parsePlate": {
+                    "id": "trcompliance.compliance.parsePlate",
+                    "path": "plate-parse",
+                    "httpMethod": "POST",
+                    "description": "Türkiye araç plakasını çözümler ve il/seri tipini tespit eder.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "PlateParseRequest"
+                    },
+                    "response": {
+                        "$ref": "PlateParseResponse"
+                    }
+                },
+                "validateOfficialId": {
+                    "id": "trcompliance.compliance.validateOfficialId",
+                    "path": "ids-validate",
+                    "httpMethod": "POST",
+                    "description": "YKN, MERSİS, KEP veya Türk Pasaport numarası biçimini doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "OfficialIdValidateRequest"
+                    },
+                    "response": {
+                        "$ref": "OfficialIdValidateResponse"
+                    }
+                },
+                "auditKvkk": {
+                    "id": "trcompliance.compliance.auditKvkk",
+                    "path": "kvkk-audit",
+                    "httpMethod": "POST",
+                    "description": "Aydınlatma metnini 6698 sayılı KVKK zorunlu unsurlarına göre puanlar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "KvkkAuditRequest"
+                    },
+                    "response": {
+                        "$ref": "KvkkAuditResponse"
+                    }
+                }
+            }
+        }
+    }
+}

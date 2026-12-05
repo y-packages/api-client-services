@@ -1,0 +1,189 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "ratelimit:v1",
+    "name": "ratelimit",
+    "canonicalName": "RateLimit",
+    "version": "v1",
+    "title": "YakNet Cloud Rate Limiter API",
+    "description": "Proje izoleli atomik hız sınırlama (consume, status, reset) ve HTTP RateLimit başlık üreticisi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/ratelimit/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "RateLimitConsumeRequest": {
+            "id": "RateLimitConsumeRequest",
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "window_seconds": {
+                    "type": "integer"
+                },
+                "cost": {
+                    "type": "integer"
+                }
+            }
+        },
+        "RateLimitConsumeResponse": {
+            "id": "RateLimitConsumeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "allowed": {
+                    "type": "boolean"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "used": {
+                    "type": "integer"
+                },
+                "remaining": {
+                    "type": "integer"
+                },
+                "window_seconds": {
+                    "type": "integer"
+                },
+                "reset_in_seconds": {
+                    "type": "integer"
+                },
+                "retry_after_seconds": {
+                    "type": "integer"
+                },
+                "headers": {
+                    "type": "object"
+                }
+            }
+        },
+        "RateLimitStatusResponse": {
+            "id": "RateLimitStatusResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "used": {
+                    "type": "integer"
+                },
+                "remaining": {
+                    "type": "integer"
+                },
+                "window_seconds": {
+                    "type": "integer"
+                },
+                "reset_in_seconds": {
+                    "type": "integer"
+                }
+            }
+        },
+        "RateLimitResetResponse": {
+            "id": "RateLimitResetResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "reset": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "resources": {
+        "buckets": {
+            "methods": {
+                "consume": {
+                    "id": "ratelimit.buckets.consume",
+                    "path": "consume",
+                    "httpMethod": "POST",
+                    "description": "Anahtar için kota tüketir ve kalan limiti döndürür.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "RateLimitConsumeRequest"
+                    },
+                    "response": {
+                        "$ref": "RateLimitConsumeResponse"
+                    }
+                },
+                "status": {
+                    "id": "ratelimit.buckets.status",
+                    "path": "status",
+                    "httpMethod": "GET",
+                    "description": "Token harcamadan mevcut kota durumunu sorgular.",
+                    "parameters": {
+                        "key": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true
+                        },
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        },
+                        "window_seconds": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "RateLimitStatusResponse"
+                    }
+                },
+                "reset": {
+                    "id": "ratelimit.buckets.reset",
+                    "path": "reset",
+                    "httpMethod": "DELETE",
+                    "description": "Belirtilen anahtarın hız sınırı sayacını sıfırlar.",
+                    "parameters": {
+                        "key": {
+                            "type": "string",
+                            "location": "query",
+                            "required": true
+                        },
+                        "window_seconds": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false
+                        }
+                    },
+                    "response": {
+                        "$ref": "RateLimitResetResponse"
+                    }
+                }
+            }
+        }
+    }
+}

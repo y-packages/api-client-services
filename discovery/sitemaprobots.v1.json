@@ -1,0 +1,195 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "sitemaprobots:v1",
+    "name": "sitemaprobots",
+    "canonicalName": "SitemapRobots",
+    "version": "v1",
+    "title": "YakNet Sitemap, robots.txt & SEO Crawl Studio API",
+    "description": "XML Sitemap oluşturma, robots.txt bot kural simülasyonu ve çevrimdışı HTML SEO denetimi.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/seo-crawl/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "SitemapGenerateRequest": {
+            "id": "SitemapGenerateRequest",
+            "type": "object",
+            "properties": {
+                "urls": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "SitemapGenerateResponse": {
+            "id": "SitemapGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "url_count": {
+                    "type": "integer"
+                },
+                "bytes": {
+                    "type": "integer"
+                },
+                "xml": {
+                    "type": "string"
+                }
+            }
+        },
+        "RobotsEvaluateRequest": {
+            "id": "RobotsEvaluateRequest",
+            "type": "object",
+            "properties": {
+                "robots_txt": {
+                    "type": "string"
+                },
+                "path": {
+                    "type": "string"
+                },
+                "user_agent": {
+                    "type": "string"
+                }
+            }
+        },
+        "RobotsEvaluateResponse": {
+            "id": "RobotsEvaluateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "user_agent": {
+                    "type": "string"
+                },
+                "path": {
+                    "type": "string"
+                },
+                "allowed": {
+                    "type": "boolean"
+                },
+                "matched_rule": {
+                    "type": "object"
+                },
+                "sitemaps": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "SeoHtmlAuditRequest": {
+            "id": "SeoHtmlAuditRequest",
+            "type": "object",
+            "properties": {
+                "html": {
+                    "type": "string"
+                }
+            }
+        },
+        "SeoHtmlAuditResponse": {
+            "id": "SeoHtmlAuditResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "score": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "title_length": {
+                    "type": "integer"
+                },
+                "meta_description": {
+                    "type": "string"
+                },
+                "meta_description_length": {
+                    "type": "integer"
+                },
+                "h1_count": {
+                    "type": "integer"
+                },
+                "has_canonical": {
+                    "type": "boolean"
+                },
+                "has_viewport": {
+                    "type": "boolean"
+                },
+                "has_open_graph": {
+                    "type": "boolean"
+                },
+                "issues": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "crawler": {
+            "methods": {
+                "sitemap": {
+                    "id": "sitemaprobots.crawler.sitemap",
+                    "path": "sitemap",
+                    "httpMethod": "POST",
+                    "description": "URL listesinden geçerli sitemap.xml belgesi oluşturur.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SitemapGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "SitemapGenerateResponse"
+                    }
+                },
+                "robots": {
+                    "id": "sitemaprobots.crawler.robots",
+                    "path": "robots",
+                    "httpMethod": "POST",
+                    "description": "Belirli bir bot ve yol için robots.txt erişim iznini simüle eder.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "RobotsEvaluateRequest"
+                    },
+                    "response": {
+                        "$ref": "RobotsEvaluateResponse"
+                    }
+                },
+                "auditHtml": {
+                    "id": "sitemaprobots.crawler.auditHtml",
+                    "path": "audit-html",
+                    "httpMethod": "POST",
+                    "description": "HTML belgesinin başlık, meta, canonical ve OpenGraph SEO puanını hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SeoHtmlAuditRequest"
+                    },
+                    "response": {
+                        "$ref": "SeoHtmlAuditResponse"
+                    }
+                }
+            }
+        }
+    }
+}

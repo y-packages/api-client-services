@@ -1,0 +1,207 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "envconfig:v1",
+    "name": "envconfig",
+    "canonicalName": "EnvConfig",
+    "version": "v1",
+    "title": "YakNet .env & Configuration Studio API",
+    "description": ".env dosyalarını ayrıştırma, gizli anahtarları maskeleme, .env fark analizi ve güvenli şablon oluşturma.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/env/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "EnvParseRequest": {
+            "id": "EnvParseRequest",
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "mask_secrets": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "EnvEntry": {
+            "id": "EnvEntry",
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "string"
+                },
+                "is_secret": {
+                    "type": "boolean"
+                },
+                "is_empty": {
+                    "type": "boolean"
+                },
+                "line": {
+                    "type": "integer"
+                }
+            }
+        },
+        "EnvParseResponse": {
+            "id": "EnvParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "warnings_count": {
+                    "type": "integer"
+                },
+                "entries": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "EnvEntry"
+                    }
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "EnvDiffRequest": {
+            "id": "EnvDiffRequest",
+            "type": "object",
+            "properties": {
+                "template_content": {
+                    "type": "string"
+                },
+                "target_content": {
+                    "type": "string"
+                }
+            }
+        },
+        "EnvDiffResponse": {
+            "id": "EnvDiffResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "in_sync": {
+                    "type": "boolean"
+                },
+                "missing_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "extra_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "empty_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "changed_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "EnvGenerateRequest": {
+            "id": "EnvGenerateRequest",
+            "type": "object",
+            "properties": {
+                "variables": {
+                    "type": "object"
+                },
+                "as_example": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "EnvGenerateResponse": {
+            "id": "EnvGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "content": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "files": {
+            "methods": {
+                "parse": {
+                    "id": "envconfig.files.parse",
+                    "path": "parse",
+                    "httpMethod": "POST",
+                    "description": ".env içeriğini ayrıştırır, gizli anahtarları tespit edip opsiyonel maskeler.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "EnvParseRequest"
+                    },
+                    "response": {
+                        "$ref": "EnvParseResponse"
+                    }
+                },
+                "diff": {
+                    "id": "envconfig.files.diff",
+                    "path": "diff",
+                    "httpMethod": "POST",
+                    "description": ".env.example ve hedef .env dosyaları arasındaki eksik veya boş değişkenleri bulur.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "EnvDiffRequest"
+                    },
+                    "response": {
+                        "$ref": "EnvDiffResponse"
+                    }
+                },
+                "generate": {
+                    "id": "envconfig.files.generate",
+                    "path": "generate",
+                    "httpMethod": "POST",
+                    "description": "Anahtar-değer çiftlerinden geçerli .env veya .env.example çıktısı üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "EnvGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "EnvGenerateResponse"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,210 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "x509studio:v1",
+    "name": "x509studio",
+    "canonicalName": "X509Studio",
+    "version": "v1",
+    "title": "YakNet X.509 SSL/TLS & CSR Studio API",
+    "description": "PEM X.509 sertifika ayrıştırma, geliştirme için self-signed sertifika ve PKCS#10 CSR oluşturucu.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/x509/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "X509ParseRequest": {
+            "id": "X509ParseRequest",
+            "type": "object",
+            "properties": {
+                "pem": {
+                    "type": "string"
+                }
+            }
+        },
+        "X509ParseResponse": {
+            "id": "X509ParseResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "subject": {
+                    "type": "object"
+                },
+                "issuer": {
+                    "type": "object"
+                },
+                "serial_number_hex": {
+                    "type": "string"
+                },
+                "signature_type": {
+                    "type": "string"
+                },
+                "valid_from": {
+                    "type": "string"
+                },
+                "valid_to": {
+                    "type": "string"
+                },
+                "is_expired": {
+                    "type": "boolean"
+                },
+                "days_remaining": {
+                    "type": "integer"
+                },
+                "is_self_signed": {
+                    "type": "boolean"
+                },
+                "subject_alt_names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "sha256_fingerprint": {
+                    "type": "string"
+                }
+            }
+        },
+        "X509SelfSignedRequest": {
+            "id": "X509SelfSignedRequest",
+            "type": "object",
+            "properties": {
+                "common_name": {
+                    "type": "string"
+                },
+                "organization": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "days": {
+                    "type": "integer"
+                }
+            }
+        },
+        "X509SelfSignedResponse": {
+            "id": "X509SelfSignedResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "common_name": {
+                    "type": "string"
+                },
+                "days_valid": {
+                    "type": "integer"
+                },
+                "certificate_pem": {
+                    "type": "string"
+                },
+                "private_key_pem": {
+                    "type": "string"
+                },
+                "sha256_fingerprint": {
+                    "type": "string"
+                },
+                "stored_on_server": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "X509CsrRequest": {
+            "id": "X509CsrRequest",
+            "type": "object",
+            "properties": {
+                "common_name": {
+                    "type": "string"
+                },
+                "organization": {
+                    "type": "string"
+                },
+                "locality": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                }
+            }
+        },
+        "X509CsrResponse": {
+            "id": "X509CsrResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "common_name": {
+                    "type": "string"
+                },
+                "csr_pem": {
+                    "type": "string"
+                },
+                "private_key_pem": {
+                    "type": "string"
+                },
+                "stored_on_server": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "resources": {
+        "certificates": {
+            "methods": {
+                "parse": {
+                    "id": "x509studio.certificates.parse",
+                    "path": "parse-cert",
+                    "httpMethod": "POST",
+                    "description": "PEM biçimli X.509 SSL sertifikasının tüm alanlarını ayrıştırır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "X509ParseRequest"
+                    },
+                    "response": {
+                        "$ref": "X509ParseResponse"
+                    }
+                },
+                "generateSelfSigned": {
+                    "id": "x509studio.certificates.generateSelfSigned",
+                    "path": "generate-self-signed",
+                    "httpMethod": "POST",
+                    "description": "Geliştirme ortamı için kendinden imzalı X.509 sertifika ve özel anahtar üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "X509SelfSignedRequest"
+                    },
+                    "response": {
+                        "$ref": "X509SelfSignedResponse"
+                    }
+                },
+                "generateCsr": {
+                    "id": "x509studio.certificates.generateCsr",
+                    "path": "generate-csr",
+                    "httpMethod": "POST",
+                    "description": "PKCS#10 Certificate Signing Request (CSR) ve özel anahtar üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "X509CsrRequest"
+                    },
+                    "response": {
+                        "$ref": "X509CsrResponse"
+                    }
+                }
+            }
+        }
+    }
+}
