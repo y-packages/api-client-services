@@ -10,7 +10,7 @@
 
 ---
 
-## Desteklenen Bulut Servisleri (76 Servis, 1.041 PHP Sınıfı, `src/` Altında 160 Öğe)
+## Desteklenen Bulut Servisleri (81 Servis, 1.080 PHP Sınıfı, `src/` Altında 170 Öğe)
 
 | Servis Sınıfı | Açıklama | Kaynaklar (Resources) |
 | :--- | :--- | :--- |
@@ -90,20 +90,25 @@
 | `YakNet\Api\Localization` | Çok dilli i18n çeviri kapsaması, değişken tutarlılığı denetimi ve noktalı sözlük düzleştirici | `$localization->translations` |
 | `YakNet\Api\MarkdownStudio` | YAML Frontmatter ayıklama, Türkçe slug TOC ağacı üretimi ve bağlantı güvenlik denetimi | `$markdownstudio->documents` |
 | `YakNet\Api\SearchStudio` | Türkçe katlamalı tam metin arama, Levenshtein yazım hatası toleransı ve öneri motoru | `$searchstudio->engine` |
+| `YakNet\Api\PdfDocs` | TR KDV/tevkifat hesaplı A4 fatura HTML, doğrulama kodlu makbuz ve vektörel SVG sertifika motoru | `$pdfdocs->docs` |
+| `YakNet\Api\CryptoHash` | Argon2id/Bcrypt/PBKDF2/BLAKE2b özetleme, webhook HMAC imzalama ve SHA-256 Merkle Tree kanıt motoru | `$cryptohash->toolkit` |
+| `YakNet\Api\DataCleaner` | JSON/CSV sütun profilleme, Türkçe katlamalı tekilleştirme (dedup) ve KVKK PII maskeleme | `$datacleaner->records` |
+| `YakNet\Api\GraphAnalytics` | Ağırlıklı ağlarda Dijkstra en kısa yol, Kahn DAG topolojik sıralama/döngü tespiti ve merkezilik | `$graph->algorithms` |
+| `YakNet\Api\HttpSecurity` | Content-Security-Policy (CSP) oluşturucu (Nginx/Apache kuralları) ve HTTP güvenlik başlığı puanlayıcı | `$httpsec->headers` |
 
 ---
 
 ## Kurulum
 
 ### Standart Kurulum (Önerilen — Tek İkili Dosya, 0 Disk Yükü)
-Composer varsayılan olarak 1.041 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~494 KB) ve IDE stubs tanımlarını indirir:
+Composer varsayılan olarak 1.080 kaynak dosyasını tek tek kopyalamak yerine, **YakNet DynLink** tarafından derlenmiş tek bir ikili kütüphaneyi (`dist/api-client-services.ydl` ~513 KB) ve IDE stubs tanımlarını indirir:
 
 ```bash
 composer require yaknet/api-client-services
 ```
 
 ### Ham Kaynak Kod Kurulumu (Geliştirici Modu)
-Eğer ham PHP kaynak kodlarını (`src/` altındaki 160 ana öğeyi / 1.041 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
+Eğer ham PHP kaynak kodlarını (`src/` altındaki 170 ana öğeyi / 1.080 dosyayı) doğrudan diskinize indirmek isterseniz `--prefer-source` parametresini kullanabilirsiniz:
 
 ```bash
 composer require yaknet/api-client-services --prefer-source
@@ -115,7 +120,7 @@ composer require yaknet/api-client-services --prefer-source
 
 Bu SDK, **Google API Client Services** gibi kütüphanelerin binlerce küçük PHP dosyasından dolayı neden olduğu disk darboğazını (özellikle Windows NTFS ve yavaş HDD disklerdeki kopyalama gecikmelerini) çözmek amacıyla **YakNet DynLink** motoru ile donatılmıştır:
 
-1. **Ultra Hızlı Dağıtım:** 1.041 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~494 KB) bulunur.
+1. **Ultra Hızlı Dağıtım:** 1.080 dosya yerine diskte sadece 1 adet sıkıştırılmış `.ydl` ikilisi (~513 KB) bulunur.
 2. **Sıfır Disk I/O & Bellek Akışı:** `bootstrap.php` başlatıcısı ile sınıflar doğrudan bellek sanal dosya sistemi (`ydl://`) üzerinden talep anında (on-demand) yüklenir.
 3. **Eksiksiz IDE Desteği:** `stubs/api-client-services.stub.php` sayesinde PhpStorm, VS Code (Intelephense) ve PHPStan kod tamamlama ve tip güvenliğinden %100 faydalanır.
 4. **Yeniden Derleme:** Kaynak kodda değişiklik yapıldığında tek komutla ikili dosya güncellenir:

@@ -1,0 +1,228 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "graphanalytics:v1",
+    "name": "graphanalytics",
+    "canonicalName": "GraphAnalytics",
+    "version": "v1",
+    "title": "YakNet Graph Analytics, Dijkstra & DAG Sort API",
+    "description": "Ağırlıklı grafiklerde Dijkstra en kısa yol, Kahn DAG topolojik sıralama/döngü tespiti ve ağ merkeziliği motoru.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/graph/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "ShortestPathRequest": {
+            "id": "ShortestPathRequest",
+            "type": "object",
+            "properties": {
+                "nodes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "edges": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "source": {
+                    "type": "string"
+                },
+                "target": {
+                    "type": "string"
+                },
+                "directed": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "ShortestPathResponse": {
+            "id": "ShortestPathResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "reachable": {
+                    "type": "boolean"
+                },
+                "total_cost": {
+                    "type": "number"
+                },
+                "hop_count": {
+                    "type": "integer"
+                },
+                "path": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "TopologicalSortRequest": {
+            "id": "TopologicalSortRequest",
+            "type": "object",
+            "properties": {
+                "nodes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "edges": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "TopologicalSortResponse": {
+            "id": "TopologicalSortResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "is_dag": {
+                    "type": "boolean"
+                },
+                "has_cycle": {
+                    "type": "boolean"
+                },
+                "order": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "execution_levels": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "blocked_nodes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "GraphCentralityRequest": {
+            "id": "GraphCentralityRequest",
+            "type": "object",
+            "properties": {
+                "nodes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "edges": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "directed": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "GraphCentralityResponse": {
+            "id": "GraphCentralityResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "node_count": {
+                    "type": "integer"
+                },
+                "edge_count": {
+                    "type": "integer"
+                },
+                "density": {
+                    "type": "number"
+                },
+                "component_count": {
+                    "type": "integer"
+                },
+                "top_hubs": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "metrics": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "algorithms": {
+            "methods": {
+                "shortestPath": {
+                    "id": "graphanalytics.algorithms.shortestPath",
+                    "path": "shortest-path",
+                    "httpMethod": "POST",
+                    "description": "Dijkstra algoritması ile iki düğüm arasındaki en düşük maliyetli rotayı hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ShortestPathRequest"
+                    },
+                    "response": {
+                        "$ref": "ShortestPathResponse"
+                    }
+                },
+                "topologicalSort": {
+                    "id": "graphanalytics.algorithms.topologicalSort",
+                    "path": "topological-sort",
+                    "httpMethod": "POST",
+                    "description": "Bağımlılık grafiğini topolojik olarak sıralar, paralel katmanları ve döngüleri (cycle) tespit eder.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "TopologicalSortRequest"
+                    },
+                    "response": {
+                        "$ref": "TopologicalSortResponse"
+                    }
+                },
+                "centrality": {
+                    "id": "graphanalytics.algorithms.centrality",
+                    "path": "centrality",
+                    "httpMethod": "POST",
+                    "description": "Derece merkeziliği (degree centrality), ağ yoğunluğu ve bağlı bileşenleri hesaplar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "GraphCentralityRequest"
+                    },
+                    "response": {
+                        "$ref": "GraphCentralityResponse"
+                    }
+                }
+            }
+        }
+    }
+}

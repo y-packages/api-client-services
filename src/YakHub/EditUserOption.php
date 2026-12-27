@@ -32,6 +32,7 @@ class EditUserOption extends Model
     public ?bool $prohibit_login = null;
     public ?bool $restricted = null;
     public ?int $source_id = null;
+    public ?string $type = null;
     public ?string $visibility = null;
     public ?string $website = null;
 
@@ -225,6 +226,18 @@ class EditUserOption extends Model
     public function getSourceId(): ?int
     {
         return $this->source_id;
+    }
+
+    public function setType(?string $type): self
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
     }
 
     public function setVisibility(?string $visibility): self

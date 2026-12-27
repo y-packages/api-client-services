@@ -309,11 +309,29 @@ class Admin extends Resource
     }
 
     /**
+     * List all packages (admin.adminListPackages)
+     *
+     * @opt_param int page
+     * @opt_param int limit
+     * @opt_param string type
+     * @opt_param string q
+     * @param array<string, mixed> $optParams
+     * @return array<string, mixed>
+     */
+    public function adminListPackages(array $optParams = []): array
+    {
+        $params = [];
+        $params = array_merge($params, $optParams);
+
+        return $this->call('adminListPackages', $params);
+    }
+
+    /**
      * List unadopted repositories (admin.adminUnadoptedList)
      *
      * @opt_param int page
      * @opt_param int limit
-     * @opt_param string pattern
+     * @opt_param string query
      * @param array<string, mixed> $optParams
      * @return array<string, mixed>
      */

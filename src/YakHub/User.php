@@ -36,6 +36,7 @@ class User extends Model
     public ?bool $restricted = null;
     public ?int $source_id = null;
     public ?int $starred_repos_count = null;
+    public ?string $type = null;
     public ?string $visibility = null;
     public ?string $website = null;
 
@@ -277,6 +278,18 @@ class User extends Model
     public function getStarredReposCount(): ?int
     {
         return $this->starred_repos_count;
+    }
+
+    public function setType(?string $type): self
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
     }
 
     public function setVisibility(?string $visibility): self

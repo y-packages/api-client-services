@@ -183,13 +183,23 @@ class YakHub extends Service
                         'limit' => ['location' => 'query', 'type' => 'integer', 'required' => false],
                     ],
                 ],
+                'adminListPackages' => [
+                    'path' => 'admin/packages',
+                    'httpMethod' => 'GET',
+                    'parameters' => [
+                        'page' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                        'limit' => ['location' => 'query', 'type' => 'integer', 'required' => false],
+                        'type' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                        'q' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                    ],
+                ],
                 'adminUnadoptedList' => [
                     'path' => 'admin/unadopted',
                     'httpMethod' => 'GET',
                     'parameters' => [
                         'page' => ['location' => 'query', 'type' => 'integer', 'required' => false],
                         'limit' => ['location' => 'query', 'type' => 'integer', 'required' => false],
-                        'pattern' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                        'query' => ['location' => 'query', 'type' => 'string', 'required' => false],
                     ],
                 ],
                 'adminAdoptRepository' => [
@@ -2717,6 +2727,8 @@ class YakHub extends Service
                         'repo' => ['location' => 'path', 'type' => 'string', 'required' => true],
                         'basehead' => ['location' => 'path', 'type' => 'string', 'required' => true],
                         'output' => ['location' => 'query', 'type' => 'string', 'required' => false],
+                        'verification' => ['location' => 'query', 'type' => 'boolean', 'required' => false],
+                        'files' => ['location' => 'query', 'type' => 'boolean', 'required' => false],
                     ],
                 ],
                 'repoGetContentsList' => [
@@ -3055,6 +3067,14 @@ class YakHub extends Service
                 ],
                 'repoCreateKey' => [
                     'path' => 'repos/{owner}/{repo}/keys',
+                    'httpMethod' => 'POST',
+                    'parameters' => [
+                        'owner' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                        'repo' => ['location' => 'path', 'type' => 'string', 'required' => true],
+                    ],
+                ],
+                'repoCreateDeployToken' => [
+                    'path' => 'repos/{owner}/{repo}/keys/tokens',
                     'httpMethod' => 'POST',
                     'parameters' => [
                         'owner' => ['location' => 'path', 'type' => 'string', 'required' => true],

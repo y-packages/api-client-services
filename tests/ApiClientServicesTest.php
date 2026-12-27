@@ -807,6 +807,16 @@ final class ApiClientServicesTest extends TestCase
                         'masked_value' => 'yk_l****99',
                     ],
                 ],
+            ])
+            ->queueJson([
+                ['id' => 1, 'name' => 'yaknet/api-client-services', 'type' => 'composer', 'version' => '1.10.0'],
+            ])
+            ->queueJson([
+                'id' => 77,
+                'title' => 'ci-deploy',
+                'key_type' => 'deploy_token',
+                'token' => 'yk_deploy_secret_123',
+                'read_only' => true,
             ]);
 
         $client = new Client(['api_key' => 'yk_live_test_key'], $mock);
@@ -865,6 +875,23 @@ final class ApiClientServicesTest extends TestCase
         $secrets = $secScan->getSecretsFound();
         $this->assertNotNull($secrets);
         $this->assertSame('generic-api-key', $secrets[0]->getRuleId());
+
+        // 6. Newly synced YakHub routes: adminListPackages & repoCreateDeployToken
+        $packages = $yakhub->admin->adminListPackages(['page' => 1, 'limit' => 20, 'type' => 'composer']);
+        $this->assertIsArray($packages);
+        $this->assertSame('yaknet/api-client-services', $packages[0]['name']);
+
+        $deployToken = $yakhub->repository->repoCreateDeployToken(
+            'yaknet',
+            'yaknet-core',
+            new \YakNet\Api\YakHub\CreateDeployKeyTokenOption([
+                'title' => 'ci-deploy',
+                'read_only' => true,
+            ])
+        );
+        $this->assertInstanceOf(\YakNet\Api\YakHub\DeployKey::class, $deployToken);
+        $this->assertSame('deploy_token', $deployToken->getKeyType());
+        $this->assertSame('yk_deploy_secret_123', $deployToken->getToken());
     }
 
     public function testPoetryService(): void
@@ -1111,14 +1138,19 @@ final class ApiClientServicesTest extends TestCase
         $generator = new DiscoveryGenerator();
         $stats = $generator->generateFromDirectory($discoveryDir, $tempOut);
 
-        $this->assertSame(76, $stats['services']);
-        $this->assertGreaterThan(1000, $stats['files']);
+        $this->assertSame(81, $stats['services']);
+        $this->assertGreaterThan(1060, $stats['files']);
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Storage.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Whois.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'SqlStudio.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'SearchStudio.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'YakSocial.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'YakSocial'.DIRECTORY_SEPARATOR.'Resource'.DIRECTORY_SEPARATOR.'Timelines.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'PdfDocs.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CryptoHash.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'DataCleaner.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'GraphAnalytics.php');
+        $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'HttpSecurity.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudDns.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'CloudKms.php');
         $this->assertFileExists($tempOut.DIRECTORY_SEPARATOR.'Dlp.php');
@@ -1191,6 +1223,11 @@ final class ApiClientServicesTest extends TestCase
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\TrCompliance'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\SearchStudio'));
             $this->assertTrue($inspected->exportTable->has('YakNet\Api\YakSocial'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\PdfDocs'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\CryptoHash'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\DataCleaner'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\GraphAnalytics'));
+            $this->assertTrue($inspected->exportTable->has('YakNet\Api\HttpSecurity'));
         }
     }
 
@@ -1448,5 +1485,62 @@ final class ApiClientServicesTest extends TestCase
         $wf = $social->federation->webfinger(['resource' => 'acct:YakNet@social.yakhub.com.tr']);
         $this->assertIsArray($wf);
         $this->assertSame('acct:YakNet@social.yakhub.com.tr', $wf['subject']);
+    }
+
+    public function testFourNewEightyServiceMilestoneApis(): void
+    {
+        $mock = (new MockTransport())
+            ->queueJson(['success' => true, 'invoice_number' => 'YK-2026-001', 'subtotal' => 1000, 'tax_total' => 200, 'grand_total' => 1200, 'print_ready' => true])
+            ->queueJson(['success' => true, 'leaf_count' => 4, 'tree_depth' => 3, 'merkle_root' => 'abc123root', 'proof_verified' => true])
+            ->queueJson(['success' => true, 'input_count' => 3, 'unique_count' => 2, 'removed_count' => 1])
+            ->queueJson(['success' => true, 'reachable' => true, 'total_cost' => 5, 'hop_count' => 2, 'path' => ['A', 'B', 'D']])
+            ->queueJson(['success' => true, 'header_name' => 'Content-Security-Policy', 'strict_level' => 'high', 'directives_count' => 9])
+            ->queueJson(['success' => true, 'score' => 70, 'grade' => 'B', 'present_count' => 3]);
+
+        $client = new Client(['api_key' => 'yk_live_80_services'], $mock);
+
+        $pdfDocs = new \YakNet\Api\PdfDocs($client);
+        $invoice = $pdfDocs->docs->invoice(new \YakNet\Api\PdfDocs\InvoiceGenerateRequest([
+            'issuer_name' => 'YakNet',
+            'customer_name' => 'Acme',
+            'items' => [['description' => 'Cloud', 'quantity' => 1, 'unit_price' => 1000]],
+        ]));
+        $this->assertEquals(1200, $invoice->getGrandTotal());
+
+        $crypto = new \YakNet\Api\CryptoHash($client);
+        $merkle = $crypto->toolkit->merkle(new \YakNet\Api\CryptoHash\MerkleTreeRequest([
+            'leaves' => ['a', 'b', 'c', 'd'],
+            'proof_index' => 1,
+        ]));
+        $this->assertTrue($merkle->getProofVerified());
+        $this->assertSame('abc123root', $merkle->getMerkleRoot());
+
+        $cleaner = new \YakNet\Api\DataCleaner($client);
+        $dedup = $cleaner->records->deduplicate(new \YakNet\Api\DataCleaner\DataDeduplicateRequest([
+            'records' => [['city' => 'İstanbul'], ['city' => 'istanbul'], ['city' => 'İzmir']],
+            'keys' => ['city'],
+        ]));
+        $this->assertSame(2, $dedup->getUniqueCount());
+
+        $graph = new \YakNet\Api\GraphAnalytics($client);
+        $path = $graph->algorithms->shortestPath(new \YakNet\Api\GraphAnalytics\ShortestPathRequest([
+            'nodes' => ['A', 'B', 'D'],
+            'edges' => [['from' => 'A', 'to' => 'B', 'weight' => 2], ['from' => 'B', 'to' => 'D', 'weight' => 3]],
+            'source' => 'A',
+            'target' => 'D',
+        ]));
+        $this->assertTrue($path->getReachable());
+        $this->assertSame(['A', 'B', 'D'], $path->getPath());
+
+        $httpSec = new \YakNet\Api\HttpSecurity($client);
+        $csp = $httpSec->headers->buildCsp(new \YakNet\Api\HttpSecurity\CspBuildRequest(['preset' => 'strict']));
+        $this->assertSame('Content-Security-Policy', $csp->getHeaderName());
+        $this->assertSame('high', $csp->getStrictLevel());
+
+        $audit = $httpSec->headers->auditHeaders(new \YakNet\Api\HttpSecurity\SecurityHeaderAuditRequest([
+            'headers' => ['Strict-Transport-Security' => 'max-age=31536000'],
+        ]));
+        $this->assertSame(70, $audit->getScore());
+        $this->assertSame('B', $audit->getGrade());
     }
 }

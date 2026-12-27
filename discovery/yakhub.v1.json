@@ -1778,6 +1778,21 @@
                 }
             }
         },
+        "CreateDeployKeyTokenOption": {
+            "id": "CreateDeployKeyTokenOption",
+            "type": "object",
+            "description": "CreateDeployKeyTokenOption model",
+            "properties": {
+                "read_only": {
+                    "type": "boolean",
+                    "description": "Describe if the token has only read access or read/write"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Title of the token to add"
+                }
+            }
+        },
         "CreateEmailOption": {
             "id": "CreateEmailOption",
             "type": "object",
@@ -1969,7 +1984,7 @@
         "CreateKeyOption": {
             "id": "CreateKeyOption",
             "type": "object",
-            "description": "CreateKeyOption options when creating a key",
+            "description": "CreateKeyOption model",
             "properties": {
                 "key": {
                     "type": "string",
@@ -2471,7 +2486,8 @@
                     "type": "string"
                 },
                 "permission": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "All units have this permission (read/write/admin)"
                 },
                 "units": {
                     "type": "array",
@@ -2715,11 +2731,11 @@
         "DeployKey": {
             "id": "DeployKey",
             "type": "object",
-            "description": "DeployKey a deploy key",
+            "description": "DeployKey model",
             "properties": {
                 "created_at": {
                     "type": "string",
-                    "description": "Created is the time when the deploy key was added"
+                    "description": "Created is the time when the deploy-key was added"
                 },
                 "fingerprint": {
                     "type": "string",
@@ -2727,7 +2743,7 @@
                 },
                 "id": {
                     "type": "integer",
-                    "description": "ID is the unique identifier for the deploy key"
+                    "description": "ID is the unique identifier for the deploy-key"
                 },
                 "key": {
                     "type": "string",
@@ -2736,6 +2752,10 @@
                 "key_id": {
                     "type": "integer",
                     "description": "KeyID is the associated public key ID"
+                },
+                "key_type": {
+                    "type": "string",
+                    "description": "Type tells whether the key authenticates over SSH or with a token over HTTPS"
                 },
                 "read_only": {
                     "type": "boolean",
@@ -2748,9 +2768,13 @@
                     "type": "string",
                     "description": "Title is the human-readable name for the key"
                 },
+                "token": {
+                    "type": "string",
+                    "description": "Token is the plaintext token of an HTTPS key, only returned when it is created"
+                },
                 "url": {
                     "type": "string",
-                    "description": "URL is the API URL for this deploy key"
+                    "description": "URL is the API URL for this deploy-key"
                 }
             }
         },
@@ -3077,7 +3101,7 @@
                 },
                 "due_on": {
                     "type": "string",
-                    "description": "Deadline is the updated due date for the milestone"
+                    "description": "Deadline is the due date for the milestone, use null or empty string to remove the deadline"
                 },
                 "state": {
                     "type": "string",
@@ -3466,7 +3490,8 @@
                     "type": "string"
                 },
                 "permission": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "All units have this permission (read/write/admin)"
                 },
                 "units": {
                     "type": "array",
@@ -3552,6 +3577,10 @@
                 "source_id": {
                     "type": "integer",
                     "description": "The authentication source ID to associate with the user"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The user type"
                 },
                 "visibility": {
                     "type": "string",
@@ -4550,7 +4579,7 @@
                     "items": {
                         "type": "object"
                     },
-                    "description": "Labels can be a list of integers representing label IDs\nor a list of strings representing label names"
+                    "description": "Labels can be a list of integers representing label IDs\nor a list of strings representing label names.\nIf a repository label and an organization label share a name,\nthe repository label is used."
                 }
             }
         },
@@ -7231,6 +7260,10 @@
                 "starred_repos_count": {
                     "type": "integer"
                 },
+                "type": {
+                    "type": "string",
+                    "description": "the user type"
+                },
                 "visibility": {
                     "type": "string",
                     "description": "User visibility level option: public, limited, private"
@@ -7681,7 +7714,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "page": {
                             "type": "integer",
@@ -7809,7 +7842,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "actor": {
                             "type": "string",
@@ -8030,6 +8063,38 @@
                         }
                     }
                 },
+                "adminListPackages": {
+                    "id": "yakhub.admin.adminListPackages",
+                    "path": "admin/packages",
+                    "httpMethod": "GET",
+                    "description": "List all packages",
+                    "parameters": {
+                        "page": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": "page number of results to return (1-based)"
+                        },
+                        "limit": {
+                            "type": "integer",
+                            "location": "query",
+                            "required": false,
+                            "description": "page size of results"
+                        },
+                        "type": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false,
+                            "description": "package type filter"
+                        },
+                        "q": {
+                            "type": "string",
+                            "location": "query",
+                            "required": false,
+                            "description": "name filter"
+                        }
+                    }
+                },
                 "adminUnadoptedList": {
                     "id": "yakhub.admin.adminUnadoptedList",
                     "path": "admin/unadopted",
@@ -8048,11 +8113,11 @@
                             "required": false,
                             "description": "page size of results"
                         },
-                        "pattern": {
+                        "query": {
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "pattern of repositories to search for"
+                            "description": "glob pattern of repositories to search for, in the form owner or owner/repo"
                         }
                     }
                 },
@@ -8931,7 +8996,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "page": {
                             "type": "integer",
@@ -9084,7 +9149,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "actor": {
                             "type": "string",
@@ -13857,7 +13922,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "page": {
                             "type": "integer",
@@ -14113,7 +14178,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "actor": {
                             "type": "string",
@@ -14338,7 +14403,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "page": {
                             "type": "integer",
@@ -14443,7 +14508,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "page": {
                             "type": "integer",
@@ -15048,7 +15113,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "actor": {
                             "type": "string",
@@ -15954,6 +16019,18 @@
                             "location": "query",
                             "required": false,
                             "description": "return the raw comparison as `diff` or `patch` instead of JSON"
+                        },
+                        "verification": {
+                            "type": "boolean",
+                            "location": "query",
+                            "required": false,
+                            "description": "include verification for every commit (disable for speedup, default 'true')"
+                        },
+                        "files": {
+                            "type": "boolean",
+                            "location": "query",
+                            "required": false,
+                            "description": "include a list of affected files for every commit (disable for speedup, default 'true')"
                         }
                     },
                     "response": {
@@ -17064,6 +17141,32 @@
                     },
                     "request": {
                         "$ref": "CreateKeyOption"
+                    },
+                    "response": {
+                        "$ref": "DeployKey"
+                    }
+                },
+                "repoCreateDeployToken": {
+                    "id": "yakhub.repository.repoCreateDeployToken",
+                    "path": "repos/{owner}/{repo}/keys/tokens",
+                    "httpMethod": "POST",
+                    "description": "Add a deploy token to a repository, it authenticates git over HTTPS",
+                    "parameters": {
+                        "owner": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "owner of the repo"
+                        },
+                        "repo": {
+                            "type": "string",
+                            "location": "path",
+                            "required": true,
+                            "description": "name of the repo"
+                        }
+                    },
+                    "request": {
+                        "$ref": "CreateDeployKeyTokenOption"
                     },
                     "response": {
                         "$ref": "DeployKey"
@@ -20558,7 +20661,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "page": {
                             "type": "integer",
@@ -20686,7 +20789,7 @@
                             "type": "string",
                             "location": "query",
                             "required": false,
-                            "description": "workflow status (pending, queued, in_progress, failure, success, skipped)"
+                            "description": "workflow status (requested, pending, queued, in_progress, failure, success, skipped)"
                         },
                         "actor": {
                             "type": "string",

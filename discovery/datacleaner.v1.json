@@ -1,0 +1,207 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "datacleaner:v1",
+    "name": "datacleaner",
+    "canonicalName": "DataCleaner",
+    "version": "v1",
+    "title": "YakNet Data Quality, Deduplication & KVKK Anonymizer API",
+    "description": "Tablo/JSON veri profilleme, Türkçe katlamalı tekilleştirme (dedup) ve KVKK uyumlu PII maskeleme/anonimleştirme.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/data-quality/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "DataProfileRequest": {
+            "id": "DataProfileRequest",
+            "type": "object",
+            "properties": {
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "DataProfileResponse": {
+            "id": "DataProfileResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "row_count": {
+                    "type": "integer"
+                },
+                "column_count": {
+                    "type": "integer"
+                },
+                "completeness_score": {
+                    "type": "number"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "DataDeduplicateRequest": {
+            "id": "DataDeduplicateRequest",
+            "type": "object",
+            "properties": {
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "case_insensitive": {
+                    "type": "boolean"
+                },
+                "fold_turkish": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "DataDeduplicateResponse": {
+            "id": "DataDeduplicateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "input_count": {
+                    "type": "integer"
+                },
+                "unique_count": {
+                    "type": "integer"
+                },
+                "removed_count": {
+                    "type": "integer"
+                },
+                "duplicates_preview": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "DataAnonymizeRequest": {
+            "id": "DataAnonymizeRequest",
+            "type": "object",
+            "properties": {
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "strategy": {
+                    "type": "string"
+                },
+                "salt": {
+                    "type": "string"
+                }
+            }
+        },
+        "DataAnonymizeResponse": {
+            "id": "DataAnonymizeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "processed_count": {
+                    "type": "integer"
+                },
+                "masked_fields_total": {
+                    "type": "integer"
+                },
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "records": {
+            "methods": {
+                "profile": {
+                    "id": "datacleaner.records.profile",
+                    "path": "profile",
+                    "httpMethod": "POST",
+                    "description": "Kayıt koleksiyonu üzerinde sütun tiplerini, doluluk oranını ve benzersiz değer sayılarını çıkarır.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DataProfileRequest"
+                    },
+                    "response": {
+                        "$ref": "DataProfileResponse"
+                    }
+                },
+                "deduplicate": {
+                    "id": "datacleaner.records.deduplicate",
+                    "path": "deduplicate",
+                    "httpMethod": "POST",
+                    "description": "Seçili alanlara göre Türkçe karakter katlamalı tekrar kayıt temizliği yapar.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DataDeduplicateRequest"
+                    },
+                    "response": {
+                        "$ref": "DataDeduplicateResponse"
+                    }
+                },
+                "anonymize": {
+                    "id": "datacleaner.records.anonymize",
+                    "path": "anonymize",
+                    "httpMethod": "POST",
+                    "description": "TCKN, IBAN, e-posta ve kişisel alanları KVKK uyumlu olarak maskeler veya takma ad (pseudonym) üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "DataAnonymizeRequest"
+                    },
+                    "response": {
+                        "$ref": "DataAnonymizeResponse"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,255 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "pdfdocs:v1",
+    "name": "pdfdocs",
+    "canonicalName": "PdfDocs",
+    "version": "v1",
+    "title": "YakNet PDF, Invoice & Document Studio API",
+    "description": "TR KDV/tevkifat hesaplı A4 fatura, doğrulama kodlu tahsilat makbuzu ve vektörel başarı sertifikası şablon motoru.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/docs/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "InvoiceGenerateRequest": {
+            "id": "InvoiceGenerateRequest",
+            "type": "object",
+            "properties": {
+                "invoice_number": {
+                    "type": "string"
+                },
+                "issue_date": {
+                    "type": "string"
+                },
+                "due_date": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "issuer_name": {
+                    "type": "string"
+                },
+                "issuer_vkn": {
+                    "type": "string"
+                },
+                "customer_name": {
+                    "type": "string"
+                },
+                "customer_vkn": {
+                    "type": "string"
+                },
+                "withholding_rate": {
+                    "type": "number"
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "InvoiceGenerateResponse": {
+            "id": "InvoiceGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "invoice_number": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "subtotal": {
+                    "type": "number"
+                },
+                "tax_total": {
+                    "type": "number"
+                },
+                "withholding_amount": {
+                    "type": "number"
+                },
+                "grand_total": {
+                    "type": "number"
+                },
+                "line_count": {
+                    "type": "integer"
+                },
+                "items_summary": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "html": {
+                    "type": "string"
+                },
+                "print_ready": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "ReceiptGenerateRequest": {
+            "id": "ReceiptGenerateRequest",
+            "type": "object",
+            "properties": {
+                "receipt_number": {
+                    "type": "string"
+                },
+                "payment_date": {
+                    "type": "string"
+                },
+                "payer_name": {
+                    "type": "string"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "payment_method": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "ReceiptGenerateResponse": {
+            "id": "ReceiptGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "receipt_number": {
+                    "type": "string"
+                },
+                "formatted_amount": {
+                    "type": "string"
+                },
+                "verification_hash": {
+                    "type": "string"
+                },
+                "html": {
+                    "type": "string"
+                }
+            }
+        },
+        "CertificateGenerateRequest": {
+            "id": "CertificateGenerateRequest",
+            "type": "object",
+            "properties": {
+                "recipient_name": {
+                    "type": "string"
+                },
+                "program_title": {
+                    "type": "string"
+                },
+                "issuer_name": {
+                    "type": "string"
+                },
+                "issued_at": {
+                    "type": "string"
+                },
+                "certificate_id": {
+                    "type": "string"
+                },
+                "grade": {
+                    "type": "string"
+                },
+                "accent_color": {
+                    "type": "string"
+                }
+            }
+        },
+        "CertificateGenerateResponse": {
+            "id": "CertificateGenerateResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "certificate_id": {
+                    "type": "string"
+                },
+                "verification_code": {
+                    "type": "string"
+                },
+                "svg": {
+                    "type": "string"
+                },
+                "html": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "resources": {
+        "docs": {
+            "methods": {
+                "invoice": {
+                    "id": "pdfdocs.docs.invoice",
+                    "path": "invoice",
+                    "httpMethod": "POST",
+                    "description": "KDV ve tevkifat hesaplamalı yazdırmaya hazır A4 HTML fatura belgesi oluşturur.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "InvoiceGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "InvoiceGenerateResponse"
+                    }
+                },
+                "receipt": {
+                    "id": "pdfdocs.docs.receipt",
+                    "path": "receipt",
+                    "httpMethod": "POST",
+                    "description": "Doğrulama özetli tahsilat/ödeme makbuzu üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "ReceiptGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "ReceiptGenerateResponse"
+                    }
+                },
+                "certificate": {
+                    "id": "pdfdocs.docs.certificate",
+                    "path": "certificate",
+                    "httpMethod": "POST",
+                    "description": "Özelleştirilebilir vektörel (SVG) başarı/eğitim sertifikası oluşturur.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CertificateGenerateRequest"
+                    },
+                    "response": {
+                        "$ref": "CertificateGenerateResponse"
+                    }
+                }
+            }
+        }
+    }
+}

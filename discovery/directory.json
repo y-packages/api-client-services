@@ -913,6 +913,66 @@
             "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/searchstudio/v1/rest",
             "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
             "preferred": true
+        },
+        {
+            "kind": "discovery#directoryItem",
+            "id": "pdfdocs:v1",
+            "name": "pdfdocs",
+            "version": "v1",
+            "className": "PdfDocs",
+            "title": "YakNet PDF, Invoice & Document Studio API",
+            "description": "TR KDV/tevkifat hesaplı A4 fatura, doğrulama kodlu tahsilat makbuzu ve vektörel başarı sertifikası şablon motoru.",
+            "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/pdfdocs/v1/rest",
+            "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
+            "preferred": true
+        },
+        {
+            "kind": "discovery#directoryItem",
+            "id": "cryptohash:v1",
+            "name": "cryptohash",
+            "version": "v1",
+            "className": "CryptoHash",
+            "title": "YakNet Cryptographic Hash, HMAC & Merkle Toolkit API",
+            "description": "SHA-256/512, BLAKE2b, Argon2id/Bcrypt/PBKDF2 özetleme, webhook HMAC imzalama ve SHA-256 Merkle Tree kanıt motoru.",
+            "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/cryptohash/v1/rest",
+            "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
+            "preferred": true
+        },
+        {
+            "kind": "discovery#directoryItem",
+            "id": "datacleaner:v1",
+            "name": "datacleaner",
+            "version": "v1",
+            "className": "DataCleaner",
+            "title": "YakNet Data Quality, Deduplication & KVKK Anonymizer API",
+            "description": "Tablo/JSON veri profilleme, Türkçe katlamalı tekilleştirme (dedup) ve KVKK uyumlu PII maskeleme/anonimleştirme.",
+            "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/datacleaner/v1/rest",
+            "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
+            "preferred": true
+        },
+        {
+            "kind": "discovery#directoryItem",
+            "id": "graphanalytics:v1",
+            "name": "graphanalytics",
+            "version": "v1",
+            "className": "GraphAnalytics",
+            "title": "YakNet Graph Analytics, Dijkstra & DAG Sort API",
+            "description": "Ağırlıklı grafiklerde Dijkstra en kısa yol, Kahn DAG topolojik sıralama/döngü tespiti ve ağ merkeziliği motoru.",
+            "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/graphanalytics/v1/rest",
+            "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
+            "preferred": true
+        },
+        {
+            "kind": "discovery#directoryItem",
+            "id": "httpsecurity:v1",
+            "name": "httpsecurity",
+            "version": "v1",
+            "className": "HttpSecurity",
+            "title": "YakNet HTTP Security Headers & CSP Studio API",
+            "description": "Content-Security-Policy (CSP) kural üretici, Nginx/Apache başlık şablonları ve HTTP güvenlik başlığı puanlayıcı.",
+            "discoveryRestUrl": "https://developer-console.yakhub.com.tr/api/discovery/v1/apis/httpsecurity/v1/rest",
+            "documentationLink": "https://developer-console.yakhub.com.tr/console/apis",
+            "preferred": true
         }
     ]
 }

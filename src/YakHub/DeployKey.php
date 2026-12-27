@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * DeployKey a deploy key
+ * DeployKey model
  */
 class DeployKey extends Model
 {
@@ -21,9 +21,11 @@ class DeployKey extends Model
     public ?int $id = null;
     public ?string $key = null;
     public ?int $key_id = null;
+    public ?string $key_type = null;
     public ?bool $read_only = null;
     public ?Repository $repository = null;
     public ?string $title = null;
+    public ?string $token = null;
     public ?string $url = null;
 
     /** @var array<string, class-string<\YakNet\Api\Model>> */
@@ -96,6 +98,18 @@ class DeployKey extends Model
         return $this->key_id;
     }
 
+    public function setKeyType(?string $keyType): self
+    {
+        $this->key_type = $keyType;
+
+        return $this;
+    }
+
+    public function getKeyType(): ?string
+    {
+        return $this->key_type;
+    }
+
     public function setReadOnly(?bool $readOnly): self
     {
         $this->read_only = $readOnly;
@@ -130,6 +144,18 @@ class DeployKey extends Model
     public function getTitle(): ?string
     {
         return $this->title;
+    }
+
+    public function setToken(?string $token): self
+    {
+        $this->token = $token;
+
+        return $this;
+    }
+
+    public function getToken(): ?string
+    {
+        return $this->token;
     }
 
     public function setUrl(?string $url): self

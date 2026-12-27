@@ -38,6 +38,7 @@ use YakNet\Api\YakHub\ContentsResponse;
 use YakNet\Api\YakHub\CreateActionWorkflowDispatch;
 use YakNet\Api\YakHub\CreateBranchProtectionOption;
 use YakNet\Api\YakHub\CreateBranchRepoOption;
+use YakNet\Api\YakHub\CreateDeployKeyTokenOption;
 use YakNet\Api\YakHub\CreateFileOptions;
 use YakNet\Api\YakHub\CreateForkOption;
 use YakNet\Api\YakHub\CreateHookOption;
@@ -1446,6 +1447,8 @@ class Repository extends Resource
      * @param string $repo
      * @param string $basehead
      * @opt_param string output
+     * @opt_param bool verification
+     * @opt_param bool files
      * @param array<string, mixed> $optParams
      * @return Compare
      */
@@ -2104,6 +2107,23 @@ class Repository extends Resource
         $params = array_merge($params, $optParams);
 
         return $this->callTyped('repoCreateKey', $params, DeployKey::class);
+    }
+
+    /**
+     * Add a deploy token to a repository, it authenticates git over HTTPS (repository.repoCreateDeployToken)
+     *
+     * @param string $owner
+     * @param string $repo
+     * @param CreateDeployKeyTokenOption|array<string, mixed> $postBody
+     * @param array<string, mixed> $optParams
+     * @return DeployKey
+     */
+    public function repoCreateDeployToken(string $owner, string $repo, CreateDeployKeyTokenOption|array $postBody = [], array $optParams = []): DeployKey
+    {
+        $params = ['owner' => $owner, 'repo' => $repo, 'postBody' => $postBody];
+        $params = array_merge($params, $optParams);
+
+        return $this->callTyped('repoCreateDeployToken', $params, DeployKey::class);
     }
 
     /**

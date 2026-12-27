@@ -12,7 +12,7 @@ namespace YakNet\Api\YakHub;
 use YakNet\Api\Model;
 
 /**
- * CreateKeyOption options when creating a key
+ * CreateKeyOption model
  */
 class CreateKeyOption extends Model
 {

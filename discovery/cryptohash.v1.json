@@ -1,0 +1,207 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "cryptohash:v1",
+    "name": "cryptohash",
+    "canonicalName": "CryptoHash",
+    "version": "v1",
+    "title": "YakNet Cryptographic Hash, HMAC & Merkle Toolkit API",
+    "description": "SHA-256/512, BLAKE2b, Argon2id/Bcrypt/PBKDF2 özetleme, webhook HMAC imzalama ve SHA-256 Merkle Tree kanıt motoru.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/crypto/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "CryptoHashRequest": {
+            "id": "CryptoHashRequest",
+            "type": "object",
+            "properties": {
+                "input": {
+                    "type": "string"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "verify_against": {
+                    "type": "string"
+                },
+                "salt": {
+                    "type": "string"
+                },
+                "iterations": {
+                    "type": "integer"
+                }
+            }
+        },
+        "CryptoHashResponse": {
+            "id": "CryptoHashResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "digest": {
+                    "type": "string"
+                },
+                "verified": {
+                    "type": "boolean"
+                },
+                "byte_length": {
+                    "type": "integer"
+                },
+                "is_kdf": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "HmacSignRequest": {
+            "id": "HmacSignRequest",
+            "type": "object",
+            "properties": {
+                "payload": {
+                    "type": "string"
+                },
+                "secret": {
+                    "type": "string"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "verify_signature": {
+                    "type": "string"
+                },
+                "timestamp": {
+                    "type": "integer"
+                }
+            }
+        },
+        "HmacSignResponse": {
+            "id": "HmacSignResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "algorithm": {
+                    "type": "string"
+                },
+                "signature_hex": {
+                    "type": "string"
+                },
+                "signature_base64": {
+                    "type": "string"
+                },
+                "header_value": {
+                    "type": "string"
+                },
+                "verified": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "MerkleTreeRequest": {
+            "id": "MerkleTreeRequest",
+            "type": "object",
+            "properties": {
+                "leaves": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "proof_index": {
+                    "type": "integer"
+                }
+            }
+        },
+        "MerkleTreeResponse": {
+            "id": "MerkleTreeResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "leaf_count": {
+                    "type": "integer"
+                },
+                "tree_depth": {
+                    "type": "integer"
+                },
+                "merkle_root": {
+                    "type": "string"
+                },
+                "leaf_hash": {
+                    "type": "string"
+                },
+                "proof": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "proof_verified": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "resources": {
+        "toolkit": {
+            "methods": {
+                "hash": {
+                    "id": "cryptohash.toolkit.hash",
+                    "path": "hash",
+                    "httpMethod": "POST",
+                    "description": "SHA-256, SHA3-256, BLAKE2b, Argon2id, Bcrypt ve PBKDF2 özetleri hesaplar ve doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CryptoHashRequest"
+                    },
+                    "response": {
+                        "$ref": "CryptoHashResponse"
+                    }
+                },
+                "hmac": {
+                    "id": "cryptohash.toolkit.hmac",
+                    "path": "hmac",
+                    "httpMethod": "POST",
+                    "description": "Webhook ve API istekleri için HMAC-SHA256/512 imzası üretir ve zamanlamaya dayanıklı olarak doğrular.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "HmacSignRequest"
+                    },
+                    "response": {
+                        "$ref": "HmacSignResponse"
+                    }
+                },
+                "merkle": {
+                    "id": "cryptohash.toolkit.merkle",
+                    "path": "merkle",
+                    "httpMethod": "POST",
+                    "description": "Veri yapraklarından Merkle Kökü (Root) ve seçili yaprak için dahil etme kanıtı (Merkle Proof) üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "MerkleTreeRequest"
+                    },
+                    "response": {
+                        "$ref": "MerkleTreeResponse"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,179 @@
+{
+    "kind": "discovery#restDescription",
+    "discoveryVersion": "v1",
+    "id": "httpsecurity:v1",
+    "name": "httpsecurity",
+    "canonicalName": "HttpSecurity",
+    "version": "v1",
+    "title": "YakNet HTTP Security Headers & CSP Studio API",
+    "description": "Content-Security-Policy (CSP) kural üretici, Nginx/Apache başlık şablonları ve HTTP güvenlik başlığı puanlayıcı.",
+    "ownerDomain": "yakhub.com.tr",
+    "ownerName": "YakNet",
+    "protocol": "rest",
+    "rootUrl": "https://developer-console.yakhub.com.tr/",
+    "servicePath": "api/cloud/http-security/",
+    "auth": {
+        "apiKey": {
+            "header": "X-API-Key",
+            "prefix": "yk_live_"
+        },
+        "oauth2Client": {
+            "clientIdHeader": "X-Client-ID",
+            "clientSecretHeader": "X-Client-Secret"
+        }
+    },
+    "schemas": {
+        "CspBuildRequest": {
+            "id": "CspBuildRequest",
+            "type": "object",
+            "properties": {
+                "preset": {
+                    "type": "string"
+                },
+                "script_src": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "style_src": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "img_src": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "connect_src": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "frame_ancestors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "upgrade_insecure_requests": {
+                    "type": "boolean"
+                },
+                "report_only": {
+                    "type": "boolean"
+                },
+                "report_uri": {
+                    "type": "string"
+                }
+            }
+        },
+        "CspBuildResponse": {
+            "id": "CspBuildResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "header_name": {
+                    "type": "string"
+                },
+                "header_value": {
+                    "type": "string"
+                },
+                "directives_count": {
+                    "type": "integer"
+                },
+                "strict_level": {
+                    "type": "string"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "nginx_snippet": {
+                    "type": "string"
+                },
+                "apache_snippet": {
+                    "type": "string"
+                }
+            }
+        },
+        "SecurityHeaderAuditRequest": {
+            "id": "SecurityHeaderAuditRequest",
+            "type": "object",
+            "properties": {
+                "headers": {
+                    "type": "object"
+                }
+            }
+        },
+        "SecurityHeaderAuditResponse": {
+            "id": "SecurityHeaderAuditResponse",
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                },
+                "score": {
+                    "type": "integer"
+                },
+                "grade": {
+                    "type": "string"
+                },
+                "present_count": {
+                    "type": "integer"
+                },
+                "missing_headers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "recommendations": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "resources": {
+        "headers": {
+            "methods": {
+                "buildCsp": {
+                    "id": "httpsecurity.headers.buildCsp",
+                    "path": "csp-build",
+                    "httpMethod": "POST",
+                    "description": "Seçilen güvenlik profiline göre Content-Security-Policy başlığı, Nginx ve Apache yapılandırma çıktısı üretir.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "CspBuildRequest"
+                    },
+                    "response": {
+                        "$ref": "CspBuildResponse"
+                    }
+                },
+                "auditHeaders": {
+                    "id": "httpsecurity.headers.auditHeaders",
+                    "path": "audit",
+                    "httpMethod": "POST",
+                    "description": "HTTP yanıt başlıklarını tarayarak güvenlik puanı (A+..F), eksik başlıklar ve öneriler döner.",
+                    "parameters": [],
+                    "request": {
+                        "$ref": "SecurityHeaderAuditRequest"
+                    },
+                    "response": {
+                        "$ref": "SecurityHeaderAuditResponse"
+                    }
+                }
+            }
+        }
+    }
+}
